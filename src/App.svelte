@@ -242,6 +242,8 @@
 
   const defaultHomeWarning = $derived.by(() => {
     if (!snapshot) return null;
+    // 「上次用过」模式没有固定默认环境，不该报「没有对应实例」
+    if (snapshot.config.defaultHomeMode === 'last') return null;
     const home = snapshot.config.defaultHome;
     if (!home) return null;
     const has = snapshot.instances.some((v) => sameHome(v.instance.home, home));
@@ -600,7 +602,14 @@
     {/if}
     <span class="spacer"></span>
     <span class="pointer-badge" title={t('pointer.hint')}>{snapshot?.pointer.path ?? ''}</span>
-    <button class="btn tiny ghost" onclick={restorePointer} disabled={!snapshot}>{t('pointer.restore')}</button>
+    <button
+      class="btn tiny ghost"
+      onclick={restorePointer}
+      disabled={!snapshot || snapshot.config.defaultHomeMode === 'last'}
+      title={snapshot?.config.defaultHomeMode === 'last' ? t('pointer.restoreDisabled') : ''}
+    >
+      {t('pointer.restore')}
+    </button>
   </div>
 
   <!-- 顶部横幅：按优先级排序，最多显示 2 条；其余折成一行「+N 条提示」，用户可展开。
@@ -752,6 +761,7 @@
     {#if snapshot}
       <SettingsView
         config={snapshot.config}
+        userProfile={snapshot.userProfile}
         {lang}
         dataDir={snapshot.dataDir}
         versionsDir={snapshot.versionsDir}

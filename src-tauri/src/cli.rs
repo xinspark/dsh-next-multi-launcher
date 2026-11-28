@@ -196,7 +196,8 @@ fn selftest() -> i32 {
         Ok(c) => checks.push(json!({
             "name": "config",
             "ok": true,
-            "detail": {"defaultHome": c.default_home, "timeoutSec": c.launch_timeout_sec,
+            "detail": {"defaultHome": c.default_home, "defaultHomeMode": c.default_home_mode,
+                       "timeoutSec": c.launch_timeout_sec,
                        "pollMs": c.poll_interval_ms, "restorePointer": c.restore_pointer_after_launch}
         })),
         Err(e) => {
@@ -371,19 +372,26 @@ fn e2e_launch(instance_id: &str) -> i32 {
         }
     }
 
-    // 双保险：把指针恢复成调用前的原文（worker 成功/失败都会回滚，这里再兜一层）
-    let restored = match &original_pointer {
-        Some(raw) => {
-            if pointer.read_raw().as_deref() != Some(raw.as_str()) {
-                let _ = atomic_write(pointer.path(), raw.as_bytes());
-                true
-            } else {
+    // 双保险：把指针恢复成调用前的原文（worker 成功/失败都会回滚，这里再兜一层）。
+    // 例外：默认数据目录是「上次用过」时，产品本身就不还原指针——测试脚手架也必须照做，
+    // 否则这条语义在 e2e 里永远观察不到（2026-11-28 现场）。
+    let keep_pointer = cfg.default_home_mode == crate::model::HOME_MODE_LAST;
+    let restored = if keep_pointer {
+        true
+    } else {
+        match &original_pointer {
+            Some(raw) => {
+                if pointer.read_raw().as_deref() != Some(raw.as_str()) {
+                    let _ = atomic_write(pointer.path(), raw.as_bytes());
+                    true
+                } else {
+                    true
+                }
+            }
+            None => {
+                let _ = std::fs::remove_file(pointer.path());
                 true
             }
-        }
-        None => {
-            let _ = std::fs::remove_file(pointer.path());
-            true
         }
     };
 
@@ -473,6 +481,7 @@ fn e2e_status() -> i32 {
             "versionsDir": store.versions_dir.to_string_lossy(),
             "appRoot": crate::util::app_root().to_string_lossy(),
             "defaultHome": cfg.default_home,
+            "defaultHomeMode": cfg.default_home_mode,
             "pointer": {"path": pointer.path().to_string_lossy(), "home": pointer.read_home()},
             "versions": versions.iter().map(|v| json!({"tag": v.tag, "valid": v.valid, "appKind": v.app_kind, "shell": v.shell_version, "kernel": v.kernel_version, "isLink": v.is_link, "linkTarget": v.link_target})).collect::<Vec<_>>(),
             "instances": instances.iter().map(|i| json!({"id": i.id, "name": i.name, "home": i.home, "version": i.version, "archived": i.archived})).collect::<Vec<_>>(),

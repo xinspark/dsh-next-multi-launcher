@@ -98,6 +98,7 @@ function mockSnapshot(): Snapshot {
     config: {
       schemaVersion: 1,
       defaultHome: 'C:\\Users\\demo\\.dsh',
+    defaultHomeMode: 'native',
       homeRoot: 'C:\\Users\\demo',
       launchTimeoutSec: 90,
       pollIntervalMs: 500,

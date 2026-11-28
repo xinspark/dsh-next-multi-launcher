@@ -3,11 +3,37 @@
 //! 落盘字段名固定为 camelCase，和 `app.json` / `instances\<id>.json` 的示例逐字对应；
 //! 读取时对缺省字段给默认值，保证老文件升级不会崩。
 
+use std::path::Path;
+
 use serde::{Deserialize, Serialize};
 
 use crate::errors::AppError;
 
 pub const SCHEMA_VERSION: u32 = 1;
+
+/// 默认数据目录 = 原生 DSH 的数据目录（出厂默认）。
+pub const HOME_MODE_NATIVE: &str = "native";
+/// 默认数据目录跟随数据目录树根（`<homeRoot>\.dsh`）。
+pub const HOME_MODE_ROOT: &str = "root";
+/// 默认数据目录由用户显式指定。
+pub const HOME_MODE_CUSTOM: &str = "custom";
+/// 不还原指针：双击桌面图标进**上次用过的环境**。
+pub const HOME_MODE_LAST: &str = "last";
+
+pub const HOME_MODES: [&str; 4] = [
+    HOME_MODE_NATIVE,
+    HOME_MODE_ROOT,
+    HOME_MODE_CUSTOM,
+    HOME_MODE_LAST,
+];
+
+/// 原生 DSH 的数据目录：`<用户目录>\.dsh`。
+pub fn default_home_native() -> String {
+    crate::util::user_home()
+        .join(".dsh")
+        .to_string_lossy()
+        .to_string()
+}
 
 // ---------------------------------------------------------------- Config
 
@@ -23,7 +49,20 @@ pub struct LastPointer {
 pub struct Config {
     pub schema_version: u32,
     /// 普通双击桌面图标应落入的环境（黄条判据之一）。
+    ///
+    /// 取值由 `default_home_mode` 决定：`native`/`root` 时由后端推导，
+    /// `custom` 时是用户填的绝对路径，`last` 时为空串（不还原指针）。
     pub default_home: String,
+    /// 默认数据目录的取值方式（四态，语义见 [`Config::restore_target`]）：
+    ///
+    /// - `native`：`<用户目录>\.dsh` —— 原生 DSH 的数据目录，出厂默认；
+    /// - `root`：`<homeRoot>\.dsh` —— 跟随数据目录树根；
+    /// - `custom`：`default_home` 的字面值；
+    /// - `last`：不还原指针，双击图标进**上次用过的环境**。
+    ///
+    /// 旧配置没有这个键时按值推断一次（见 [`Config::sanitized`]）。
+    #[serde(default)]
+    pub default_home_mode: String,
     /// 数据目录树根：新建实例时 home 的**默认值**前缀，形如 `<homeRoot>\.dsh-<id>`。
     /// 只影响默认值，不限制用户手改 home。空串 = 用 `%USERPROFILE%`。
     #[serde(default)]
@@ -65,7 +104,8 @@ impl Default for Config {
         Self {
             schema_version: SCHEMA_VERSION,
             default_home: String::new(), // 由 `Config::with_default_home` 填
-            home_root: String::new(),    // 空 = 用 %USERPROFILE%
+            default_home_mode: HOME_MODE_NATIVE.to_string(),
+            home_root: String::new(), // 空 = 用 %USERPROFILE%
             launch_timeout_sec: 90,
             poll_interval_ms: 500,
             restore_pointer_after_launch: true,
@@ -97,12 +137,86 @@ impl Config {
     }
 
     /// 把明显越界的值夹回合法区间，避免手改配置把启动管道拖死。
+    ///
+    /// 默认数据目录也在这里收敛：先补齐模式（旧配置按值推断），再按模式同步取值，
+    /// 这样"模式 ↔ 路径"永远是同一份真相。
     pub fn sanitized(mut self) -> Self {
         self.launch_timeout_sec = self.launch_timeout_sec.clamp(10, 600);
         self.poll_interval_ms = self.poll_interval_ms.clamp(100, 5_000);
         self.onboarding = self.onboarding.sanitized();
         self.schema_version = SCHEMA_VERSION;
+        self.infer_home_mode();
+        self.sync_default_home();
         self
+    }
+
+    /// 模式是否在四态之内。
+    pub fn is_home_mode(mode: &str) -> bool {
+        HOME_MODES.contains(&mode)
+    }
+
+    /// 启动成功后应还原到的 home；`None` = 不还原（`last`：双击进上次用过的环境）。
+    pub fn restore_target(&self) -> Option<String> {
+        match self.default_home_mode.as_str() {
+            HOME_MODE_LAST => None,
+            HOME_MODE_NATIVE => Some(default_home_native()),
+            HOME_MODE_ROOT => Some(
+                Path::new(&self.effective_home_root())
+                    .join(".dsh")
+                    .to_string_lossy()
+                    .to_string(),
+            ),
+            HOME_MODE_CUSTOM => {
+                let home = self.default_home.trim();
+                (!home.is_empty()).then(|| home.to_string())
+            }
+            _ => None,
+        }
+    }
+
+    /// 缺省/非法模式 → 按现有取值推断（旧配置只有 `defaultHome`，没有模式）。
+    ///
+    /// 推断顺序有讲究：**先认原生目录**（出厂值就是它），再认树根推导值，
+    /// 否则树根恰为 `%USERPROFILE%` 时，出厂状态会被误判成"跟随树根"，
+    /// 一改树根就把默认环境拖走。
+    fn infer_home_mode(&mut self) {
+        if Self::is_home_mode(&self.default_home_mode) {
+            return;
+        }
+        let home = self.default_home.trim();
+        let root_home = Path::new(&self.effective_home_root())
+            .join(".dsh")
+            .to_string_lossy()
+            .to_string();
+        self.default_home_mode = if home.is_empty() {
+            HOME_MODE_LAST.to_string()
+        } else if crate::util::path_eq(Path::new(home), Path::new(&default_home_native())) {
+            HOME_MODE_NATIVE.to_string()
+        } else if crate::util::path_eq(Path::new(home), Path::new(&root_home)) {
+            HOME_MODE_ROOT.to_string()
+        } else {
+            HOME_MODE_CUSTOM.to_string()
+        };
+    }
+
+    /// 按模式同步 `default_home`：`native` / `root` 由后端推导，`last` 置空，
+    /// `custom` 保留用户值（空的自定义值同样置空，等价于 `last`）。
+    fn sync_default_home(&mut self) {
+        match self.default_home_mode.as_str() {
+            HOME_MODE_LAST => self.default_home = String::new(),
+            HOME_MODE_NATIVE => self.default_home = default_home_native(),
+            HOME_MODE_ROOT => {
+                self.default_home = Path::new(&self.effective_home_root())
+                    .join(".dsh")
+                    .to_string_lossy()
+                    .to_string();
+            }
+            _ => {
+                if self.default_home.trim().is_empty() {
+                    self.default_home = String::new();
+                }
+            }
+        }
     }
 }
 
@@ -374,6 +488,86 @@ mod onboarding_tests {
         let mut cfg = Config::default();
         cfg.onboarding.last_step = 99;
         assert_eq!(cfg.sanitized().onboarding.last_step, 4);
+    }
+
+    /// 默认数据目录四态：旧配置没有 `defaultHomeMode` 时按值推断。
+    fn cfg_with(mode: &str, home: &str, root: &str) -> Config {
+        Config {
+            default_home_mode: mode.to_string(),
+            default_home: home.to_string(),
+            home_root: root.to_string(),
+            ..Config::default()
+        }
+    }
+
+    #[test]
+    fn default_home_mode_is_inferred_from_legacy_values() {
+        let native = default_home_native();
+        let user = crate::util::user_home().to_string_lossy().to_string();
+
+        // 空 → 上次用过
+        assert_eq!(
+            cfg_with("", "", "").sanitized().default_home_mode,
+            HOME_MODE_LAST
+        );
+
+        // 等于原生目录 → native
+        assert_eq!(
+            cfg_with("", &native, "").sanitized().default_home_mode,
+            HOME_MODE_NATIVE
+        );
+
+        // 等于 <树根>\.dsh（且不等于原生目录）→ root
+        assert_eq!(
+            cfg_with("", "E:\\dsh-data\\.dsh", "E:\\dsh-data")
+                .sanitized()
+                .default_home_mode,
+            HOME_MODE_ROOT
+        );
+
+        // 其它路径 → custom（树根设成用户目录，排除"恰好等于树根推导值"）
+        assert_eq!(
+            cfg_with("", "C:\\custom\\.dsh-main", &user)
+                .sanitized()
+                .default_home_mode,
+            HOME_MODE_CUSTOM
+        );
+    }
+
+    /// 模式与路径同源：sanitized 之后 `default_home` 一定符合模式。
+    #[test]
+    fn sanitized_syncs_default_home_by_mode() {
+        let native = default_home_native();
+
+        assert_eq!(
+            cfg_with(HOME_MODE_NATIVE, "D:\\stale", "").sanitized().default_home,
+            native
+        );
+        assert_eq!(
+            cfg_with(HOME_MODE_LAST, &native, "").sanitized().default_home,
+            ""
+        );
+        assert_eq!(
+            cfg_with(HOME_MODE_ROOT, "", "E:\\dsh-data")
+                .sanitized()
+                .default_home,
+            "E:\\dsh-data\\.dsh"
+        );
+    }
+
+    /// `last` 模式没有可还原目标：启动后指针就该停在上次用过的环境。
+    #[test]
+    fn restore_target_is_none_for_last_mode() {
+        assert_eq!(
+            cfg_with(HOME_MODE_LAST, "", "").sanitized().restore_target(),
+            None
+        );
+        assert_eq!(
+            cfg_with(HOME_MODE_NATIVE, "", "")
+                .sanitized()
+                .restore_target(),
+            Some(default_home_native())
+        );
     }
 
     /// 老 `app.json` 没有 `onboarding` 字段：必须照常反序列化，并视为「未完成」。

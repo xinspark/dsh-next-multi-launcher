@@ -63,10 +63,9 @@ impl Store {
             Ok(text) => {
                 let cfg: Config = serde_json::from_str(&text)
                     .map_err(|e| AppError::new("E1000", format!("app.json 解析失败：{e}")))?;
+                // sanitized 会补齐 `defaultHomeMode`（旧配置按值推断）并按模式同步默认目录；
+                // 这里**不能**再把空的 defaultHome 填回原生目录，否则 "last"（上次用过）会被抹掉。
                 let mut cfg = cfg.sanitized();
-                if cfg.default_home.trim().is_empty() {
-                    cfg.default_home = default_home_string();
-                }
                 if cfg.home_root.trim().is_empty() {
                     cfg.home_root = user_home().to_string_lossy().to_string();
                 }
@@ -313,15 +312,14 @@ pub fn default_home_for(cfg: &Config, id: &str) -> String {
         .to_string()
 }
 
-/// 改数据目录树根：只有 `default_home` 仍是「旧根的 `.dsh`」时才跟随，
-/// 避免覆盖用户自定义过的默认环境。
+/// 改数据目录树根：只有默认数据目录处于「跟随树根」模式时才重算，
+/// 其它模式（原生 / 自定义 / 上次用过）一律不动——改了根就偷偷搬走默认环境，
+/// 等于强行改掉用户的双击习惯。
 pub fn apply_home_root(cfg: &Config, new_root: &str) -> Config {
     let new_root = new_root.trim().trim_end_matches(['\\', '/']).to_string();
-    let old_default = Path::new(&cfg.effective_home_root()).join(".dsh");
-    let follows = path_eq(Path::new(&cfg.default_home), &old_default);
     let mut next = cfg.clone();
     next.home_root = new_root.clone();
-    if follows {
+    if next.default_home_mode == crate::model::HOME_MODE_ROOT {
         next.default_home = Path::new(&new_root)
             .join(".dsh")
             .to_string_lossy()
@@ -443,16 +441,26 @@ mod tests {
             "D:\\dshdata\\.dsh-lab".to_string()
         );
 
-        // 未自定义 default_home 时，改根跟随
+        // native（出厂）：改根**不动**默认目录 —— 双击习惯保持原生环境
         let mut cfg = Config::with_default_home("C:\\Users\\demo\\.dsh");
         cfg.home_root = "C:\\Users\\demo".into();
+        cfg.default_home_mode = crate::model::HOME_MODE_NATIVE.into();
+        let next = apply_home_root(&cfg, "E:\\data");
+        assert_eq!(next.home_root, "E:\\data");
+        assert_eq!(next.default_home, "C:\\Users\\demo\\.dsh");
+
+        // root（跟随树根）：改根跟着重算
+        let mut cfg = Config::with_default_home("E:\\data\\.dsh");
+        cfg.home_root = "C:\\Users\\demo".into();
+        cfg.default_home_mode = crate::model::HOME_MODE_ROOT.into();
         let next = apply_home_root(&cfg, "E:\\data");
         assert_eq!(next.home_root, "E:\\data");
         assert_eq!(next.default_home, "E:\\data\\.dsh");
 
-        // 用户自定义过 default_home → 改根不覆盖它
+        // custom：改根不覆盖用户自己填的目录
         let mut cfg = Config::with_default_home("C:\\custom\\.dsh-main");
         cfg.home_root = "C:\\Users\\demo".into();
+        cfg.default_home_mode = crate::model::HOME_MODE_CUSTOM.into();
         let next = apply_home_root(&cfg, "E:\\data");
         assert_eq!(next.home_root, "E:\\data");
         assert_eq!(next.default_home, "C:\\custom\\.dsh-main");

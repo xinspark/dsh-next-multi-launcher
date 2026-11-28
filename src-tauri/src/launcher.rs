@@ -627,19 +627,26 @@ impl Worker {
                 .info(format!("[{id}] 隔离模式：私有 APPDATA 已交给子进程"));
         }
         if cfg.restore_pointer_after_launch {
-            let default_home = cfg.default_home.clone();
-            if !default_home.is_empty()
-                && !crate::util::path_eq(
-                    std::path::Path::new(&default_home),
-                    std::path::Path::new(&req.home),
-                )
-            {
-                if let Err(err) = self.pointer.restore_default(&default_home) {
-                    self.logger.error(format!("[{id}] 还原默认指针失败：{err}"));
-                }
-                if let Err(err) = self.record.restore_default(&default_home) {
-                    self.logger
-                        .error(format!("[{id}] 还原上次启动目录失败：{err}"));
+            match cfg.restore_target() {
+                // `last` 模式：明确不还原——指针停在本次环境，双击图标就进上次用过的环境
+                None => self.logger.info(format!(
+                    "[{id}] 默认数据目录为「上次用过」：指针保持指向本次环境"
+                )),
+                Some(default_home) => {
+                    if !default_home.is_empty()
+                        && !crate::util::path_eq(
+                            std::path::Path::new(&default_home),
+                            std::path::Path::new(&req.home),
+                        )
+                    {
+                        if let Err(err) = self.pointer.restore_default(&default_home) {
+                            self.logger.error(format!("[{id}] 还原默认指针失败：{err}"));
+                        }
+                        if let Err(err) = self.record.restore_default(&default_home) {
+                            self.logger
+                                .error(format!("[{id}] 还原上次启动目录失败：{err}"));
+                        }
+                    }
                 }
             }
         }

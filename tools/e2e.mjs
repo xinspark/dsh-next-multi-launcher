@@ -386,6 +386,58 @@ async function main() {
     JSON.stringify({ valid: rv?.valid, appKind: rv?.appKind })
   );
 
+  // ---- A9：默认数据目录设为「上次用过」——启动成功后指针应停在本次环境
+  const cfgDefault = readFileSync(cfgPath, 'utf8');
+  writeFileSync(
+    cfgPath,
+    JSON.stringify(
+      { ...JSON.parse(cfgDefault), defaultHomeMode: 'last', defaultHome: '' },
+      null,
+      2
+    ) + '\n',
+    'utf8'
+  );
+
+  const statusLast = await runCli(['--e2e-status']);
+  record(
+    'A9 last 模式在状态里可见',
+    (statusLast.json?.defaultHomeMode ?? '') === 'last' && statusLast.json?.defaultHome === '',
+    `mode=${statusLast.json?.defaultHomeMode} defaultHome=${JSON.stringify(statusLast.json?.defaultHome)}`
+  );
+
+  // 用全新实例：lab1/lab2 这时可能还在跑，复用会撞 E1003 并回滚指针
+  const lastHome = join(e2e, 'homes', 'lastmode');
+  mkdirSync(lastHome, { recursive: true });
+  writeFileSync(
+    join(dataDir, 'instances', 'lastmode.json'),
+    JSON.stringify(
+      {
+        schemaVersion: 1,
+        id: 'lastmode',
+        name: '上次用过',
+        version: TAG,
+        home: lastHome,
+        archived: false,
+        createdAt: new Date().toISOString(),
+        lastExitClean: true,
+        notes: ''
+      },
+      null,
+      2
+    ) + '\n',
+    'utf8'
+  );
+  await runCli(['--e2e-launch', 'lastmode']);
+  record(
+    'A9 last 模式启动后指针停在该实例',
+    pointerHome() === lastHome,
+    `pointer=${pointerHome()}`
+  );
+  await runCli(['--e2e-stop', 'lastmode', '--force']);
+
+  // 复原配置：后续断言仍按"启动后还原指针"的语义走
+  writeFileSync(cfgPath, cfgDefault, 'utf8');
+
   // ---- 停止：替身没有窗口，只能用强制结束（真实 DSH 走 15 秒优雅关闭）
   killStubProcesses();
   await runCli(['--e2e-launch', 'lab1']);

@@ -220,7 +220,9 @@ pub fn instance_delete(
     if let Some(current) = state.pointer.read_home() {
         if same_home(&current, &inst.home) {
             let cfg = state.config.lock().unwrap().clone();
-            let _ = restore_default_pointer(&state, &cfg.default_home);
+            if let Some(target) = cfg.restore_target() {
+                let _ = restore_default_pointer(&state, &target);
+            }
         }
     }
     state
@@ -353,16 +355,24 @@ pub fn pointer_restore_default(
     state: State<'_, AppState>,
 ) -> Result<crate::model::PointerSnapshot, AppError> {
     let cfg = state.config.lock().unwrap().clone();
-    restore_default_pointer(&state, &cfg.default_home)?;
+    let target = cfg.restore_target().ok_or_else(|| {
+        AppError::new(
+            "E1012",
+            "默认数据目录设为「上次用过」时没有可还原的目标；先在设置里选一个默认环境",
+        )
+    })?;
+    restore_default_pointer(&state, &target)?;
     state
         .logger()
-        .info(format!("指针已还原为默认 home {}", cfg.default_home));
+        .info(format!("指针已还原为默认 home {target}"));
     Ok(state.pointer.snapshot())
 }
 
 #[derive(Debug, Clone, Default, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct ConfigPatch {
+    /// 默认数据目录的取值方式：native / root / custom / last
+    pub default_home_mode: Option<String>,
     pub default_home: Option<String>,
     /// 数据目录树根：只影响“新建实例的默认 home”，不限制用户手改。
     pub home_root: Option<String>,
@@ -414,15 +424,39 @@ pub fn config_set(state: State<'_, AppState>, patch: ConfigPatch) -> Result<Conf
             cfg = store::apply_home_root(&cfg, &root);
         }
     }
-    if let Some(home) = patch.default_home {
-        let home = normalize_home(&home);
-        if home.is_empty() || !Path::new(&home).is_absolute() {
+    // 默认数据目录：模式决定取值。
+    // - native / root：由后端推导，忽略手填的路径；
+    // - custom：必须是绝对路径；
+    // - last：不还原指针（双击进上次用过的环境），路径存空串。
+    if let Some(mode) = patch.default_home_mode {
+        let mode = mode.trim().to_string();
+        if !mode.is_empty() && !crate::model::Config::is_home_mode(&mode) {
             return Err(AppError::new(
                 "E1012",
-                format!("默认数据目录必须是绝对路径：{home}"),
+                format!("defaultHomeMode 只能是 native / root / custom / last：{mode}"),
             ));
         }
-        cfg.default_home = home;
+        if !mode.is_empty() {
+            cfg.default_home_mode = mode;
+        }
+    }
+    if let Some(home) = patch.default_home {
+        let home = normalize_home(&home);
+        if home.is_empty() {
+            // 留空 = 跟随上次用过的环境
+            cfg.default_home_mode = crate::model::HOME_MODE_LAST.to_string();
+        } else if cfg.default_home_mode == crate::model::HOME_MODE_CUSTOM
+            || cfg.default_home_mode.is_empty()
+        {
+            if !Path::new(&home).is_absolute() {
+                return Err(AppError::new(
+                    "E1012",
+                    format!("默认数据目录必须是绝对路径：{home}"),
+                ));
+            }
+            cfg.default_home_mode = crate::model::HOME_MODE_CUSTOM.to_string();
+            cfg.default_home = home;
+        }
     }
     if let Some(v) = patch.launch_timeout_sec {
         cfg.launch_timeout_sec = v;

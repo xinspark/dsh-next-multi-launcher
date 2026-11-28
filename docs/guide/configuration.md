@@ -5,14 +5,14 @@
 | 字段 | 默认 | 说明 |
 |---|---|---|
 | 数据目录树根 `homeRoot` | `%USERPROFILE%` | 决定**新建实例时 home 的默认值**：`<homeRoot>\.dsh-<id>`；**留空 = 跟随 `%USERPROFILE%`**，仍可手改 |
-| 默认数据目录 `defaultHome` | `%USERPROFILE%\.dsh` | 双击桌面图标应进入的环境；启动成功后指针还原到它 |
+| 默认数据目录 `defaultHome` + `defaultHomeMode` | `native`（原生 DSH 的 `%USERPROFILE%\.dsh`） | 双击桌面图标进入的环境。四态：`native`（原生 DSH）/ `root`（跟随数据目录树根）/ `custom`（自定义绝对路径）/ `last`（**上次用过**：不还原指针，双击进上次使用的环境）。后端的 `defaultHome` 由模式推导，只有 `custom` 是用户填的值 |
 | 下载加速前缀 `downloadMirror` | `https://gh-proxy.com` | 作用于**安装包下载、版本目录 API、更新检查**；清空 = 不经加速前缀（请求仍走系统代理）。第三方服务会失效，失效就换一个或清空 |
 | 启动超时 | 90 秒 | 夹取 10–600 |
 | 轮询间隔 | 500 毫秒 | 夹取 100–5000 |
 | 启动成功后还原指针 | 开 | 关掉后指针会停留在最后启动的实例 |
 | 运行权限 | 只读显示 | 管理员 / 标准用户 |
 
-改「数据目录树根」时：只有当 `defaultHome` 仍等于「旧根的 `.dsh`」才会跟随，用户自定义过就不动。
+改「数据目录树根」时：只有 `defaultHomeMode = root` 才会跟着重算；`native` / `custom` / `last` 一律不动（改根不该改掉双击习惯）。
 留空保存等价于「跟随 `%USERPROFILE%`」。
 
 ## 初始化向导

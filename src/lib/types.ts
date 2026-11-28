@@ -23,6 +23,8 @@ export interface LastPointer {
 export interface Config {
   schemaVersion: number;
   defaultHome: string;
+  /** 默认数据目录四态：native（原生 DSH）/ root（跟随树根）/ custom / last（上次用过） */
+  defaultHomeMode: 'native' | 'root' | 'custom' | 'last';
   /** 数据目录树根：新建实例 home 的默认值前缀（`<homeRoot>\.dsh-<id>`） */
   homeRoot: string;
   launchTimeoutSec: number;
@@ -144,6 +146,7 @@ export interface InstancePayload {
 }
 
 export interface ConfigPatch {
+  defaultHomeMode?: string;
   defaultHome?: string;
   homeRoot?: string;
   launchTimeoutSec?: number;

@@ -62,7 +62,7 @@
 | **停止** | 优雅退出 → 超时 → 强制结束整组（含 host 子进程） |
 | **权限** | 关键目录不可写时自动请求管理员，界面可手动触发 |
 | **原生对齐** | 1249 个设计 token 从 `app.asar` 抽取；控件几何、字阶、浮层表面按原生规格逐项对齐（两道门禁防漂移） |
-| **可验证** | 89 项 Rust 单测、22 项端到端断言、文案与样式静态门、UI 自动化检查 |
+| **可验证** | 94 项 Rust 单测、24 项端到端断言、文案与样式静态门、UI 自动化检查 |
 
 ## 界面
 
@@ -190,7 +190,7 @@ pnpm check                        # svelte-check（0 error 是门槛）
 pnpm verify                       # 设计 token 门禁
 pnpm lint:css                     # 样式门禁（禁 hex / 圆角只用 token / 字号成对 / 字重）
 cargo test --manifest-path src-tauri/Cargo.toml
-node tools/e2e.mjs                # 端到端（替身进程，22 项断言）
+node tools/e2e.mjs                # 端到端（替身进程，24 项断言）
 node tools/check-links.mjs        # 文档链接校验
 pnpm tauri build --no-bundle      # 出 exe
 ```

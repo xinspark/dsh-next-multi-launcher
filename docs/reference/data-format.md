@@ -45,6 +45,7 @@
 {
   "schemaVersion": 1,
   "defaultHome": "C:\\Users\\<用户名>\\.dsh",
+  "defaultHomeMode": "native",
   "homeRoot": "C:\\Users\\<用户名>",
   "launchTimeoutSec": 90,
   "pollIntervalMs": 500,
@@ -57,7 +58,8 @@
 
 | 字段 | 说明 |
 |---|---|
-| `defaultHome` | 双击桌面图标应进入的环境；启动成功后指针还原到它 |
+| `defaultHome` | 双击桌面图标应进入的环境。取值由 `defaultHomeMode` 决定：`native`/`root` 由后端推导，`custom` 是用户值，`last` 为空串 |
+| `defaultHomeMode` | `native`（原生 DSH 的 `%USERPROFILE%\\.dsh`，出厂默认）/ `root`（`<homeRoot>\\.dsh`）/ `custom` / `last`（不还原指针，双击进上次用过的环境）。旧配置没有此键时按值推断 |
 | `homeRoot` | 新建实例时 home 的**默认值**前缀（`<homeRoot>\.dsh-<id>`），不限制手改；**空串 = 跟随 `%USERPROFILE%`** |
 | `launchTimeoutSec` | 启动超时，夹取 10–600 |
 | `pollIntervalMs` | 进程轮询间隔，夹取 100–5000 |

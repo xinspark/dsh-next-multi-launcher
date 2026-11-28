@@ -5,6 +5,7 @@
   import { api, errorText, type UiError } from './api';
   import Switch from './Switch.svelte';
   import DirPickButton from './DirPickButton.svelte';
+  import SelectMenu from './SelectMenu.svelte';
   import { online, checkUpdate as checkUpdateShared } from './refresh.svelte.js';
   import { RELEASES_URL, REPO_URL, STAR_URL } from './links';
 
@@ -12,6 +13,7 @@
     config: Config;
     lang: Lang;
     dataDir: string;
+    userProfile: string;
     logDir: string;
     versionsDir: string;
     t: (key: string, vars?: Record<string, string | number>) => string;
@@ -21,11 +23,26 @@
     onOpenPath: (path: string, create?: boolean) => Promise<void> | void;
   }
 
-  let { config, lang, dataDir, logDir, versionsDir, t, onSave, onToggleLang, onRerunOnboarding, onOpenPath }: Props =
+  let { config, lang, dataDir, userProfile, logDir, versionsDir, t, onSave, onToggleLang, onRerunOnboarding, onOpenPath }: Props =
     $props();
 
   let homeRoot = $state(untrack(() => config.homeRoot ?? ''));
   let defaultHome = $state(untrack(() => config.defaultHome ?? ''));
+  // 默认数据目录四态：native（原生）/ root（跟随树根）/ custom / last（上次用过）
+  let homeMode = $state(untrack(() => (config.defaultHomeMode ?? 'native') as string));
+
+  const HOME_MODES = ['native', 'root', 'custom', 'last'] as const;
+  const homeModeOptions = $derived(
+    HOME_MODES.map((m) => ({ value: m, label: t(`settings.homeMode.${m}`) }))
+  );
+  /** 非自定义模式下，界面只显示后端会推导出的值 */
+  const derivedDefaultHome = $derived(
+    homeMode === 'native'
+      ? `${(userProfile ?? '').replace(/[\\/]+$/, '')}\\.dsh`
+      : homeMode === 'root'
+        ? `${(homeRoot.trim() || userProfile || '').replace(/[\\/]+$/, '')}\\.dsh`
+        : ''
+  );
   let timeoutSec = $state(untrack(() => config.launchTimeoutSec));
   let pollMs = $state(untrack(() => config.pollIntervalMs));
   let restorePointer = $state(untrack(() => config.restorePointerAfterLaunch));
@@ -60,7 +77,9 @@
 
   const dirty = $derived(
     canonRoot(homeRoot) !== canonRoot(config.homeRoot ?? '') ||
-      canonHome(defaultHome) !== canonHome(config.defaultHome ?? '') ||
+      homeMode !== (config.defaultHomeMode ?? 'native') ||
+      (homeMode === 'custom' &&
+        canonHome(defaultHome) !== canonHome(config.defaultHome ?? '')) ||
       timeoutSec !== config.launchTimeoutSec ||
       pollMs !== config.pollIntervalMs ||
       restorePointer !== config.restorePointerAfterLaunch ||
@@ -71,6 +90,7 @@
   function reset() {
     homeRoot = config.homeRoot ?? '';
     defaultHome = config.defaultHome ?? '';
+    homeMode = config.defaultHomeMode ?? 'native';
     timeoutSec = config.launchTimeoutSec;
     pollMs = config.pollIntervalMs;
     restorePointer = config.restorePointerAfterLaunch;
@@ -84,7 +104,8 @@
     try {
       const saved = await onSave({
         homeRoot: homeRoot.trim(),
-        defaultHome: defaultHome.trim(),
+        defaultHomeMode: homeMode,
+        defaultHome: homeMode === 'custom' ? defaultHome.trim() : undefined,
         launchTimeoutSec: timeoutSec,
         pollIntervalMs: pollMs,
         restorePointerAfterLaunch: restorePointer,
@@ -95,6 +116,7 @@
       // 不回填的话"草稿 ≠ 已保存值"永远成立，保存按钮和未保存提示都下不去。
       homeRoot = saved.homeRoot ?? '';
       defaultHome = saved.defaultHome ?? '';
+      homeMode = saved.defaultHomeMode ?? 'native';
       timeoutSec = saved.launchTimeoutSec;
       pollMs = saved.pollIntervalMs;
       restorePointer = saved.restorePointerAfterLaunch;
@@ -188,22 +210,31 @@
         <span>{t('settings.defaultHome')}</span>
         <span class="field-hint">{t('settings.defaultHomeHint')}</span>
       </div>
-      <div class="inline">
-        <input class="input" bind:value={defaultHome} />
-        <DirPickButton
-          label={t('settings.pick')}
-          onpick={(dir) => {
-            defaultHome = dir;
-          }}
-          onerror={(err) => {
-            error = errorText(err as UiError);
-          }}
-        />
-        <button class="btn ghost" onclick={() => (defaultHome = '')}>{t('settings.clear')}</button>
-      </div>
-      {#if !defaultHome.trim()}
+      <SelectMenu
+        value={homeMode}
+        options={homeModeOptions}
+        label={t('settings.defaultHome')}
+        onchange={(next) => (homeMode = next)}
+      />
+      {#if homeMode === 'custom'}
+        <div class="inline">
+          <input class="input" bind:value={defaultHome} placeholder={derivedDefaultHome} />
+          <DirPickButton
+            label={t('settings.pick')}
+            onpick={(dir) => {
+              defaultHome = dir;
+            }}
+            onerror={(err) => {
+              error = errorText(err as UiError);
+            }}
+          />
+        </div>
+      {:else if homeMode === 'last'}
         <span class="field-hint warn">{t('settings.defaultHomeEmpty')}</span>
+      {:else}
+        <span class="field-hint mono">{derivedDefaultHome}</span>
       {/if}
+      <span class="field-hint">{t(`settings.homeMode.${homeMode}.hint`)}</span>
     </div>
   </section>
 
