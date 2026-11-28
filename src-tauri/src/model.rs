@@ -540,11 +540,15 @@ mod onboarding_tests {
         let native = default_home_native();
 
         assert_eq!(
-            cfg_with(HOME_MODE_NATIVE, "D:\\stale", "").sanitized().default_home,
+            cfg_with(HOME_MODE_NATIVE, "D:\\stale", "")
+                .sanitized()
+                .default_home,
             native
         );
         assert_eq!(
-            cfg_with(HOME_MODE_LAST, &native, "").sanitized().default_home,
+            cfg_with(HOME_MODE_LAST, &native, "")
+                .sanitized()
+                .default_home,
             ""
         );
         assert_eq!(
@@ -559,7 +563,9 @@ mod onboarding_tests {
     #[test]
     fn restore_target_is_none_for_last_mode() {
         assert_eq!(
-            cfg_with(HOME_MODE_LAST, "", "").sanitized().restore_target(),
+            cfg_with(HOME_MODE_LAST, "", "")
+                .sanitized()
+                .restore_target(),
             None
         );
         assert_eq!(
