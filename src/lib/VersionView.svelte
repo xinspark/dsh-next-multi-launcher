@@ -2,13 +2,21 @@
   import { onMount, untrack } from 'svelte';
   import type { CatalogEntry, DiscoverCandidate, VersionInfo } from './types';
   import { api, errorText, truncate, type UiError } from './api';
-  import { NATIVE_DOWNLOAD_URL, NEXT_OFFICIAL_URL, NEXT_RELEASES_URL, REPO_URL } from './links';
+  import {
+    NATIVE_DOWNLOAD_URL,
+    NATIVE_RELEASES_URL,
+    NATIVE_REPO_URL,
+    NATIVE_SITE_URL,
+    NEXT_OFFICIAL_URL,
+    NEXT_RELEASES_URL,
+    NEXT_REPO_URL
+  } from './links';
   import { online, refreshCurrent } from './refresh.svelte.js';
   import DirPickButton from './DirPickButton.svelte';
 
   interface Props {
     versions: VersionInfo[];
-    /** 下载加速前缀（设置里可改）；空串 = 直连 GitHub */
+    /** 下载加速前缀（设置里可改）；空串 = 不经加速前缀（仍走系统代理） */
     downloadMirror?: string;
     t: (key: string, vars?: Record<string, string | number>) => string;
     onChanged: () => Promise<void> | void;
@@ -258,28 +266,37 @@
         <span class="load-error-mark" aria-hidden="true">!</span>
         <span class="load-error-title">{t('versions.loadFailed')}</span>
         <span class="load-error-detail" title={online.errors[channel]}>
-          {truncate(online.errors[channel], 72)}
+          {truncate(online.errors[channel], 96)}
         </span>
         <span class="spacer"></span>
         <button
           class="btn tiny ghost"
           onclick={refresh}
-          disabled={online.loadingChannel === channel}
+          disabled={online.loadingChannel === channel || online.loadingPair}
         >
-          {online.loadingChannel === channel ? t('versions.loading') : t('versions.retry')}
+          {online.loadingChannel === channel || online.loadingPair
+            ? t('versions.loading')
+            : t('versions.retry')}
         </button>
       </div>
       {#if channel !== 'native'}
         <div class="field-hint">{t('versions.netHint')}</div>
       {/if}
-    {:else if online.loadingChannel === channel && !online.catalogs[channel]}
+    {/if}
+
+    {#if online.loadingChannel === channel && !online.catalogs[channel]}
       <div class="loading-row" role="status">
         <span class="spinner" aria-hidden="true"></span>
         <span>{t('versions.loading')}</span>
       </div>
     {:else if !online.catalogs[channel] || online.catalogs[channel].length === 0}
-      <div class="empty">{t('versions.empty')}</div>
+      {#if !online.errors[channel]}
+        <div class="empty">{t('versions.empty')}</div>
+      {/if}
     {:else}
+      {#if online.errors[channel] && online.loadedAt}
+        <div class="field-hint">{t('versions.staleHint', { time: online.loadedAt })}</div>
+      {/if}
       {#each shownEntries(channel) as entry (entry.tag)}
         <div class="row-item">
           <span class="tag">{entry.tag === 'latest' ? t('versions.latestTag') : entry.tag}</span>
@@ -299,8 +316,12 @@
               {t('versions.kernelUnknown')}
             </span>
           {/if}
-          <span class="field-hint">{dateText(entry.publishedAt)}</span>
-          <span class="field-hint">{sizeText(entry.size)}</span>
+          {#if channel === 'native'}
+            <span class="field-hint">{t('versions.nativeOnlyLatest')}</span>
+          {:else}
+            <span class="field-hint">{dateText(entry.publishedAt)}</span>
+            <span class="field-hint">{sizeText(entry.size)}</span>
+          {/if}
           <span class="spacer"></span>
           {#if isInstalled(entry.appVersion ?? entry.tag)}
             <span class="badge">{t('versions.installed')}</span>
@@ -313,7 +334,7 @@
                 withMirror(channel === 'native' ? NATIVE_DOWNLOAD_URL : entry.url || NEXT_RELEASES_URL)
               )}
           >
-            {channel === 'native' ? t('versions.openOfficial') : t('versions.download')}
+            {t('versions.download')}
           </button>
         </div>
       {/each}
@@ -326,15 +347,27 @@
       {/if}
     {/if}
 
-    <!-- 失败时这两个入口最重要：留在卡片底部，永远可点 -->
+    <!-- 三个入口在各渠道的位置固定一致：Releases → GitHub → 官网，只换目标地址 -->
     <div class="inline wrap">
       <button
         class="btn tiny ghost"
-        onclick={() => openExternal(channel === 'native' ? NEXT_OFFICIAL_URL : NEXT_RELEASES_URL)}
+        onclick={() =>
+          openExternal(channel === 'native' ? NATIVE_RELEASES_URL : NEXT_RELEASES_URL)}
       >
         {t('versions.openReleases')}
       </button>
-      <button class="btn tiny ghost" onclick={() => openExternal(REPO_URL)}>GitHub</button>
+      <button
+        class="btn tiny ghost"
+        onclick={() => openExternal(channel === 'native' ? NATIVE_REPO_URL : NEXT_REPO_URL)}
+      >
+        GitHub
+      </button>
+      <button
+        class="btn tiny ghost"
+        onclick={() => openExternal(channel === 'native' ? NATIVE_SITE_URL : NEXT_OFFICIAL_URL)}
+      >
+        {t('versions.openSite')}
+      </button>
     </div>
   </section>
 

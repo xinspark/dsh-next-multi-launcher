@@ -168,6 +168,17 @@ export function mockCall(cmd: string, args?: Record<string, unknown>): unknown {
       };
       return catalog[String(args?.channel ?? 'next')] ?? [];
     }
+    case 'catalog_pair': {
+      const pair: Record<string, unknown[]> = {
+        next: [
+          { channel: 'next', tag: 'v2.0.24-next', publishedAt: '2026-11-18T00:00:00Z', size: 397000000, assetName: 'DSH-Desktop-Setup-2.0.24-next-x64.exe', kind: 'installer', url: 'https://example.com/a.exe', prerelease: false }
+        ],
+        preview: [
+          { channel: 'next-preview', tag: 'v2.0.24-beta.2', publishedAt: '2026-11-23T00:00:00Z', size: 397000000, assetName: 'DSH-Desktop-Beta-2.0.24-beta.2-x64.exe', kind: 'installer', url: 'https://example.com/c.exe', prerelease: true }
+        ]
+      };
+      return pair;
+    }
     case 'version_scan':
       return versions;
     case 'version_discover':

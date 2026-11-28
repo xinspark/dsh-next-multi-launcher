@@ -15,7 +15,7 @@
     logDir: string;
     versionsDir: string;
     t: (key: string, vars?: Record<string, string | number>) => string;
-    onSave: (patch: ConfigPatch) => Promise<void>;
+    onSave: (patch: ConfigPatch) => Promise<Config>;
     onToggleLang: () => void;
     onRerunOnboarding: () => void;
     onOpenPath: (path: string, create?: boolean) => Promise<void> | void;
@@ -47,14 +47,25 @@
     `${(homeRoot.trim() || t('settings.rootFallback')).replace(/[\\/]+$/, '')}\\.dsh-<ID>`
   );
 
+  // 后端保存时会归一化（去首尾空白、去尾部斜杠 / 分隔符）：比较必须用同一套规则，
+  // 否则"点一下预设就变脏、保存完还脏"（2026-11-28 现场）。
+  const canonMirror = (v: string) => v.trim().replace(/\/+$/, '');
+  const canonRoot = (v: string) => v.trim().replace(/[\\/]+$/, '');
+  // 与 store::normalize_home 对齐：trim → "/" 转 "\" → 去尾部 "\"（但保留盘根 "C:\\"）
+  const canonHome = (v: string) => {
+    let out = v.trim().replace(/\//g, '\\');
+    while (out.length > 3 && out.endsWith('\\')) out = out.slice(0, -1);
+    return out;
+  };
+
   const dirty = $derived(
-    homeRoot !== (config.homeRoot ?? '') ||
-      defaultHome !== (config.defaultHome ?? '') ||
+    canonRoot(homeRoot) !== canonRoot(config.homeRoot ?? '') ||
+      canonHome(defaultHome) !== canonHome(config.defaultHome ?? '') ||
       timeoutSec !== config.launchTimeoutSec ||
       pollMs !== config.pollIntervalMs ||
       restorePointer !== config.restorePointerAfterLaunch ||
       theme !== (config.theme ?? 'system') ||
-      downloadMirror !== (config.downloadMirror ?? '')
+      canonMirror(downloadMirror) !== canonMirror(config.downloadMirror ?? '')
   );
 
   function reset() {
@@ -63,7 +74,7 @@
     timeoutSec = config.launchTimeoutSec;
     pollMs = config.pollIntervalMs;
     restorePointer = config.restorePointerAfterLaunch;
-    downloadMirror = config.downloadMirror ?? '';
+    downloadMirror = canonMirror(config.downloadMirror ?? '');
     error = null;
   }
 
@@ -71,15 +82,24 @@
     saving = true;
     error = null;
     try {
-      await onSave({
+      const saved = await onSave({
         homeRoot: homeRoot.trim(),
         defaultHome: defaultHome.trim(),
         launchTimeoutSec: timeoutSec,
         pollIntervalMs: pollMs,
         restorePointerAfterLaunch: restorePointer,
-        downloadMirror: downloadMirror.trim(),
+        downloadMirror: canonMirror(downloadMirror),
         theme
       });
+      // 用落盘后的值回填草稿：后端会做归一化（尾部斜杠 / 分隔符），
+      // 不回填的话"草稿 ≠ 已保存值"永远成立，保存按钮和未保存提示都下不去。
+      homeRoot = saved.homeRoot ?? '';
+      defaultHome = saved.defaultHome ?? '';
+      timeoutSec = saved.launchTimeoutSec;
+      pollMs = saved.pollIntervalMs;
+      restorePointer = saved.restorePointerAfterLaunch;
+      downloadMirror = saved.downloadMirror ?? '';
+      theme = (saved.theme ?? 'system').trim() || 'system';
     } catch (err) {
       error = errorText(err as UiError);
     } finally {
@@ -226,12 +246,20 @@
         <span>{t('settings.downloadMirror')}</span>
         <span class="field-hint">{t('settings.downloadMirrorHint')}</span>
       </div>
-      <input class="input" bind:value={downloadMirror} placeholder="https://gh-proxy.com/" />
+      <input
+        class="input"
+        bind:value={downloadMirror}
+        placeholder={t('settings.downloadMirrorPlaceholder')}
+      />
       <div class="inline wrap">
         {#each MIRROR_PRESETS as preset (preset)}
-          <button class="btn tiny ghost" onclick={() => (downloadMirror = preset)}>{preset}</button>
+          <button class="btn tiny ghost" onclick={() => (downloadMirror = canonMirror(preset))}>
+            {preset}
+          </button>
         {/each}
-        <button class="btn tiny ghost" onclick={() => (downloadMirror = '')}>{t('settings.clear')}</button>
+        <button class="btn tiny ghost" onclick={() => (downloadMirror = '')}>
+          {t('settings.mirrorDirect')}
+        </button>
       </div>
       <span class="field-hint">{t('settings.downloadMirrorNote')}</span>
     </div>

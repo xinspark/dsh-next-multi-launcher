@@ -2,6 +2,7 @@
 import { invoke } from '@tauri-apps/api/core';
 import { mockCall } from './mock';
 import type {
+  CatalogPair,
   Config,
   PermissionReport,
   ConfigPatch,
@@ -76,6 +77,7 @@ export const api = {
   removeVersion: (tag: string) => call<void>('version_remove', { tag }),
   discoverVersions: () => call<DiscoverCandidate[]>('version_discover'),
   catalogList: (channel: string) => call<CatalogEntry[]>('catalog_list', { channel }),
+  catalogPair: () => call<CatalogPair>('catalog_pair'),
 
   openUrl: (url: string) => call<void>('open_url', { url }),
   updateCheck: () => call<UpdateInfo>('update_check'),

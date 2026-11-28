@@ -54,13 +54,28 @@ export async function loadCatalog(ch: CatalogChannel, force = false): Promise<vo
   }
 }
 
-/** 两个 DSH-NEXT 渠道一次拉齐（界面切换 tab 不再等网络） */
+/**
+ * 两条 DSH-NEXT 渠道一次拉齐。
+ *
+ * 走 **一次** `catalog_pair` 请求：正式与预览本来就是同一份 releases 清单的两个视图，
+ * 分开请求等于把同一份约 600 KB 拉两遍，还会让"一条连接被截断"看起来像"某个渠道坏了"。
+ * 失败时保留上一次成功的清单（界面继续可点），只把错误挂到两条渠道上。
+ */
 export async function loadNextPair(force = false): Promise<void> {
   if (online.loadingPair) return;
   if (!force && online.catalogs.next && online.catalogs['next-preview']) return;
   online.loadingPair = true;
-  await Promise.all([loadCatalog('next', force), loadCatalog('next-preview', force)]);
-  online.loadingPair = false;
+  online.errors = { ...online.errors, next: '', 'next-preview': '' };
+  try {
+    const pair = await api.catalogPair();
+    online.catalogs = { ...online.catalogs, next: pair.next, 'next-preview': pair.preview };
+    online.loadedAt = new Date().toLocaleTimeString();
+  } catch (err) {
+    const message = errorText(err as UiError);
+    online.errors = { ...online.errors, next: message, 'next-preview': message };
+  } finally {
+    online.loadingPair = false;
+  }
 }
 
 export async function checkUpdate(force = false): Promise<void> {

@@ -69,9 +69,12 @@ const zh: Dict = {
   'settings.defaultHomeEmpty': '未设置：双击 DSH-NEXT 桌面图标会落到上次用过的环境',
   'settings.restorePointerWarn': '关闭后，启动实例会改指针且不还原，从 DSH 内部重启可能串台',
   'settings.downloadMirror': '下载加速前缀（可选）',
-  'settings.downloadMirrorHint': 'GitHub 在国内常连不上；填了就会把安装包地址拼到这个前缀后面',
+  'settings.downloadMirrorHint':
+    'GitHub 在国内常连不上；填了会把它拼在 GitHub 的下载地址与 API 地址前面（版本目录、更新检查、安装包都走它）',
+  'settings.downloadMirrorPlaceholder': '留空 = 不经加速前缀',
+  'settings.mirrorDirect': '不经前缀（清空）',
   'settings.downloadMirrorNote':
-    '第三方加速服务随时可能失效：留空＝直连 GitHub。下面两个是实测可用的示例，失效了就换一个或清空。',
+    '上面两个是 2026-11 实测可用的示例，第三方服务随时可能失效，失效了就换一个或清空。留空＝不经加速前缀，请求仍走系统代理。',
   'settings.openDataDir': '打开数据目录',
   'settings.openVersionsDir': '打开版本目录',
   'settings.openLogDir': '打开日志目录',
@@ -149,6 +152,7 @@ const zh: Dict = {
   'versions.registered': '已登记版本',
   'versions.count': '{count} 个',
   'versions.kernel': '内核 {kernel}',
+  'versions.staleHint': '下面是上次成功（{time}）的清单；本次刷新失败，原因见上。',
   'versions.appKind.unpacked': '解包目录',
   'versions.appKind.unpackedHint':
     '这棵树用的是解包的 resources\\app 目录（换包 / 打补丁后的形态），不是原版 app.asar。启动器按同样的顺序识别，不影响多开。',
@@ -176,11 +180,13 @@ const zh: Dict = {
   'versions.kernelUnknownHint':
     '官网只提供安装器，不公开该版本的内核信息；安装后本启动器也不支持导入原生 DSH。',
   'versions.netHint':
-    '国内网络直连 GitHub 经常失败或很慢：点「重试」，或改用「打开 Releases」在浏览器里下载（浏览器走系统代理）。',
+    '本程序同样走系统代理（环境变量 HTTP(S)_PROXY，其次是 Windows 的「Internet 选项」）；没有代理时访问 GitHub 经常失败或很慢：点「重试」，或改用「打开 Releases」在浏览器里下载。',
   'versions.installed': '已安装',
   'versions.openOfficial': '打开官方下载',
   'versions.download': '浏览器下载',
   'versions.openReleases': '打开 Releases',
+  'versions.openSite': '前往官网',
+  'versions.nativeOnlyLatest': '官网只提供最新版',
   'versions.local': '本地导入',
   'versions.current': '当前可用：{tag}',
   'versions.imported': '版本已导入',
@@ -415,9 +421,12 @@ const en: Dict = {
   'settings.defaultHomeEmpty': 'Not set: double-clicking the desktop icon opens the last used environment',
   'settings.restorePointerWarn': 'When off, launching rewrites the pointer without restoring it; restarting inside DSH may land on another instance',
   'settings.downloadMirror': 'Download mirror prefix (optional)',
-  'settings.downloadMirrorHint': 'GitHub is frequently unreachable in mainland China; the installer URL is prefixed with this',
+  'settings.downloadMirrorHint':
+    'GitHub is frequently unreachable in mainland China; the prefix is prepended to GitHub download and API URLs (catalog, update check, installers)',
+  'settings.downloadMirrorPlaceholder': 'empty = no accelerator prefix',
+  'settings.mirrorDirect': 'No prefix (clear)',
   'settings.downloadMirrorNote':
-    'Third-party accelerators die over time: empty means direct GitHub. The two presets below were reachable when tested; replace or clear when they stop working.',
+    'The two presets above were reachable when tested in 2026-11. Third-party accelerators die over time — swap or clear them when they stop working. Empty means no prefix; requests still use the system proxy.',
   'settings.openDataDir': 'Open data folder',
   'settings.openVersionsDir': 'Open versions folder',
   'settings.openLogDir': 'Open log folder',
@@ -495,6 +504,7 @@ const en: Dict = {
   'versions.registered': 'Registered versions',
   'versions.count': '{count}',
   'versions.kernel': 'kernel {kernel}',
+  'versions.staleHint': 'Showing the last successful list ({time}); this refresh failed — see above.',
   'versions.appKind.unpacked': 'unpacked',
   'versions.appKind.unpackedHint':
     'This tree runs from an unpacked resources\\app folder (re-packaged or patched) instead of app.asar. The launcher resolves both, so multi-open is unaffected.',
@@ -513,7 +523,7 @@ const en: Dict = {
   'versions.installer': 'installer',
   'versions.portable': 'portable',
   'versions.netHint':
-    'Direct GitHub access often fails or is slow in mainland China: hit Retry, or use Open releases to download in the browser (which follows the system proxy).',
+    'This app also uses the system proxy (HTTP(S)_PROXY env vars, then Windows Internet Settings); without one, GitHub access often fails or is slow: hit Retry, or use Open releases to download in the browser.',
   'versions.latest': 'latest',
   'versions.latestTag': 'latest',
   'versions.appVersion': 'app {version}',
@@ -526,6 +536,8 @@ const en: Dict = {
   'versions.openOfficial': 'Official download',
   'versions.download': 'Browser download',
   'versions.openReleases': 'Open releases',
+  'versions.openSite': 'Official site',
+  'versions.nativeOnlyLatest': 'Latest only',
   'versions.local': 'Local import',
   'versions.current': 'in use: {tag}',
   'versions.imported': 'Version imported',

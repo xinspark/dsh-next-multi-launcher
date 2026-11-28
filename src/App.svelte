@@ -463,9 +463,12 @@
   }
 
   async function saveSettings(patch: ConfigPatch) {
-    await api.setConfig(patch);
+    // 后端会把输入归一化（去掉尾部 \ 或 /），所以把落盘后的值交回设置页，
+    // 否则草稿与已保存值永远差一个斜杠，"有未保存的修改"就再也消不掉。
+    const saved = await api.setConfig(patch);
     notify(t('toast.settingsSaved'));
     await refresh();
+    return saved;
   }
 
   /** 切视图并同步到 hash（可分享、可刷新保持） */

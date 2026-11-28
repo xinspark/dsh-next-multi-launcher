@@ -9,6 +9,8 @@
 //! 只做清单与链接，真正的下载由前端触发（浏览器或下载器）。
 
 use serde::Serialize;
+use serde_json::Value;
+use std::error::Error;
 use std::time::Duration;
 
 /// DSH-NEXT 仓库。
@@ -42,6 +44,14 @@ pub struct CatalogEntry {
     /// `latest` 本身不是固定地址，是每次加载**实时**取最新 release 得到的。
     #[serde(skip_serializing_if = "Option::is_none")]
     pub app_version: Option<String>,
+}
+
+/// 两条 DSH-NEXT 渠道的清单（同一次请求的结果）。
+#[derive(Debug, Clone, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CatalogPair {
+    pub next: Vec<CatalogEntry>,
+    pub preview: Vec<CatalogEntry>,
 }
 
 /// 资产的形态标签，前端据此显示「安装包 / 便携版」。
@@ -113,10 +123,25 @@ pub fn pick_asset<'a>(names: impl IntoIterator<Item = &'a str>) -> Option<(&'a s
 pub fn list(channel: &str, mirror: &str) -> Result<Vec<CatalogEntry>, String> {
     match channel {
         "native" => Ok(native_entry()),
-        "next" => github_entries(false, mirror),
-        "next-preview" => github_entries(true, mirror),
+        "next" => Ok(entries_from(&fetch_releases(mirror)?, false)),
+        "next-preview" => Ok(entries_from(&fetch_releases(mirror)?, true)),
         other => Err(format!("未知渠道：{other}")),
     }
+}
+
+/**
+ * 两条 DSH-NEXT 渠道共用**一次**请求。
+ *
+ * 正式与预览是同一份 `/releases?per_page=30` 的不同视图，只是按 `prerelease` 分流。
+ * 各发一次等于把同一份约 600 KB 拉两遍：既费未登录配额，也会让"一条连接被截断"
+ * 看起来像"某个渠道坏了"——2026-11-28 现场就是这么误判的。
+ */
+pub fn list_pair(mirror: &str) -> Result<(Vec<CatalogEntry>, Vec<CatalogEntry>), String> {
+    let releases = fetch_releases(mirror)?;
+    Ok((
+        entries_from(&releases, false),
+        entries_from(&releases, true),
+    ))
 }
 
 /// 原生 DSH：只有一条 latest，且无法校验（官网不提供哈希）。
@@ -179,44 +204,155 @@ pub(crate) fn github_error(code: u16, reset_at: Option<i64>) -> String {
     }
 }
 
-fn github_entries(want_prerelease: bool, mirror: &str) -> Result<Vec<CatalogEntry>, String> {
-    let client = reqwest::blocking::Client::builder()
+/// 默认加速前缀：第三方代理随时可能失效，所以取清单时**不经前缀再试一次**（见 `fetch_releases`）。
+pub const DEFAULT_MIRROR: &str = "https://gh-proxy.com/";
+
+const RELEASES_API: &str =
+    "https://api.github.com/repos/anywhere-labs/dsh-desktop/releases?per_page=30";
+
+/// 拼接 API 地址：`mirror` 为空 = 不经加速前缀（仍会走系统代理）。
+fn api_url(mirror: &str) -> String {
+    let prefix = mirror.trim().trim_end_matches('/');
+    if prefix.is_empty() {
+        RELEASES_API.to_string()
+    } else {
+        format!("{prefix}/{RELEASES_API}")
+    }
+}
+
+/// 把错误链摊平。外层往往只有一句 `error decoding response body`，
+/// 真正原因（读到一半断、返回的是 HTML、证书问题）藏在 source 里。
+fn error_chain(err: &dyn Error) -> String {
+    let mut parts = vec![err.to_string()];
+    let mut src = err.source();
+    while let Some(s) = src {
+        parts.push(s.to_string());
+        src = s.source();
+    }
+    parts.join(" ← ")
+}
+
+/// 统一的网络客户端：连接 5 s、整体 20 s。
+///
+/// 分开设的理由：经系统代理建立隧道可能慢（连接超时该早点斩），
+/// 而整段响应体约 680 KB，读完需要余量——只给一个 10 s 总超时，
+/// 就会在"头回来了、body 读到一半"时失败（2026-11-28 现场）。
+pub(crate) fn http_client() -> Result<reqwest::blocking::Client, String> {
+    reqwest::blocking::Client::builder()
         .user_agent(concat!(
             "dsh-next-multi-launcher/",
             env!("CARGO_PKG_VERSION")
         ))
-        .timeout(Duration::from_secs(10))
+        .connect_timeout(Duration::from_secs(5))
+        .timeout(Duration::from_secs(20))
         .build()
-        .map_err(|e| format!("初始化网络客户端失败：{e}"))?;
+        .map_err(|e| format!("初始化网络客户端失败：{e}"))
+}
 
-    let base = format!("https://api.github.com/repos/{NEXT_REPO}/releases?per_page=30");
-    // 配了加速前缀就连 API 一起走它（实测 gh-proxy.com 能代理 api.github.com）
-    let prefix = mirror.trim().trim_end_matches('/');
-    let url = if prefix.is_empty() {
-        base
-    } else {
-        format!("{prefix}/{base}")
-    };
+/// 一次尝试的结果：`Err((retryable, 文案))`。
+///
+/// `retryable` 只对**传输层/解码**问题为真（连接断、读到一半断、响应不是 JSON）；
+/// HTTP 4xx/5xx 不重试——限流与 404 重试只会更快耗尽配额。
+type Attempt = Result<Vec<Value>, (bool, String)>;
+
+fn fetch_once(client: &reqwest::blocking::Client, url: &str, via: &str) -> Attempt {
     let resp = client
-        .get(&url)
+        .get(url)
         .header("Accept", "application/vnd.github+json")
         .send()
-        .map_err(|e| format!("请求失败：{e}"))?;
-    if !resp.status().is_success() {
-        let status = resp.status().as_u16();
-        // `X-RateLimit-Reset`（Unix 秒）能直接告诉用户几点恢复，比干说“稍后重试”有用
+        .map_err(|err| (true, format!("{via}请求失败：{}", error_chain(&err))))?;
+    let status = resp.status();
+    if !status.is_success() {
+        // `X-RateLimit-Reset`（Unix 秒）能直接告诉用户几点恢复
         let reset = resp
             .headers()
             .get("x-ratelimit-reset")
             .and_then(|v| v.to_str().ok())
             .and_then(|s| s.trim().parse::<i64>().ok());
-        return Err(github_error(status, reset));
+        return Err((
+            false,
+            format!("{via}{}", github_error(status.as_u16(), reset)),
+        ));
     }
-    let body: serde_json::Value = resp.json().map_err(|e| format!("解析响应失败：{e}"))?;
-    let Some(list) = body.as_array() else {
-        return Err("响应不是数组".to_string());
-    };
+    let ctype = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("?")
+        .to_string();
+    let bytes = resp.bytes().map_err(|err| {
+        (
+            true,
+            format!(
+                "{via}读取响应失败（Content-Type {ctype}）：{}",
+                error_chain(&err)
+            ),
+        )
+    })?;
+    match serde_json::from_slice::<Value>(&bytes) {
+        Ok(Value::Array(list)) => Ok(list),
+        Ok(_) => Err((
+            true,
+            format!(
+                "{via}响应不是数组（{} B，Content-Type {ctype}）",
+                bytes.len()
+            ),
+        )),
+        Err(err) => Err((
+            true,
+            format!(
+                "{via}响应不是 JSON（{} B，Content-Type {ctype}）：{err}",
+                bytes.len()
+            ),
+        )),
+    }
+}
 
+/// 取一份 release 清单：先按设置的加速前缀，失败再**不经前缀**兜底；每条路最多试两次。
+///
+/// 兜底是必须的：默认带加速前缀，代理挂了不能等于"上不了网"。
+fn fetch_releases(mirror: &str) -> Result<Vec<Value>, String> {
+    let client = http_client()?;
+    let prefix = mirror.trim().trim_end_matches('/');
+    let mut hops: Vec<&str> = Vec::new();
+    if !prefix.is_empty() {
+        hops.push(prefix);
+    }
+    hops.push("");
+
+    let mut failures: Vec<String> = Vec::new();
+    for hop in hops {
+        let url = api_url(hop);
+        let via = if hop.is_empty() {
+            "不经加速前缀 ".to_string()
+        } else {
+            format!("经 {hop} ")
+        };
+        let mut last: Option<String> = None;
+        for attempt in 0..2 {
+            if attempt == 1 {
+                // 瞬时抖动给一次几乎不花时间的重试
+                std::thread::sleep(Duration::from_millis(300));
+            }
+            match fetch_once(&client, &url, &via) {
+                Ok(list) => return Ok(list),
+                Err((retryable, msg)) => {
+                    last = Some(msg);
+                    if !retryable {
+                        break;
+                    }
+                }
+            }
+        }
+        if let Some(msg) = last {
+            failures.push(msg);
+        }
+    }
+    Err(failures.join("；"))
+}
+
+/// 一份 release 清单 → 某个渠道的条目（含 `latest`）。纯函数，好测。
+fn entries_from(list: &[Value], want_prerelease: bool) -> Vec<CatalogEntry> {
     let mut out = Vec::new();
     for rel in list {
         let prerelease = rel
@@ -293,7 +429,7 @@ fn github_entries(want_prerelease: bool, mirror: &str) -> Result<Vec<CatalogEntr
         latest.tag = "latest".to_string();
         out.insert(0, latest);
     }
-    Ok(out)
+    out
 }
 
 #[cfg(test)]
@@ -325,6 +461,67 @@ mod tests {
     #[test]
     fn unknown_channel_is_an_error() {
         assert!(list("bogus", "").is_err());
+    }
+
+    fn sample_release(tag: &str, prerelease: bool, asset: &str, size: u64) -> Value {
+        serde_json::json!({
+            "tag_name": tag,
+            "prerelease": prerelease,
+            "published_at": "2026-11-28T00:00:00Z",
+            "body": "上游版本：DeepSeek Harness v0.2.2-rc.5",
+            "assets": [{
+                "name": asset,
+                "size": size,
+                "browser_download_url": format!("https://example.com/{asset}"),
+                "digest": null
+            }]
+        })
+    }
+
+    #[test]
+    fn api_url_composes_mirror_prefix() {
+        assert_eq!(api_url(""), RELEASES_API);
+        assert_eq!(api_url("   "), RELEASES_API);
+        let via_mirror = format!("https://gh-proxy.com/{RELEASES_API}");
+        assert_eq!(api_url("https://gh-proxy.com/"), via_mirror);
+        assert_eq!(api_url("https://gh-proxy.com"), via_mirror);
+        assert_eq!(api_url("  https://gh-proxy.com/  "), via_mirror);
+    }
+
+    /// 一次请求的载荷要能同时切出两条渠道（2026-11-28 那次误判的根源就是各拉一遍）。
+    #[test]
+    fn entries_from_splits_one_payload_into_two_channels() {
+        let payload = vec![
+            sample_release(
+                "v2.0.24-next",
+                false,
+                "DSH-Desktop-Setup-2.0.24-next-x64.exe",
+                100,
+            ),
+            sample_release(
+                "v2.0.24-beta.2",
+                true,
+                "DSH-Desktop-Beta-2.0.24-beta.2-x64.exe",
+                200,
+            ),
+            // 旧的稳定通道（无 -next 后缀）已经不被 NEXT 使用，应被丢掉
+            sample_release("v2.0.20", false, "DSH-Desktop-Setup-2.0.20-x64.exe", 300),
+            // 没有任何可用资产
+            sample_release("v2.0.19-next", false, "notes.txt", 1),
+        ];
+
+        let next = entries_from(&payload, false);
+        assert_eq!(next.len(), 2, "1 条正式 + latest");
+        assert_eq!(next[0].tag, "latest");
+        assert_eq!(next[0].app_version.as_deref(), Some("v2.0.24-next"));
+        assert_eq!(next[1].tag, "v2.0.24-next");
+        assert_eq!(next[1].kernel_version.as_deref(), Some("0.2.2-rc.5"));
+
+        let preview = entries_from(&payload, true);
+        assert_eq!(preview.len(), 2, "1 条预览 + latest");
+        assert_eq!(preview[1].tag, "v2.0.24-beta.2");
+        assert!(preview[1].prerelease);
+        assert_eq!(preview[0].tag, "latest");
     }
 
     #[test]

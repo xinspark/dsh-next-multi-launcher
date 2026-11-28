@@ -367,6 +367,7 @@ pub fn run() {
             commands::open_path,
             commands::open_url,
             commands::catalog_list,
+            commands::catalog_pair,
             commands::update_check,
             commands::health,
             commands::permission_report,

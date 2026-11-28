@@ -596,7 +596,7 @@ pub async fn update_check(app: tauri::AppHandle) -> crate::update::UpdateInfo {
         (Some(tag), _) if info.has_update => {
             logger.info(format!("发现新版本 {tag}（当前 {}）", info.current));
         }
-        (None, Some(err)) => logger.info(format!("更新检查失败：{err}")),
+        (None, Some(err)) => logger.warn(format!("更新检查失败：{err}")),
         _ => {}
     }
     info
@@ -755,8 +755,44 @@ pub async fn catalog_list(
             .download_mirror
             .clone()
     };
-    tauri::async_runtime::spawn_blocking(move || crate::catalog::list(&channel, &mirror))
+    let label = channel.clone();
+    let result =
+        tauri::async_runtime::spawn_blocking(move || crate::catalog::list(&channel, &mirror))
+            .await
+            .map_err(|e| AppError::new("E1000", format!("版本目录任务失败：{e}")))?;
+    if let Err(err) = &result {
+        use tauri::Manager;
+        app.state::<AppState>()
+            .logger()
+            .warn(format!("版本目录（{label}）请求失败：{err}"));
+    }
+    result.map_err(|e| AppError::new("E1013", e))
+}
+/// DSH-NEXT 两条渠道一次取回（同一次 releases 请求）。
+///
+/// 正式与预览本来就是同一份清单的两个视图；分开请求会把它拉两遍，
+/// 还会让"一条连接被截断"显示成"只有正式源坏了"。
+#[tauri::command]
+pub async fn catalog_pair(app: tauri::AppHandle) -> Result<crate::catalog::CatalogPair, AppError> {
+    let mirror = {
+        use tauri::Manager;
+        app.state::<AppState>()
+            .config
+            .lock()
+            .unwrap()
+            .download_mirror
+            .clone()
+    };
+    let result = tauri::async_runtime::spawn_blocking(move || crate::catalog::list_pair(&mirror))
         .await
-        .map_err(|e| AppError::new("E1000", format!("版本目录任务失败：{e}")))?
+        .map_err(|e| AppError::new("E1000", format!("版本目录任务失败：{e}")))?;
+    if let Err(err) = &result {
+        use tauri::Manager;
+        app.state::<AppState>()
+            .logger()
+            .warn(format!("版本目录（next + preview）请求失败：{err}"));
+    }
+    result
+        .map(|(next, preview)| crate::catalog::CatalogPair { next, preview })
         .map_err(|e| AppError::new("E1013", e))
 }

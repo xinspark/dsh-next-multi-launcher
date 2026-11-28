@@ -32,7 +32,10 @@ pub struct Config {
     pub poll_interval_ms: u64,
     /// 启动成功后是否把指针还原为 `default_home`（默认 true）。
     pub restore_pointer_after_launch: bool,
-    /// 下载加速前缀（可选）：GitHub 安装包地址前面拼上它再交给浏览器。
+    /// 下载加速前缀：GitHub 安装包与 API 地址前面拼上它再请求。
+    ///
+    /// 默认 `DEFAULT_MIRROR`（gh-proxy.com）；留空 = 直连。无论填不填，
+    /// 请求失败都会再直连重试一次，所以代理挂掉不等于"上不了网"。
     /// 空串 = 直连 GitHub。第三方代理随时会失效，所以做成用户可改的配置，
     /// 不在代码里写死任何一家。
     #[serde(default)]
@@ -66,7 +69,7 @@ impl Default for Config {
             launch_timeout_sec: 90,
             poll_interval_ms: 500,
             restore_pointer_after_launch: true,
-            download_mirror: String::new(),
+            download_mirror: crate::catalog::DEFAULT_MIRROR.to_string(),
             theme: "system".to_string(),
             onboarding: OnboardingState::default(),
             last_pointer: None,

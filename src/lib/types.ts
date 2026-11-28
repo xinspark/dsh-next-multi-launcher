@@ -28,7 +28,7 @@ export interface Config {
   launchTimeoutSec: number;
   pollIntervalMs: number;
   restorePointerAfterLaunch: boolean;
-  /** 下载加速前缀：空串 = 直连 GitHub（第三方代理会失效，故做成可改配置） */
+  /** 下载加速前缀：空串 = 不经加速前缀（请求仍走系统代理） */
   downloadMirror: string;
   /** 主题：system / light / dark */
   theme?: string;
@@ -191,6 +191,12 @@ export interface UpdateInfo {
 }
 
 /** 版本目录条目（三渠道共用） */
+/** 两条 DSH-NEXT 渠道的清单（后端一次请求切分出来的） */
+export interface CatalogPair {
+  next: CatalogEntry[];
+  preview: CatalogEntry[];
+}
+
 export interface CatalogEntry {
   channel: 'next' | 'next-preview' | 'native' | string;
   tag: string;

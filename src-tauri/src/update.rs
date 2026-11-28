@@ -4,7 +4,6 @@
 //! 失败一律静默降级为 `error`，由前端决定是否提示——断网不该在界面上报错。
 
 use serde::Serialize;
-use std::time::Duration;
 
 /// 本仓库（更新检查用）。
 pub const REPO: &str = "xinspark/dsh-next-multi-launcher";
@@ -66,28 +65,61 @@ fn api_url(mirror: &str) -> String {
 /// `mirror` 是设置里的「下载加速前缀」：GitHub API 在国内常不可达，
 /// 配了前缀就一起走它（实测 `gh-proxy.com` 可代理 `api.github.com`）。
 pub fn check(current: &str, mirror: &str) -> UpdateInfo {
-    let url = api_url(mirror);
-    let client = match reqwest::blocking::Client::builder()
-        .user_agent(concat!(
-            "dsh-next-multi-launcher/",
-            env!("CARGO_PKG_VERSION")
-        ))
-        .timeout(Duration::from_secs(8))
-        .build()
-    {
+    let client = match crate::catalog::http_client() {
         Ok(c) => c,
-        Err(e) => return failed(current, format!("初始化网络客户端失败：{e}")),
+        Err(e) => return failed(current, e),
     };
 
-    let resp = match client
+    let prefix = mirror.trim().trim_end_matches('/');
+    // 与版本目录同一套策略：先按设置（默认带加速前缀），失败再不经前缀兜底
+    let mut hops: Vec<&str> = Vec::new();
+    if !prefix.is_empty() {
+        hops.push(prefix);
+    }
+    hops.push("");
+
+    let mut failures: Vec<String> = Vec::new();
+    for hop in hops {
+        let mut last: Option<String> = None;
+        for attempt in 0..2 {
+            if attempt == 1 {
+                std::thread::sleep(std::time::Duration::from_millis(300));
+            }
+            match fetch_latest(&client, hop) {
+                Ok(body) => return parse(current, &body),
+                Err((retryable, msg)) => {
+                    last = Some(msg);
+                    if !retryable {
+                        break;
+                    }
+                }
+            }
+        }
+        if let Some(msg) = last {
+            failures.push(msg);
+        }
+    }
+    failed(current, failures.join("；"))
+}
+
+/// 取 `/releases/latest`；错误文本带上"经某前缀 / 不经前缀"与真实原因。
+///
+/// 返回 `(retryable, 文案)`：传输层与解码问题值得重试一次，HTTP 4xx/5xx 不值得。
+fn fetch_latest(
+    client: &reqwest::blocking::Client,
+    hop: &str,
+) -> Result<serde_json::Value, (bool, String)> {
+    let url = api_url(hop);
+    let via = if hop.is_empty() {
+        "不经加速前缀 ".to_string()
+    } else {
+        format!("经 {hop} ")
+    };
+    let resp = client
         .get(&url)
         .header("Accept", "application/vnd.github+json")
         .send()
-    {
-        Ok(r) => r,
-        Err(e) => return failed(current, format!("请求失败：{e}")),
-    };
-
+        .map_err(|e| (true, format!("{via}请求失败：{e}")))?;
     if !resp.status().is_success() {
         let status = resp.status().as_u16();
         let reset = resp
@@ -95,14 +127,36 @@ pub fn check(current: &str, mirror: &str) -> UpdateInfo {
             .get("x-ratelimit-reset")
             .and_then(|v| v.to_str().ok())
             .and_then(|s| s.trim().parse::<i64>().ok());
-        return failed(current, crate::catalog::github_error(status, reset));
+        return Err((
+            false,
+            format!("{via}{}", crate::catalog::github_error(status, reset)),
+        ));
     }
+    let ctype = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("?")
+        .to_string();
+    let bytes = resp.bytes().map_err(|e| {
+        (
+            true,
+            format!("{via}读取响应失败（Content-Type {ctype}）：{e}"),
+        )
+    })?;
+    serde_json::from_slice::<serde_json::Value>(&bytes).map_err(|e| {
+        (
+            true,
+            format!(
+                "{via}响应不是 JSON（{} B，Content-Type {ctype}）：{e}",
+                bytes.len()
+            ),
+        )
+    })
+}
 
-    let body: serde_json::Value = match resp.json() {
-        Ok(v) => v,
-        Err(e) => return failed(current, format!("解析响应失败：{e}")),
-    };
-
+/// 解析 `/releases/latest` 的响应体。
+fn parse(current: &str, body: &serde_json::Value) -> UpdateInfo {
     let tag = body
         .get("tag_name")
         .and_then(|v| v.as_str())
