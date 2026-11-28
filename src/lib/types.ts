@@ -55,6 +55,8 @@ export interface VersionInfo {
   dir: string;
   exe?: string;
   asar?: string;
+  /** app 入口形态：asar（原版）/ dir（换包后的解包目录）/ none */
+  appKind?: 'asar' | 'dir' | 'none';
   shellVersion: string;
   kernelVersion: string;
   valid: boolean;

@@ -11,6 +11,7 @@ const versions: VersionInfo[] = [
     dir: 'C:\\Users\\demo\\AppData\\Local\\DSH-NEXT-Multi\\versions\\2.0.21-next',
     exe: 'C:\\Users\\demo\\AppData\\Local\\DSH-NEXT-Multi\\versions\\2.0.21-next\\DSH NEXT.exe',
     asar: 'C:\\Users\\demo\\AppData\\Local\\DSH-NEXT-Multi\\versions\\2.0.21-next\\resources\\app.asar',
+    appKind: 'asar',
     shellVersion: '2.0.21-next',
     kernelVersion: '0.2.1-rc.4',
     valid: true,
@@ -18,12 +19,25 @@ const versions: VersionInfo[] = [
     linkTarget: 'C:\\Program Files\\DSH NEXT'
   },
   {
+    // 换包态：没有 app.asar，入口是 resources\\app\\package.json
+    tag: '2.0.24-next',
+    dir: 'C:\\Users\\demo\\AppData\\Local\\DSH-NEXT-Multi\\versions\\2.0.24-next',
+    exe: 'C:\\Users\\demo\\AppData\\Local\\DSH-NEXT-Multi\\versions\\2.0.24-next\\DSH NEXT.exe',
+    appKind: 'dir',
+    shellVersion: '2.0.24-next',
+    kernelVersion: '0.2.2-rc.5',
+    valid: true,
+    isLink: true,
+    linkTarget: 'C:\\Program Files\\DSH NEXT'
+  },
+  {
     tag: '2.0.20-next',
     dir: 'C:\\Users\\demo\\AppData\\Local\\DSH-NEXT-Multi\\versions\\2.0.20-next',
+    appKind: 'none',
     shellVersion: '2.0.20-next',
     kernelVersion: '0.2.0-rc.9',
     valid: false,
-    invalidReason: '缺少 resources\\app.asar',
+    invalidReason: '缺少 resources\\app.asar 或 resources\\app\\package.json',
     isLink: false
   }
 ];

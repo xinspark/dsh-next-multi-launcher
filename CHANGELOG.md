@@ -5,6 +5,25 @@
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，
 版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [1.1.6] - 2026-11-28
+
+### 修复
+
+- **换包（解包目录）形态的安装树被误判为无效**：Purge 一类工具会把 `resources\app.asar`
+  移走、换成解包的 `resources\app\` 目录（Electron 原生支持这种入口——换包后运行中的渲染进程
+  命令行就是 `--app-path=…\resources\app`）。启动器原先只认 `app.asar`，于是版本页显示
+  「无效：缺少 resources\app.asar」，新建实例与改版本被 `E1004` 挡住。
+  现在新增 `appmeta.rs`：按 Electron 的顺序（`app.asar` → `app` → `default_app.asar`）解析入口，
+  版本号、内核版本、`valid` 判定都从命中入口的 `package.json` 读；
+  `versions.rs` / `store.rs` / `discover.rs` / `errors.rs` 里四处重复的判据统一收口。
+  `VersionInfo` 新增 `appKind`（`asar` / `dir` / `none`），版本页对解包态显示中性的「解包目录」徽标。
+- `E1004` 文案改为「缺少 DSH NEXT.exe 或 app 入口（app.asar / app 目录）」。
+
+### 测试
+
+- 单测 84 → 89（`appmeta` 四条解析路径、解包版本树扫描、换回 asar 后立刻改判）；
+- `tools/e2e.mjs` 19 → 22：新增 A8（只有解包目录时版本仍有效 / 读到正确版本号 / 换回 asar 后仍有效）。
+
 ## [1.1.5] - 2026-11-19
 
 ### 变更

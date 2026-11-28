@@ -52,6 +52,26 @@
 - 上游有低完整性启动拦截（`lowIntegrityAtStartup`，低 IL 下弹框并 `app.exit(1)`）：启动器本身不降低完整性，
   常规使用碰不到；在低完整性宿主里拉起 DSH-NEXT 会被上游直接拒绝。
 
+
+### 换包（解包目录）形态：2026-11-28 现场
+
+Purge 一类插件/工具会把 `resources\app.asar` **移走**，改成解包的 `resources\app\` 目录，
+好在磁盘上直接改宿主代码。Electron 对此是一等支持（`app.asar` → `app` → `default_app.asar`），
+所以这不是损坏，而是另一种合法形态。启动器原先只认 `app.asar`，于是把整棵树判成无效。
+
+现场取证（2.0.24-next）：
+
+| 证据 | 值 |
+|---|---|
+| `resources\` 内容 | 没有 `app.asar`；有 `app\`（含 `package.json`、`lib\`、`node_modules\`）与 `app.asar.purge-<token>.bak`（273,991,626 B） |
+| 交接文件 | `app.asar.purge-handoff.json`：`phase: complete`、`"Archive preserved. Open DSH manually to load disk patches."` |
+| 运行中进程 | 渲染进程命令行 `--app-path=<安装>\resources\app`（改前是 `...\resources\app.asar`） |
+| `app\package.json` | `version` / `dependencies["@deepseek-ai/dsh"]` 与 asar 内的清单完全一致 |
+
+判定规则（`appmeta.rs`）：按 Electron 的顺序找入口，命中即用；**名字精确匹配**，
+因为换包工具会在同一层留下 `app.asar.purge-*.bak`、`app.dshpurge-prev` 这类旁证。
+版本号、内核版本、`valid` 判定都从命中入口的 `package.json` 读，两种形态共用一套字段提取。
+
 ### 2.0.23 这一版动了什么（与启动器相关的部分）
 
 | 变化 | 对启动器的影响 |
@@ -92,6 +112,7 @@ DSH-NEXT 自带的实例 / profile 切换**只隔离插件系统**（`plugins/`�
 | `home` → `userData = <home>\electron-user-data` | `scan.rs`、`launcher.rs` | 进程归属反推失败，列表全部显示"已停止" |
 | 进程命令行含 `--user-data-dir=<home>\electron-user-data`（gpu/renderer）或 `<home>\profiles\desktop`（host） | `scan.rs` | 同上 |
 | 安全模式：命令行含 `--next-safe-mode`，或 userData 落在 `electron-user-data\safe-mode` | `scan.rs` | 安全模式徽标与提示条失效 |
+| 安装树里 app 的入口 = `resources\app.asar`，或换包后的 `resources\app\package.json`（Electron 的搜索顺序：`app.asar` → `app` → `default_app.asar`） | `appmeta.rs`（`resolve` / `read_package`） | 只认 asar 会把换包后的树判成「无效：缺少 `resources\app.asar`」，新建/改实例被 `E1004` 挡（2026-11-28 实测；1.1.6 起两种形态都认） |
 | `versions\<tag>` 链接指向的安装树被原地升级后，`app.asar!/package.json.version` 才是真实版本 | `versions.rs`（`reconcile`） | 不跟随 → 版本页显示旧版本号、在线列表认不出「已安装」、实例版本字段停在旧号 |
 | 定位文件与 last-home 的根 = `app.getPath('appData')` 下的 `DSH NEXT\home`（`lib/main.js:3583` 定义、`:6281` 调用） | `launcher.rs`（`isolateAppData` 实验位） | **2.0.23-next 实测：`app.getPath('appData')` 不跟随 `APPDATA` 环境变量**（私有目录为空），该实验位无效、保持关闭；实例内重启仍串台 |
 

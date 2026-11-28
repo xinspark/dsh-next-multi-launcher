@@ -21,16 +21,38 @@ fn json_u64(v: &Value) -> Option<u64> {
     }
 }
 
+/// 一份应用清单里启动器需要的字段。
+///
+/// 两个来源共用同一套读法：`app.asar!/package.json`（原版安装）与
+/// `resources\app\package.json`（解包 / 换包后的安装）。字段语义完全一致，
+/// 所以不按来源分家。
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub struct AsarPackage {
+pub struct AppPackage {
     /// `package.json` 的 `version`
     pub shell_version: String,
     /// `dependencies["@deepseek-ai/dsh"]`
     pub kernel_version: String,
 }
 
+/// 从已解析的 `package.json` 里取壳版本与内核版本（读不到就是 `"?"`，不猜）。
+pub fn from_json(pkg: &Value) -> AppPackage {
+    AppPackage {
+        shell_version: pkg
+            .get("version")
+            .and_then(Value::as_str)
+            .unwrap_or("?")
+            .to_string(),
+        kernel_version: pkg
+            .get("dependencies")
+            .and_then(|d| d.get("@deepseek-ai/dsh"))
+            .and_then(Value::as_str)
+            .unwrap_or("?")
+            .to_string(),
+    }
+}
+
 /// 读 `app.asar!/package.json` 里的壳版本与内核版本。
-pub fn read_package(asar: &Path) -> Result<AsarPackage, String> {
+pub fn read_package(asar: &Path) -> Result<AppPackage, String> {
     let mut file = File::open(asar).map_err(|e| format!("打开失败：{e}"))?;
     let mut head = [0u8; 16];
     file.read_exact(&mut head)
@@ -82,22 +104,7 @@ pub fn read_package(asar: &Path) -> Result<AsarPackage, String> {
     let pkg: Value =
         serde_json::from_slice(&body).map_err(|e| format!("package.json 不是 JSON：{e}"))?;
 
-    let shell_version = pkg
-        .get("version")
-        .and_then(Value::as_str)
-        .unwrap_or("?")
-        .to_string();
-    let kernel_version = pkg
-        .get("dependencies")
-        .and_then(|d| d.get("@deepseek-ai/dsh"))
-        .and_then(Value::as_str)
-        .unwrap_or("?")
-        .to_string();
-
-    Ok(AsarPackage {
-        shell_version,
-        kernel_version,
-    })
+    Ok(from_json(&pkg))
 }
 
 #[cfg(test)]

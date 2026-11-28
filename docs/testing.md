@@ -9,7 +9,7 @@
 
 ## 1. 自动化测试
 
-### 1.1 单元测试（84 项）
+### 1.1 单元测试（89 项）
 
 ```powershell
 cargo test --manifest-path src-tauri/Cargo.toml
@@ -31,11 +31,11 @@ cargo test --manifest-path src-tauri/Cargo.toml
 实测：
 
 ```
-running 84 tests
-test result: ok. 84 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out
+running 89 tests
+test result: ok. 89 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out
 ```
 
-### 1.2 端到端（替身进程，19 项断言）
+### 1.2 端到端（替身进程，22 项断言）
 
 `tools/e2e-stub` 编译一个**行为与真身一致**的替身 `DSH NEXT.exe`：读指针 → 拉起
 `--user-data-dir=<home>\electron-user-data` 子进程与 `--expose-internals … <home>\profiles\desktop` 的 host → 存活。
@@ -60,10 +60,12 @@ PASS  A7 隔离模式启动成功
 PASS  A7 全局指针已还原为默认
 PASS  A7 进程落到它自己的 home
 PASS  A7 私有 APPDATA 已建
+PASS  A8 只有解包目录时版本仍有效 / 读到正确版本号
+PASS  A8 换回 asar 后仍有效
 PASS  强制停止 lab1 / lab2
 PASS  停止后没有残留的 e2e 实例
 PASS  指针文件恢复为测试前内容
-[e2e] 19/19 通过
+[e2e] 22/22 通过
 ```
 
 | 用例 | 覆盖点 |
@@ -217,7 +219,7 @@ hint: 找到 2 个候选
 | M0 环境 | 五项工具链、编译链 | 手工命令 | ✅ |
 | M1 取证 | token 抽取 1249 条、两次运行逐字节相同 | `extract-tokens` + 哈希比对 | ✅ |
 | M2 骨架 | 指针对照、真实进程识别、实例名回读、配置自愈 | `--e2e-status` / `--scan-debug` / 单测 | ✅ |
-| M3 管道 | A1–A7 | `tools/e2e.mjs` | ✅ 19/19 |
+| M3 管道 | A1–A8 | `tools/e2e.mjs` | ✅ 22/22 |
 | M4 操作 | 停止 / 归档 / 删除 / 版本 | 单测 + 界面禁用状态 | ✅ |
 | M5 对齐 | token 门禁、`pnpm check`、`cargo test` | 命令 | ✅ |
 

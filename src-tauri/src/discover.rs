@@ -26,7 +26,7 @@ pub struct DiscoverCandidate {
     pub path: String,
     /// 来源：`shortcut` / `registry` / `common` / `process`
     pub source: String,
-    /// 目录里同时有 `DSH NEXT.exe` 与 `resources\app.asar`
+    /// 目录里同时有 `DSH NEXT.exe` 与 app 入口（`resources\app.asar` 或解包目录）
     pub valid: bool,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub shell_version: Option<String>,
@@ -63,7 +63,7 @@ pub fn scan(registered: &[PathBuf]) -> Vec<DiscoverCandidate> {
         .into_iter()
         .map(|(dir, source)| {
             let info: VersionInfo = versions::inspect_dir(&dir, "probe");
-            let valid = info.exe.is_some() && info.asar.is_some();
+            let valid = info.valid;
             let registered = registered.iter().any(|r| same_path(r, &dir));
             DiscoverCandidate {
                 path: dir.to_string_lossy().to_string(),
@@ -350,7 +350,7 @@ fn from_processes() -> Vec<(String, String)> {
             .ends_with(versions::EXE_NAME.to_lowercase().as_str())
         {
             if let Some(parent) = Path::new(exe).parent() {
-                if parent.join("resources").join("app.asar").is_file() {
+                if crate::appmeta::resolve(parent).is_some() {
                     out.push((parent.to_string_lossy().to_string(), "process".into()));
                 }
             }

@@ -12,6 +12,7 @@
 | 启动失败 `E1003` | 该 home 是否已有别的实例在跑 | [§3](#3-e1003-数据目录已被占用) |
 | 启动失败 `E1005` | 版本树完整性、杀软、指针权限 | [§3](#3-e1003-数据目录已被占用) |
 | 启动失败 `E1006` | 版本与参数是否匹配（退出码在 detail 里） | [§3](#3-e1003-数据目录已被占用) |
+| 版本页显示「无效：缺少 resources\app.asar」 | 安装树是否被换包成了解包的 `resources\app` | [§7](#7-版本显示无效缺少-appasar) |
 | 重启后进了默认实例 | 是否在 DSH-NEXT 内部点了重启 | [§4](#4-重启相关) |
 | 实例显示「安全模式」但没想进 | 上次启动是否带了 `--next-safe-mode` | [§4](#4-重启相关) |
 | 双击图标进错环境 | 顶栏「全局指针」值与 `defaultHome` | [§5](#5-双击图标进错环境) |
@@ -102,6 +103,22 @@ Stop-Process -Name explorer -Force; Start-Process explorer
 Remove-Item "$env:LOCALAPPDATA\IconCache.db" -Force -ErrorAction SilentlyContinue
 ie4uinit.exe -show
 ```
+
+## 7. 版本显示无效（缺少 app.asar）
+
+现象：版本页某条显示「无效：缺少 resources\app.asar」，同时新建实例的版本下拉是空的、
+改实例版本也选不到它。
+
+判据：这棵树被换包类工具（如 Purge）改成了**解包目录**形态——`resources\app.asar` 被移走，
+换成 `resources\app\`（里面有 `package.json`），旁边留下 `app.asar.purge-*.bak`。
+Electron 本来就支持这种形态，运行不受影响，只是启动器原先只认 asar。
+
+处理：
+
+1. 1.1.6 起启动器按 Electron 的顺序识别两种入口（`app.asar` → `app\`），升级即恢复；
+   版本页那条会显示中性的「解包目录」徽标——这是说明，不是错误；
+2. 想换回原版：把 `app.asar.purge-*.bak` 改回 `app.asar`、删掉 `app\`，启动器同样识别（徽标消失）；
+3. 停在旧版本（≤1.1.5）时：**现有实例的启动/停止/重启照常**，只是不能新建实例或改版本，不必急着重装。
 
 ## 诊断命令
 

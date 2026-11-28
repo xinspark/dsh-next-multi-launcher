@@ -1,19 +1,23 @@
 //! 版本树扫描 / 登记 / 删除（设计说明 §4.3、§5.5）。
 //!
-//! 一个版本 = 一份完整安装树（`DSH NEXT.exe` + `resources\app.asar`）。
+//! 一个版本 = 一份完整安装树（`DSH NEXT.exe` + app 入口）。app 入口按 Electron 的顺序认：
+//! `resources\app.asar`，或换包后的 `resources\app\package.json`（见 [`crate::appmeta`]）。
 //! 登记默认**不复制**（300MB 起），而是在 `versions\<tag>` 建一个目录 junction 指过去；
 //! 这样扫描规则、路径形态、删除规则都不变，磁盘占用为零。
 
 use std::fs;
 use std::path::{Component, Path, PathBuf};
 
-use crate::asar;
+use crate::appmeta;
 use crate::errors::AppError;
 use crate::model::VersionInfo;
 use crate::store::Store;
 use crate::util::now_iso;
 
 pub const EXE_NAME: &str = "DSH NEXT.exe";
+
+/// 「没有 app 入口」时的统一说法：两种合法形态都列出来，用户才知道缺什么。
+pub const MISSING_APP: &str = "缺少 resources\\app.asar 或 resources\\app\\package.json";
 
 #[derive(Debug, Clone)]
 pub struct VersionScanner {
@@ -64,15 +68,15 @@ impl VersionScanner {
     pub fn register(&self, src: &Path) -> Result<VersionInfo, AppError> {
         let src = normalize_abs(src)?;
         let exe = src.join(EXE_NAME);
-        let asar = src.join("resources").join("app.asar");
-        if !exe.is_file() || !asar.is_file() {
+        let entry = appmeta::resolve(&src);
+        let Some(entry) = entry.filter(|_| exe.is_file()) else {
             return Err(AppError::new(
                 "E1004",
-                format!("{} 缺少 DSH NEXT.exe 或 resources\\app.asar", src.display()),
+                format!("{} 缺少 DSH NEXT.exe 或 {}", src.display(), MISSING_APP),
             ));
-        }
+        };
 
-        let tag = asar::read_package(&asar)
+        let tag = appmeta::read_package(&entry)
             .map(|p| p.shell_version)
             .unwrap_or_else(|_| "?".to_string());
         let tag = if tag == "?" || !is_safe_tag(&tag) {
@@ -228,28 +232,37 @@ fn remap_instances(store: &Store, from: &str, to: &str) {
 /// 目录 → 版本条目（纯读取，不落盘）。
 pub fn inspect_dir(dir: &Path, tag: &str) -> VersionInfo {
     let exe = dir.join(EXE_NAME);
-    let asar = dir.join("resources").join("app.asar");
     let exe_ok = exe.is_file();
-    let asar_ok = asar.is_file();
-    let (shell, kernel, read_err) = if asar_ok {
-        match asar::read_package(&asar) {
+    // 入口按 Electron 的顺序解析：`resources\app.asar` → `resources\app\package.json`。
+    // 换包类工具（把 asar 换成解包目录）之后，这棵树照样是可用版本。
+    let entry = appmeta::resolve(dir);
+    let app_kind = entry
+        .as_ref()
+        .map(|e| e.kind().to_string())
+        .unwrap_or_else(|| "none".to_string());
+    let (shell, kernel, read_err) = match &entry {
+        Some(app_entry) => match appmeta::read_package(app_entry) {
             Ok(pkg) => (pkg.shell_version, pkg.kernel_version, None),
             Err(err) => ("?".to_string(), "?".to_string(), Some(err)),
-        }
-    } else {
-        (
+        },
+        None => (
             "?".to_string(),
             "?".to_string(),
-            Some("缺少 resources\\app.asar".to_string()),
-        )
+            Some(MISSING_APP.to_string()),
+        ),
     };
 
     let invalid_reason = if !exe_ok {
         Some(format!("缺少 {EXE_NAME}"))
-    } else if !asar_ok {
-        Some("缺少 resources\\app.asar".to_string())
+    } else if entry.is_none() {
+        Some(MISSING_APP.to_string())
     } else {
         None
+    };
+
+    let asar_path = match &entry {
+        Some(appmeta::AppEntry::Asar(p)) => Some(p.to_string_lossy().to_string()),
+        _ => None,
     };
 
     let is_link_dir = is_link(dir);
@@ -265,7 +278,8 @@ pub fn inspect_dir(dir: &Path, tag: &str) -> VersionInfo {
         tag: tag.to_string(),
         dir: dir.to_string_lossy().to_string(),
         exe: exe_ok.then(|| exe.to_string_lossy().to_string()),
-        asar: asar_ok.then(|| asar.to_string_lossy().to_string()),
+        asar: asar_path,
+        app_kind,
         shell_version: shell,
         kernel_version: kernel,
         valid: invalid_reason.is_none(),
@@ -439,6 +453,49 @@ mod tests {
         let _ = fs::remove_dir_all(&dir);
         fs::create_dir_all(&dir).unwrap();
         dir
+    }
+
+    /// 解包 / 换包形态：`resources\app\package.json` 代替 `app.asar`。
+    fn fake_install_unpacked(dir: &Path, version: &str, kernel: &str) {
+        let app = dir.join("resources").join("app");
+        fs::create_dir_all(&app).unwrap();
+        fs::write(dir.join(EXE_NAME), b"stub").unwrap();
+        fs::write(
+            app.join("package.json"),
+            format!(
+                r#"{{"version":"{version}","dependencies":{{"@deepseek-ai/dsh":"{kernel}"}}}}"#
+            ),
+        )
+        .unwrap();
+        // 换包工具留下的旁证：既不是入口，也不能把它误认成入口
+        fs::write(
+            dir.join("resources").join("app.asar.purge-deadbeef.bak"),
+            b"backup",
+        )
+        .unwrap();
+    }
+
+    #[test]
+    fn scans_unpacked_install_as_valid() {
+        let root = temp_root("scan-unpacked");
+        let versions = root.join("versions");
+        fake_install_unpacked(&versions.join("2.0.24-next"), "2.0.24-next", "0.2.2-rc.5");
+
+        let list = VersionScanner::new(versions.clone()).scan();
+        assert_eq!(list.len(), 1);
+        let v = &list[0];
+        assert!(v.valid, "解包目录应判为有效：{:?}", v.invalid_reason);
+        assert_eq!(v.app_kind, "dir");
+        assert!(v.asar.is_none(), "解包态没有 asar 路径");
+        assert_eq!(v.shell_version, "2.0.24-next");
+        assert_eq!(v.kernel_version, "0.2.2-rc.5");
+
+        // 换回来的 asar 态也要认，并且 kind 立刻跟着变
+        fake_install(&versions.join("2.0.24-next"), "2.0.24-next", "0.2.2-rc.5");
+        let again = VersionScanner::new(versions.clone()).scan();
+        assert_eq!(again[0].app_kind, "asar");
+        assert!(again[0].valid && again[0].asar.is_some());
+        let _ = fs::remove_dir_all(root);
     }
 
     #[test]

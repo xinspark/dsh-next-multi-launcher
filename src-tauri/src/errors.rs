@@ -69,7 +69,9 @@ pub fn message_for(code: &str) -> &'static str {
         "E1001" => "无法写入数据目录指针（权限或占用） / cannot write pointer file",
         "E1002" => "指针回滚失败，请手工检查指针文件 / pointer rollback failed",
         "E1003" => "数据目录已被占用 / home already in use",
-        "E1004" => "版本目录无效：缺少 DSH NEXT.exe 或 app.asar / invalid version directory",
+        "E1004" => {
+            "版本目录无效：缺少 DSH NEXT.exe 或 app 入口（app.asar / app 目录） / invalid version directory"
+        }
         "E1005" => "启动超时（未看到该目录的进程）/ launch timed out",
         "E1006" => "启动后进程立即退出 / process exited immediately",
         "E1007" => "该路径不允许删除（盘根/系统目录/默认环境）/ unsafe delete target",

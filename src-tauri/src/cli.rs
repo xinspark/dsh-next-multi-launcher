@@ -211,8 +211,8 @@ fn selftest() -> i32 {
         "name": "versions",
         "ok": !versions.is_empty(),
         "detail": versions.iter().map(|v| json!({
-            "tag": v.tag, "valid": v.valid, "shell": v.shell_version,
-            "kernel": v.kernel_version, "reason": v.invalid_reason
+            "tag": v.tag, "valid": v.valid, "appKind": v.app_kind,
+            "shell": v.shell_version, "kernel": v.kernel_version, "reason": v.invalid_reason
         })).collect::<Vec<_>>()
     }));
     if versions.is_empty() {
@@ -474,7 +474,7 @@ fn e2e_status() -> i32 {
             "appRoot": crate::util::app_root().to_string_lossy(),
             "defaultHome": cfg.default_home,
             "pointer": {"path": pointer.path().to_string_lossy(), "home": pointer.read_home()},
-            "versions": versions.iter().map(|v| json!({"tag": v.tag, "valid": v.valid, "shell": v.shell_version, "kernel": v.kernel_version, "isLink": v.is_link, "linkTarget": v.link_target})).collect::<Vec<_>>(),
+            "versions": versions.iter().map(|v| json!({"tag": v.tag, "valid": v.valid, "appKind": v.app_kind, "shell": v.shell_version, "kernel": v.kernel_version, "isLink": v.is_link, "linkTarget": v.link_target})).collect::<Vec<_>>(),
             "instances": instances.iter().map(|i| json!({"id": i.id, "name": i.name, "home": i.home, "version": i.version, "archived": i.archived})).collect::<Vec<_>>(),
             "running": running.iter().map(|r| json!({"home": r.home, "shell": r.shell_pid, "host": r.host_pid, "startedAt": r.started_at})).collect::<Vec<_>>(),
             "staleVersions": stale

@@ -190,7 +190,10 @@ pub struct VersionInfo {
     pub exe: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub asar: Option<String>,
-    /// app.asar!/package.json `.version`；读不到就是 "?"，不猜。
+    /// app 入口的形态：`asar`（原版）、`dir`（解包 / 换包后的 `resources\app`）、`none`。
+    #[serde(default)]
+    pub app_kind: String,
+    /// app 入口 `package.json` 里的 `.version`；读不到就是 "?"，不猜。
     pub shell_version: String,
     /// `dependencies["@deepseek-ai/dsh"]`
     pub kernel_version: String,

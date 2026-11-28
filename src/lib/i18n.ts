@@ -149,6 +149,9 @@ const zh: Dict = {
   'versions.registered': '已登记版本',
   'versions.count': '{count} 个',
   'versions.kernel': '内核 {kernel}',
+  'versions.appKind.unpacked': '解包目录',
+  'versions.appKind.unpackedHint':
+    '这棵树用的是解包的 resources\\app 目录（换包 / 打补丁后的形态），不是原版 app.asar。启动器按同样的顺序识别，不影响多开。',
   'versions.online': '在线下载',
   'versions.browserHint': '点击会在浏览器中下载（暂无内置下载器）',
   'versions.channel.next': 'DSH-NEXT 正式',
@@ -315,8 +318,9 @@ const zh: Dict = {
   'dialog.version.scanEmpty': '没找到候选；请用上方「浏览」手动选择目录',
   'dialog.version.candidates': '扫描结果（勾选后批量导入）',
   'dialog.version.importSelected': '导入选中（{count}）',
-  'dialog.version.partialFail': '有 {count} 个导入失败（多为缺少 DSH NEXT.exe 或 app.asar）',
-  'dialog.version.invalidDir': '无效目录（缺少 DSH NEXT.exe 或 app.asar）',
+  'dialog.version.partialFail':
+    '有 {count} 个导入失败（多为缺少 DSH NEXT.exe，或既没有 app.asar 也没有 app 目录）',
+  'dialog.version.invalidDir': '无效目录（缺少 DSH NEXT.exe，或既没有 app.asar 也没有 app 目录）',
   'dialog.version.registered': '已登记',
   'dialog.version.source.shortcut': '快捷方式',
   'dialog.version.source.registry': '注册表',
@@ -491,6 +495,9 @@ const en: Dict = {
   'versions.registered': 'Registered versions',
   'versions.count': '{count}',
   'versions.kernel': 'kernel {kernel}',
+  'versions.appKind.unpacked': 'unpacked',
+  'versions.appKind.unpackedHint':
+    'This tree runs from an unpacked resources\\app folder (re-packaged or patched) instead of app.asar. The launcher resolves both, so multi-open is unaffected.',
   'versions.online': 'Download online',
   'versions.browserHint': 'Opens the browser for download (no built-in downloader yet)',
   'versions.channel.next': 'DSH-NEXT stable',
@@ -656,8 +663,10 @@ const en: Dict = {
   'dialog.version.scanEmpty': 'No candidates found; pick a directory manually above',
   'dialog.version.candidates': 'Scan results (select to import)',
   'dialog.version.importSelected': 'Import selected ({count})',
-  'dialog.version.partialFail': '{count} import(s) failed (usually missing DSH NEXT.exe or app.asar)',
-  'dialog.version.invalidDir': 'Not a valid install (missing DSH NEXT.exe or app.asar)',
+  'dialog.version.partialFail':
+    '{count} import(s) failed (usually missing DSH NEXT.exe, or neither app.asar nor an app folder)',
+  'dialog.version.invalidDir':
+    'Not a valid install (missing DSH NEXT.exe, or neither app.asar nor an app folder)',
   'dialog.version.registered': 'registered',
   'dialog.version.source.shortcut': 'shortcut',
   'dialog.version.source.registry': 'registry',

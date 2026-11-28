@@ -1,5 +1,6 @@
 //! DSH-NEXT 应用多开启动器 —— 核心库。
 
+pub mod appmeta;
 pub mod asar;
 pub mod catalog;
 pub mod cli;

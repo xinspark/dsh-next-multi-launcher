@@ -188,13 +188,17 @@ impl Store {
     fn assert_version_exists(&self, tag: &str) -> Result<(), AppError> {
         let dir = self.versions_dir.join(tag);
         let exe = dir.join("DSH NEXT.exe");
-        let asar = dir.join("resources").join("app.asar");
-        if exe.is_file() && asar.is_file() {
+        // app 入口有两种合法形态（asar / 解包目录），判定统一走 appmeta
+        if exe.is_file() && crate::appmeta::resolve(&dir).is_some() {
             Ok(())
         } else {
             Err(AppError::new(
                 "E1004",
-                format!("{} 缺少 DSH NEXT.exe 或 resources\\app.asar", dir.display()),
+                format!(
+                    "{} 缺少 DSH NEXT.exe 或 {}",
+                    dir.display(),
+                    crate::versions::MISSING_APP
+                ),
             ))
         }
     }

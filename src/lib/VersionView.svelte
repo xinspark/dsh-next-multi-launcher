@@ -190,6 +190,11 @@
       {#each versions as v (v.tag)}
         <div class="row-item" class:invalid={!v.valid}>
           <span class="tag">{v.tag}</span>
+          {#if v.valid && v.appKind === 'dir'}
+            <span class="badge kind" title={t('versions.appKind.unpackedHint')}>
+              {t('versions.appKind.unpacked')}
+            </span>
+          {/if}
           <span class="field-hint">
             {v.valid
               ? t('versions.kernel', { kernel: v.kernelVersion })

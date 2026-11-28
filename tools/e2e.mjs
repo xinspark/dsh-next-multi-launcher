@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// e2e.mjs —— 启动管道端到端验收（A1/A2/A3/A4/A5/A6/A7）。
+// e2e.mjs —— 启动管道端到端验收（A1/A2/A3/A4/A5/A6/A7/A8）。
 //
 // 做法：用 tools/e2e-stub 编一个替身 `DSH NEXT.exe`（行为与真身一致：读指针、起
 // `--user-data-dir=<home>\electron-user-data` 子进程、再起 host），放到隔离的
@@ -10,7 +10,16 @@
 // 用法：node tools/e2e.mjs
 
 import { spawn, spawnSync } from 'node:child_process';
-import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import {
+  copyFileSync,
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  renameSync,
+  rmSync,
+  writeFileSync
+} from 'node:fs';
 import { join, resolve } from 'node:path';
 
 const root = resolve('.');
@@ -340,6 +349,42 @@ async function main() {
   record('A7 私有 APPDATA 已建', existsSync(privateAppData), privateAppData);
   await runCli(['--e2e-stop', 'iso', '--force']);
   writeFileSync(cfgPath, cfgBefore, 'utf8');
+
+  // ---- A8：换包形态 —— app.asar 换成解包的 resources\app（Purge 类工具的做法）
+  const packDir = join(versionsDir, TAG, 'resources');
+  const asarPath = join(packDir, 'app.asar');
+  const appDir = join(packDir, 'app');
+  const backupPath = join(packDir, 'app.asar.purge-test.bak');
+  renameSync(asarPath, backupPath);
+  mkdirSync(appDir, { recursive: true });
+  writeFileSync(
+    join(appDir, 'package.json'),
+    JSON.stringify({ version: TAG, dependencies: { '@deepseek-ai/dsh': KERNEL } }),
+    'utf8'
+  );
+  const unpacked = await runCli(['--e2e-status']);
+  const uv = (unpacked.json?.versions ?? []).find((v) => v.tag === TAG);
+  record(
+    'A8 只有解包目录时版本仍有效',
+    uv?.valid === true && uv?.appKind === 'dir',
+    JSON.stringify({ valid: uv?.valid, appKind: uv?.appKind, reason: uv?.invalidReason })
+  );
+  record(
+    'A8 解包目录读到正确版本号',
+    uv?.shell === TAG && uv?.kernel === KERNEL,
+    `${uv?.shell}/${uv?.kernel}`
+  );
+
+  // 换回 asar 态，后续断言与真实安装的形态保持一致
+  rmSync(appDir, { recursive: true, force: true });
+  renameSync(backupPath, asarPath);
+  const restored = await runCli(['--e2e-status']);
+  const rv = (restored.json?.versions ?? []).find((v) => v.tag === TAG);
+  record(
+    'A8 换回 asar 后仍有效',
+    rv?.valid === true && rv?.appKind === 'asar',
+    JSON.stringify({ valid: rv?.valid, appKind: rv?.appKind })
+  );
 
   // ---- 停止：替身没有窗口，只能用强制结束（真实 DSH 走 15 秒优雅关闭）
   killStubProcesses();
