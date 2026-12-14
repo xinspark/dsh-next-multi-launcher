@@ -246,6 +246,13 @@ M2 的一处说明：在受限会话里 `sysinfo` 只能看到本作业内的进
    `staleVersions` 为空）。限制：这段是在受限会话里读进程（见 §2 对 `sysinfo` 的说明），
    窗口、弹框仍是人眼项。
 
+   **实机记录（2026-12-15，跟随 DSH-NEXT 升级）**：DSH-NEXT 升到 `2.0.28-next` / 内核
+   `0.3.0-rc.2`（安装树原地升级）。已装 v1.1.7 的 GUI 启动时自动把 `versions\2.0.24-next`
+   改名为 `2.0.28-next`，并把 8 个实例的版本字段回填（`--e2e-status` 的 `staleVersions` 为空）。
+   运行中进程命令行仍带 `--user-data-dir=<home>\electron-user-data`；host 仍带
+   `--expose-internals` 与 `<home>\profiles\desktop`。**维护者用 v1.1.8 完成实机测试并确认通过**
+   （2026-12-15）。契约逐条核对见 [reference/compatibility.md](reference/compatibility.md)。
+
    **实机记录（2026-11-15 晚，`accept-real.ps1` 首轮，18/20）**：
 
    | 断言 | 结果 |
