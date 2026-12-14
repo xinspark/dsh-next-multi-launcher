@@ -1,7 +1,7 @@
 /* 由 tools/extract-tokens.mjs 从 DSH-NEXT app.asar 生成，请勿手改。
    来源：<install>/resources/app.asar
-   asar sha256：3bccf05a97aeb6bed3c3cc7ebe958533c0e6e4afa6c902d274776b572411aefa
-   token 数：1249（light 1249 / dark 271） */
+   asar sha256：53d9e547ec4dbb7faa1905b4708e856760069e91e3bd2ff95cfd410fb4473a9c
+   token 数：1294（light 1294 / dark 274） */
 
 :root {
   --animate-spin: spin 1s linear infinite;
@@ -143,23 +143,34 @@
   --dsh-boot-label-primary: #0f1115;
   --dsh-boot-label-secondary: #61666b;
   --dsh-boot-label-tertiary: #81858c;
-  --dsh-button-outline-color: var(--dsw-alias-state-error-primary);
-  --dsh-chat-content-width: min(calc(100% - 32px), 920px);
-  --dsh-chat-flow-gap: 4px;
+  --dsh-button-outline-color: transparent;
+  --dsh-chat-aside-gutter: calc(
+    var(--dsh-chat-end-inset, 0px)
+    + max(0px, (100% - var(--dsh-chat-end-inset, 0px) - var(--dsh-chat-content-width, 100%)) / 2)
+  );
+  --dsh-chat-content-width: var(--dsh-chat-content-width-resolved);
+  --dsh-chat-end-inset: initial;
+  --dsh-chat-end-reserve: calc(var(--panel-clear) + var(--panel-edge) + var(--panel-min-width));
+  --dsh-chat-end-reserve-max: 0px;
+  --dsh-chat-flow-gap: 12px;
   --dsh-code-font-delta: calc(var(--dsh-code-font-size,11px) - 11px);
   --dsh-composer-card-max-width: calc(var(--dsh-chat-content-width) + 32px);
   --dsh-composer-dock-inset: 8px;
+  --dsh-composer-height: initial;
   --dsh-composer-model-icon-display: block;
   --dsh-composer-model-text-display: none;
   --dsh-composer-side-clearance: 16px;
   --dsh-content-font-delta: calc(var(--dsh-content-font-size,14px) - 14px);
   --dsh-content-font-delta-secondary: calc(var(--dsh-content-font-size-secondary) - 13px);
   --dsh-content-font-size-secondary: min(calc(var(--dsh-content-font-size,14px) - 1px), max(13px, calc(var(--dsh-content-font-size,14px) - 2px)));
+  --dsh-conversation-viewport-height: initial;
   --dsh-dockkit-dock-layer: 10;
   --dsh-dockkit-float-layer: 60;
+  --dsh-dockkit-float-top: calc(var(--dsh-windows-titlebar-height) + 20px);
+  --dsh-dockkit-strip-fade-end: var(--dsh-dockkit-strip-fade);
+  --dsh-dockkit-strip-fade-start: 0px;
   --dsh-dockkit-strip-inline-start: 10px;
   --dsh-file-type-default-color: var(--dsw-static-deepseek-500);
-  --dsh-file-type-violet: rgb(139, 118, 246);
   --dsh-font-family-code-default: 'SF Mono', 'JetBrains Mono', 'Fira Code', Consolas,
     'Liberation Mono', Menlo, Courier, 'PingFang SC', 'Microsoft YaHei';
   --dsh-font-family-text-default: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC',
@@ -168,6 +179,8 @@
   --dsh-frame-leading-clearance: 160px;
   --dsh-frame-overlay-top: calc(var(--dsh-frame-top-clearance) + 20px);
   --dsh-frame-top-clearance: 48px;
+  --dsh-menu-above-inset: max(12px, calc(anchor(top) + 4px));
+  --dsh-menu-row-height: 34px;
   --dsh-menu-wide-align: start;
   --dsh-menu-window-top: max(12px, var(--dsh-frame-overlay-top, 12px));
   --dsh-onboarding-border-angle: 90deg;
@@ -176,35 +189,45 @@
   --dsh-scrollbar-thumb-hover: var(--dsw-alias-scrollbar-hover-l1);
   --dsh-scrollbar-track-margin: 0px;
   --dsh-scrollbar-width: 9px;
+  --dsh-search-field-height: var(--dsh-menu-row-height);
+  --dsh-session-panel-reserve-room: clamp(
+    0px,
+    calc((round(nearest, 100cqw, 1px) - var(--dsh-chat-content-width, 0px) - var(--dsh-composer-side-clearance, 16px) - 16px - var(--panel-clear) - var(--panel-edge) - var(--panel-min-width)) * 10000000 + 1px),
+    1px
+  );
+  --dsh-sidebar-fullscreen-fill: transparent;
   --dsh-sidebar-inline-padding: 8px;
   --dsh-sidebar-label-gap: 6px;
   --dsh-sidebar-paint-inset: 3px;
   --dsh-sidebar-row-padding: 12px;
+  --dsh-sidebar-width: var(--dsh-sidebar-right-panel-width);
   --dsh-tab-hit-inline: 10px;
-  --dsh-table-lead: calc(var(--dsh-table-spare) + min(var(--dsh-chat-content-width), 100cqw) - 100%);
-  --dsh-table-spare: max(0px, calc((100cqw - var(--dsh-chat-content-width)) / 2));
   --dsh-trajectory-toolbar-height: 32px;
   --dsh-warning-window-top: max(12px, var(--dsh-frame-overlay-top, 12px));
   --dsh-windows-content-radius: 16px;
   --dsh-windows-menu-start: 84px;
   --dsl-code-block-background: var(--dsw-alias-markdown-code-block);
   --dsl-code-block-banner-background-color: var(--dsw-alias-markdown-code-block-banner);
-  --dsl-code-block-banner-font: 11px/18px var(--dsw-font-family);
   --dsl-code-block-border-radius: var(--dsw-radius-lg);
   --dsl-code-block-content-font: var(--dsw-font-markdown-code-block);
   --dsl-code-block-line-white-space: pre;
   --dsl-command-whitespace: var(--dsl-terminal-command-whitespace, pre);
   --dsl-guide-entry-radius: var(--dsw-radius-xl);
+  --dsl-markdown-image-half-gap: 2px;
+  --dsl-markdown-image-margin: var(--dsl-markdown-image-half-gap);
+  --dsl-markdown-paragraph-gap: 16px;
   --dsl-search-line-height: 22px;
   --dsl-search-radius: var(--dsw-radius-lg);
   --dsl-terminal-command-whitespace: pre-wrap;
-  --dsl-terminal-font: var(--dsw-font-markdown-code-block);
-  --dsl-terminal-gutter: 30px;
+  --dsl-terminal-font: var(--dsw-font-markdown-code-block-small);
+  --dsl-terminal-gutter: 12px;
   --dsl-terminal-line-height: 22px;
   --dsl-terminal-line-whitespace: pre-wrap;
   --dsl-terminal-output-max-height: 288px;
   --dsl-terminal-radius: var(--dsw-radius-lg);
   --dsl-web-radius: var(--dsw-radius-lg);
+  --dsw-alias-appearance-selected-border: var(--dsw-static-neutral-bluish-700);
+  --dsw-alias-appearance-selected-fill: var(--dsw-alias-button-ghost-active-fill);
   --dsw-alias-bg-base: var(--dsw-static-neutral-bluish-00);
   --dsw-alias-bg-document-preview: var(--dsw-static-neutral-bluish-100);
   --dsw-alias-bg-document-selection: color-mix(in srgb, var(--dsw-static-blue-500) 40%, transparent);
@@ -219,6 +242,7 @@
   --dsw-alias-bg-module-platform: var(--dsw-static-neutral-bluish-60);
   --dsw-alias-bg-multi-select: var(--dsw-static-neutral-bluish-60);
   --dsw-alias-bg-overlay: var(--dsw-static-neutral-bluish-150);
+  --dsw-alias-bg-presentation-stage: var(--dsw-static-neutral-1000);
   --dsw-alias-bg-skeleton: #0000000a;
   --dsw-alias-border-inverted: #0000;
   --dsw-alias-border-inverted2: #0000;
@@ -655,6 +679,9 @@
   --dsw-static-red-900: #570c0c;
   --dsw-static-violet-400: #a78bfa;
   --dsw-static-violet-600: rgb(124, 58, 237);
+  --editor-end: 14px;
+  --editor-inset: 16px;
+  --files-handoff-display: none;
   --files-search-bar-height: 50px;
   --font-height: 0;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
@@ -667,6 +694,7 @@
   --forge-diff-marker: var(--dsw-alias-file-diff-added-marker);
   --forge-files-inset: 10px;
   --forge-fill: var(--dsw-alias-card-fill);
+  --forge-row-end: 12px;
   --home-whale-code-ink: var(--dsw-alias-label-primary);
   --icon-arrow-main-thread: var(--sys-color-primary-bright);
   --icon-checkmark-green: var(--sys-color-green-bright);
@@ -702,6 +730,7 @@
   --icon-request-response: var(--sys-color-primary-bright);
   --icon-toggled: var(--sys-color-primary-bright);
   --icon-warning: var(--sys-color-orange-bright);
+  --identity-indent: 26px;
   --input: oklch(92.2% 0 0);
   --issue-color-blue: rgb(26 115 232);
   --issue-color-yellow: rgb(242 153 0);
@@ -723,14 +752,21 @@
   --legacy-input-validation-error: #db1600;
   --legacy-selection-bg-color: var(--legacy-accent-color);
   --line-height: 18px;
+  --menu-item-leading-separator: none;
   --meter-tint: var(--dsw-alias-chart-system);
   --min-font-size-inv: calc(1 / var(--min-font-size));
+  --model-row-gap: 12px;
   --monospace-font-family: monospace;
   --monospace-font-size: 10px;
+  --motion: 0s;
   --muted: oklch(97% 0 0);
   --muted-foreground: oklch(55.6% 0 0);
+  --navigator-covered: initial;
   --onboarding-navigation-inset: clamp(40px, 8.333vw, 120px);
   --page-padding: clamp(40px, 8.333vw, 120px);
+  --panel-clear: 40px;
+  --panel-edge: 8px;
+  --panel-min-width: 300px;
   --plan-card-fill: var(--dsw-alias-card-fill);
   --plan-card-hover: var(--dsw-alias-card-fill-hover);
   --plugin-page-inset: clamp(24px, 4vw, 48px);
@@ -1029,6 +1065,11 @@
   --scroll-fade-t: 0px;
   --secondary: oklch(97% 0 0);
   --secondary-foreground: oklch(20.5% 0 0);
+  --section-fold-opacity: 0;
+  --section-grip-cursor: grab;
+  --section-grip-opacity: 0;
+  --section-grip-pointer-events: none;
+  --section-trailing-visibility: visible;
   --segmented-tabs-inset: 4px;
   --shiki-background: var(--dsw-alias-markdown-code-block);
   --shiki-foreground: var(--dsw-alias-label-primary);
@@ -1053,6 +1094,9 @@
   --sidebar-right-flash-near: color-mix(in srgb, var(--sidebar-right-flash-color) 16%, transparent);
   --sidebar-right-flash-ring: color-mix(in srgb, var(--sidebar-right-flash-color) 48%, transparent);
   --sidebar-right-flash-to: inset 0 0 0 1px transparent, inset 0 2px 4px 0 transparent, inset 0 0 10px 0 transparent;
+  --slot-inspector-color: var(--dsw-alias-state-business-primary);
+  --slot-inspector-frame-style: solid;
+  --slot-inspector-frame-width: 1px;
   --source-code-font-family: monospace;
   --source-code-font-size: 11px;
   --spacing: .25rem;
@@ -1355,6 +1399,10 @@
   --text-sm--line-height: calc(1.25 / .875);
   --text-xs: .75rem;
   --text-xs--line-height: calc(1 / .75);
+  --timeline-border: color-mix(in srgb,var(--dsw-alias-label-secondary) 35%,var(--dsw-alias-border-l1));
+  --timeline-level: var(--dsw-alias-chart-messages);
+  --timeline-line: color-mix(in srgb,var(--dsw-alias-label-secondary) 50%,var(--dsw-alias-border-l1));
+  --timeline-status: var(--dsw-alias-label-secondary);
   --title-cluster-fade: 20px;
   --tracking-tight: -.025em;
   --tracking-wide: .025em;
@@ -1374,6 +1422,7 @@
     var(--dsw-alias-bg-layer-1)
   );
   --turn-preview-height: 100px;
+  --turn-rail-band: initial;
   --tw-animation-delay: 0s;
   --tw-animation-direction: normal;
   --tw-animation-duration: initial;
@@ -1435,8 +1484,11 @@
   --tw-translate-y: 0;
   --tw-translate-z: 0;
   --ui-text: var(--sys-color-on-surface-subtle);
+  --workflow-indent: calc(var(--workflow-leading) + 6px);
+  --workflow-leading: calc(16px + var(--dsh-content-font-delta, 0px));
   --workspace-toolbar-gap: 0px;
   --workspace-toolbar-height: 36px;
+  --workspace-touch-action-display: inline-flex;
 }
 
 [data-theme="dark"] {
@@ -1449,6 +1501,8 @@
   --dsh-boot-label-primary: #f9fafb;
   --dsh-boot-label-secondary: #cfd3d6;
   --dsh-boot-label-tertiary: #adb2b8;
+  --dsw-alias-appearance-selected-border: var(--dsw-static-neutral-bluish-500);
+  --dsw-alias-appearance-selected-fill: var(--dsw-alias-button-ghost-active-fill);
   --dsw-alias-bg-base: var(--dsw-static-neutral-bluish-950);
   --dsw-alias-bg-document-preview: var(--dsw-static-neutral-bluish-950);
   --dsw-alias-bg-document-selection: color-mix(in srgb, var(--dsw-static-blue-500) 40%, transparent);
@@ -1463,6 +1517,7 @@
   --dsw-alias-bg-module-platform: var(--dsw-static-neutral-bluish-800);
   --dsw-alias-bg-multi-select: var(--dsw-static-neutral-850);
   --dsw-alias-bg-overlay: var(--dsw-static-neutral-bluish-700);
+  --dsw-alias-bg-presentation-stage: var(--dsw-static-neutral-1000);
   --dsw-alias-bg-skeleton: #ffffff14;
   --dsw-alias-border-inverted: #ffffff0f;
   --dsw-alias-border-inverted2: #ffffff14;
@@ -1724,6 +1779,8 @@
     --dsh-boot-label-primary: #f9fafb;
     --dsh-boot-label-secondary: #cfd3d6;
     --dsh-boot-label-tertiary: #adb2b8;
+    --dsw-alias-appearance-selected-border: var(--dsw-static-neutral-bluish-500);
+    --dsw-alias-appearance-selected-fill: var(--dsw-alias-button-ghost-active-fill);
     --dsw-alias-bg-base: var(--dsw-static-neutral-bluish-950);
     --dsw-alias-bg-document-preview: var(--dsw-static-neutral-bluish-950);
     --dsw-alias-bg-document-selection: color-mix(in srgb, var(--dsw-static-blue-500) 40%, transparent);
@@ -1738,6 +1795,7 @@
     --dsw-alias-bg-module-platform: var(--dsw-static-neutral-bluish-800);
     --dsw-alias-bg-multi-select: var(--dsw-static-neutral-850);
     --dsw-alias-bg-overlay: var(--dsw-static-neutral-bluish-700);
+    --dsw-alias-bg-presentation-stage: var(--dsw-static-neutral-1000);
     --dsw-alias-bg-skeleton: #ffffff14;
     --dsw-alias-border-inverted: #ffffff0f;
     --dsw-alias-border-inverted2: #ffffff14;

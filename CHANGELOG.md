@@ -5,6 +5,35 @@
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，
 版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [未发布]
+
+### 变更
+
+- **适配 DSH-NEXT `2.0.28-next` / 内核 `0.3.0-rc.2`**：指针 / `desktop-next-last-home.json` /
+  `DSH_DESKTOP_NEXT_HOME` 优先级 / 数据目录确认框 / `--next-safe-mode` / host 启动参数 / 单实例锁
+  逐条复核**均未变化，启动器代码零改动**。运行中的 2.0.28 实例命令行实测仍可反推出 home
+  （`--user-data-dir=…\electron-user-data`、host 含 `--expose-internals` + `\profiles\desktop`）；
+  已装 1.1.7 启动时自动把 `versions\2.0.24-next` 改名为 `2.0.28-next` 并把 8 个实例的版本字段回填。
+- **设计 token 重抽**：1249 → 1294（+49 / −4 / 5 个值变化，dark 271 → 274）。删掉的 4 个与改值的 5 个
+  均未被启动器自有样式引用；282 个 `var()` 引用在新名册下全部命中。
+
+### 修复
+
+- **`tools/extract-tokens.mjs` 不再写死 primitives CSS 路径**：2.0.28 把 `Menu / HoverCard / FileTypeIcon.module.css`
+  从 `…/dsh-client-ui-primitives/lib/` 搬到了 `src/client/`，旧路径读不到时会静默产出一份
+  `parts: 0`、`metrics: []` 的残缺 lock。现在按 asar 索引在包内寻址（`src/client` 优先、`lib` 次之，
+  命中路径写进 `lock.parts[].source`），parts 与 metrics 共用；必需片段缺失/读取失败时非零退出、
+  不覆盖任何基线。
+- **`tools/verify-tokens.mjs` 规则 C 查应有片段名单**：不只核对"锁里已有的 parts"，还要求
+  `Menu.module.css`、`HoverCard.module.css` 必须在列，防止丢一份仍能通过。
+- `design/parts/` 两份参考副本按新上游内容更新（Menu 11,691 → 13,222 B，HoverCard 2,318 → 4,673 B）。
+
+### 文档
+
+- `compatibility.md`：新增 `2.0.28-next / 0.3.0-rc.2` 行与「2.0.28 这一版动了什么」，行号引用改为
+  2.0.28 快照（`lib/main.js:4848` 根、`:7966` 调用；host 参数在 `lib/host-process-<hash>.js`），指纹表更新。
+- `data-format.md` 示例版本改为 `2.0.28-next`。
+
 ## [1.1.7] - 2026-11-28
 
 ### 修复

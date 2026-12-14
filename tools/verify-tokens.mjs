@@ -146,6 +146,10 @@ verifyTokensCss();
 
 // ---------------------------------------------------------------- C
 
+// 应有的复用片段（extract-tokens.mjs 的必需 PART_SOURCES）。锁里丢了其中任何一个都算失败：
+// 只校验"锁里已有的 parts"会放过"2 份里丢 1 份"的半丢失（2026-12-15 上游搬目录时实测过静默降级）。
+const REQUIRED_PARTS = ['Menu.module.css', 'HoverCard.module.css'];
+
 function verifyParts() {
   const parts = lock.parts ?? [];
   if (parts.length === 0) {
@@ -153,6 +157,9 @@ function verifyParts() {
     return;
   }
   const expected = new Map(parts.map((p) => [p.name, p.sha256]));
+  for (const name of REQUIRED_PARTS) {
+    if (!expected.has(name)) fail('C', `锁里缺少必需片段 ${name}`);
+  }
   for (const [name, sha] of expected) {
     const file = join(partsDir, name);
     if (!existsSync(file)) {

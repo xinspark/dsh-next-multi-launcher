@@ -26,6 +26,7 @@
 
 | 壳版本 | 内核（`@deepseek-ai/dsh`） | 结果 | 验证方式 |
 |---|---|---|---|
+| `2.0.28-next` | `0.3.0-rc.2` | ✅ 通过（契约 + 基线） | 契约逐条核对 + 进程命令行实测 + token 重抽 1294 个 + 单测 94 项；真机多开待验收 |
 | `2.0.24-next` | `0.2.2-rc.5` | ✅ 通过 | 契约逐条核对 + asar 版本读取 + token 重抽 1249 个（值与 2.0.23 逐项相同）+ 真实 2.0.24 实例的进程归属反推；单测 84 项 |
 | `2.0.23-next` | `0.2.2-rc.3` | ✅ 通过 | 契约逐条核对 + token 重抽取（1249 个）+ 单测 78 项；真机多开待验收 |
 | `2.0.22-next` | `0.2.2-rc.1` | ✅ 通过 | 契约逐条核对 + token 重抽取（1191 个）+ 单测 78 项 |
@@ -33,6 +34,21 @@
 | `2.0.20-next` | `0.2.0-rc.9` | ✅ 版本扫描 | 单测 `versions::tests::scans_and_marks_invalid` |
 
 其它版本**未经验证**。升级 DSH-NEXT 后请按下方"如何适配新版本"重新跑一遍。
+
+### 2.0.28 这一版动了什么（与启动器相关的部分）
+
+跨度：2.0.24 → 2.0.25 → 2.0.26 → 2.0.27 → 2.0.28（内核 `0.2.2-rc.5` → `0.3.0-rc.2`）。
+以下行号均为 **2.0.28 快照**；上游重新打包后行号会漂移，以函数名与行为为准。
+
+| 变化 | 对启动器的影响 |
+|---|---|
+| 内核 `0.2.2-rc.5` → `0.3.0-rc.2`（Cordis 4.2、React 19、Electron 44.11.5、Node 24.22.3；第三方插件需适配） | 与启动器无关（启动器不改 DSH）；壳内 `lib/main.js` 的桌面契约逐条复核未变 |
+| 指针 / last-home、`DSH_DESKTOP_NEXT_HOME` 优先级、数据目录确认框 | **未变**：`lib/main.js:4843-4844` 定义，`:4848` 根 = `app.getPath('appData')\DSH NEXT\home`，`:4863-4887` 读取优先级（应用内选择 > 环境变量 > `~/.dsh`），`:4927-4932` `rememberDataDirectory`，`:7966` 启动调用，`:10035` 模态。启动器无需改代码 |
+| 单实例锁仍按 `userData = <home>\electron-user-data` 分配 | **未变**：`:766-783` `claimDesktopSingleInstance`、`:7989-8007` 用锁目录 `lockUserData`；独立 home 的实例互不抢锁 |
+| 安全模式 | `--next-safe-mode` 仍是 `SAFE_ARGUMENT`（`:597-603`）；主目录仍 `<home>\electron-user-data\safe-mode`（`:7988`，`lib/desktop-runtime-*.js` 的 `prepareSafeElectronData`）；新增「主目录不可用时回退到系统临时目录」，此时仍可靠主进程命令行里的 `--next-safe-mode` 判定安全模式 |
+| host 启动参数的拼装位置变了 | 从 `lib/main.js` 移到 `lib/host-process-<hash>.js`（本版 `lib/host-process-Ugd5SYVL.js:462-471`）；实际参数仍是 `--expose-internals … lib/host.js <app.asar> <home>\profiles\desktop …`（已用运行中进程命令行实测）→ `scan.rs` 规则不变 |
+| 设计 token 1249 → **1294**（+49 / −4 / 5 个改值；dark 271 → 274） | 重抽 `design/tokens.lock.json`、`src/styles/tokens.css`、`design/controls.md`。被删的 4 个（`--dsh-file-type-violet`、`--dsh-table-lead`、`--dsh-table-spare`、`--dsl-code-block-banner-font`）与改值的 5 个均未被启动器自有样式引用；282 个 `var()` 引用在新名册下全部命中 |
+| primitives CSS 从 `lib/` 搬到 `src/client/`（Menu / HoverCard / FileTypeIcon 的 `.module.css`，内容也变了） | `tools/extract-tokens.mjs` 不再写死目录：按 asar 索引在 `dsh-client-ui-primitives` 包内寻址（`src/client` 优先、`lib` 次之），parts 与 metrics 共用；必需片段缺失时非零退出、不覆盖基线。`tools/verify-tokens.mjs` 规则 C 另查**应有片段名单**（Menu / HoverCard 必须在），防半丢失 |
 
 ### 2.0.24 这一版动了什么（与启动器相关的部分）
 
@@ -114,22 +130,26 @@ DSH-NEXT 自带的实例 / profile 切换**只隔离插件系统**（`plugins/`�
 | 安全模式：命令行含 `--next-safe-mode`，或 userData 落在 `electron-user-data\safe-mode` | `scan.rs` | 安全模式徽标与提示条失效 |
 | 安装树里 app 的入口 = `resources\app.asar`，或换包后的 `resources\app\package.json`（Electron 的搜索顺序：`app.asar` → `app` → `default_app.asar`） | `appmeta.rs`（`resolve` / `read_package`） | 只认 asar 会把换包后的树判成「无效：缺少 `resources\app.asar`」，新建/改实例被 `E1004` 挡（2026-11-28 实测；1.1.6 起两种形态都认） |
 | `versions\<tag>` 链接指向的安装树被原地升级后，`app.asar!/package.json.version` 才是真实版本 | `versions.rs`（`reconcile`） | 不跟随 → 版本页显示旧版本号、在线列表认不出「已安装」、实例版本字段停在旧号 |
-| 定位文件与 last-home 的根 = `app.getPath('appData')` 下的 `DSH NEXT\home`（`lib/main.js:3583` 定义、`:6281` 调用） | `launcher.rs`（`isolateAppData` 实验位） | **2.0.23-next 实测：`app.getPath('appData')` 不跟随 `APPDATA` 环境变量**（私有目录为空），该实验位无效、保持关闭；实例内重启仍串台 |
+| 定位文件与 last-home 的根 = `app.getPath('appData')` 下的 `DSH NEXT\home`（`lib/main.js:4848` 定义、`:7966` 调用，2.0.28 快照） | `launcher.rs`（`isolateAppData` 实验位） | **2.0.23-next 实测：`app.getPath('appData')` 不跟随 `APPDATA` 环境变量**（私有目录为空），该实验位无效、保持关闭；实例内重启仍串台 |
 
 > 这些契约都是从 `app.asar` 的 `lib/main.js` 与实跑命令行取证得到的，不是猜测。
 > 取证过程见 [../experience/02-进程扫描.md](../experience/02-进程扫描.md)、
 > [../experience/08-原地升级与版本号.md](../experience/08-原地升级与版本号.md)、
 > [../experience/09-数据目录确认框.md](../experience/09-数据目录确认框.md)。
 
-## 参考指纹（`2.0.24-next`）
+## 参考指纹（`2.0.28-next`）
 
 | 项 | 值 |
 |---|---|
-| `DSH NEXT.exe` 大小 | 246,522,368 B |
-| `resources\app.asar` 大小 | 273,991,626 B |
-| `app.asar` sha256 | `3bccf05a97aeb6bed3c3cc7ebe958533c0e6e4afa6c902d274776b572411aefa` |
-| 设计 token 数 | 1249（与 2.0.23 逐项相同） |
+| `DSH NEXT.exe` 大小 | 246,710,784 B |
+| `resources\app.asar` 大小 | 380,512,227 B |
+| `app.asar` sha256 | `53d9e547ec4dbb7faa1905b4708e856760069e91e3bd2ff95cfd410fb4473a9c` |
+| `app.asar` 索引条目数 | 43,807 |
+| 设计 token 数 | 1294（light 1294 / dark 274） |
 | `design/tokens.lock.json` | 可复跑：同参数两次运行逐字节相同 |
+
+上一版 `2.0.24-next` 的指纹：exe 246,522,368 B；asar 273,991,626 B；sha256
+`3bccf05a97aeb6bed3c3cc7ebe958533c0e6e4afa6c902d274776b572411aefa`；token 1249。
 
 ## 如何适配新版本
 

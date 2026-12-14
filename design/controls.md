@@ -2,7 +2,7 @@
 
 > 由 `tools/extract-tokens.mjs` 从 DSH-NEXT `app.asar` 自动生成，请勿手改。
 > 基线 asar：`<install>/resources/app.asar`
-> asar sha256：`3bccf05a97aeb6bed3c3cc7ebe958533c0e6e4afa6c902d274776b572411aefa`
+> asar sha256：`53d9e547ec4dbb7faa1905b4708e856760069e91e3bd2ff95cfd410fb4473a9c`
 
 ## 1. 圆角刻度
 
@@ -35,8 +35,8 @@
 
 | 文件 | 字节 | sha256 | 说明 |
 | --- | --- | --- | --- |
-| Menu.module.css | 11691 | `ac03c6b4777b1b86e0e2ae09591fd2fe3c0da5718c493b458f67cbc7990b7649` | 菜单表面 |
-| HoverCard.module.css | 2318 | `03853003f185ef3856f27a4822f178bc7d2b032dea3da922746c03ed2f423b22` | 悬浮卡表面 |
+| Menu.module.css | 13222 | `d4d8de6b3bfa1e7c99fe58285b958d9050e4670cde77a79be3a144d1f7b77f5c` | 菜单表面 |
+| HoverCard.module.css | 4673 | `bd232dc2041f2b02e91a468ced70f4323346d32efa80ca1e5086feaedb66f301` | 悬浮卡表面 |
 
 ## 5. 抽不到的项（显式记录，不静默丢弃）
 

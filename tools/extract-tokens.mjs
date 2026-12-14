@@ -310,13 +310,29 @@ if (tokens.length === 0) {
 
 // ---------------------------------------------------------------- parts
 
+// primitives 的 CSS 位置随上游变过：2.0.24 及以前在 lib/，2.0.28 起在 src/client/。
+// 不写死目录：按 asar 索引在包里找（候选目录优先，再退到包内同名文件）；实际命中的
+// 路径写进 lock.parts[].source，证据可追溯。两个调用方（parts 与 metrics）共用本解析器。
+const PRIMITIVES_PKG = 'node_modules/@deepseek-ai/dsh-client-ui-primitives';
+const PRIMITIVE_CSS_DIRS = ['src/client', 'lib'];
+
+function resolvePrimitiveCss(file) {
+  for (const dir of PRIMITIVE_CSS_DIRS) {
+    const candidate = `${PRIMITIVES_PKG}/${dir}/${file}`;
+    if (asar.entries.has(candidate)) return candidate;
+  }
+  const suffix = `/${file}`;
+  const fallback = asar.list(`${PRIMITIVES_PKG}/`).filter((p) => p.endsWith(suffix)).sort();
+  return fallback[0] ?? null;
+}
+
 const PART_SOURCES = [
   // [输出名, 来源 entry 或 {inline: 包路径}, 说明]
   { name: 'scrollbar.css', from: 'node_modules/@deepseek-ai/dsh-client-ui-theme/lib/client.js', inline: 'scrollbar', note: '原生滚动条' },
   { name: 'focus.css', from: 'node_modules/@deepseek-ai/dsh-client-ui-theme/lib/client.js', inline: 'focus', note: '焦点环' },
   { name: 'corner-shape.css', from: 'node_modules/@deepseek-ai/dsh-client-ui-theme/lib/client.js', inline: 'corner-shape', note: '超椭圆圆角' },
-  { name: 'Menu.module.css', from: 'node_modules/@deepseek-ai/dsh-client-ui-primitives/lib/Menu.module.css', note: '菜单表面' },
-  { name: 'HoverCard.module.css', from: 'node_modules/@deepseek-ai/dsh-client-ui-primitives/lib/HoverCard.module.css', note: '悬浮卡表面' }
+  { name: 'Menu.module.css', file: 'Menu.module.css', note: '菜单表面' },
+  { name: 'HoverCard.module.css', file: 'HoverCard.module.css', note: '悬浮卡表面' }
 ];
 
 function extractInlineCss(clientJs, symbolFragment) {
@@ -329,23 +345,46 @@ function extractInlineCss(clientJs, symbolFragment) {
   return null;
 }
 
-mkdirSync(partsDir, { recursive: true });
-const parts = [];
+// 先全部解析并校验，再落盘：必需片段缺失时退出码非零、且不覆盖任何基线文件。
+const pendingParts = [];
+const missingParts = [];
 for (const p of PART_SOURCES) {
+  const from = p.inline ? p.from : resolvePrimitiveCss(p.file);
+  if (!from) {
+    if (p.inline) {
+      skipped.push({ path: p.from, reason: `未找到内联片段 ${p.inline}` });
+      continue;
+    }
+    const reason = `${PRIMITIVES_PKG} 下找不到 ${p.file}`;
+    skipped.push({ path: p.file, reason });
+    missingParts.push(reason);
+    continue;
+  }
   let content;
   try {
-    content = p.inline ? extractInlineCss(p.from, p.inline) : asar.readText(p.from);
+    content = p.inline ? extractInlineCss(from, p.inline) : asar.readText(from);
   } catch (err) {
-    skipped.push({ path: p.from, reason: `parts 读取失败：${err.message}` });
+    skipped.push({ path: from, reason: `parts 读取失败：${err.message}` });
+    if (!p.inline) missingParts.push(`${from} 读取失败：${err.message}`);
     continue;
   }
   if (!content) {
-    skipped.push({ path: p.from, reason: `未找到内联片段 ${p.inline}` });
+    if (p.inline) skipped.push({ path: from, reason: `未找到内联片段 ${p.inline}` });
+    else missingParts.push(`${from} 内容为空`);
     continue;
   }
-  const bytes = Buffer.from(content, 'utf8');
-  writeFileSync(join(partsDir, p.name), bytes);
-  parts.push({ name: p.name, sha256: sha256(bytes), bytes: bytes.length, note: p.note, source: p.from });
+  pendingParts.push({ name: p.name, bytes: Buffer.from(content, 'utf8'), note: p.note, source: from });
+}
+if (missingParts.length > 0) {
+  console.error('[extract] 必需的 primitives CSS 片段缺失，拒绝写出不完整基线：');
+  for (const m of missingParts) console.error(`  - ${m}`);
+  process.exit(4);
+}
+mkdirSync(partsDir, { recursive: true });
+const parts = [];
+for (const p of pendingParts) {
+  writeFileSync(join(partsDir, p.name), p.bytes);
+  parts.push({ name: p.name, sha256: sha256(p.bytes), bytes: p.bytes.length, note: p.note, source: p.source });
 }
 
 // ---------------------------------------------------------------- controls（控件规格）
@@ -382,27 +421,29 @@ const controls = [
   tokenSpec('小圆角', /^--dsw-radius-xs$/, '徽标 / 标签圆角 4px')
 ].filter(Boolean);
 
-// 按钮高度 / chevron 尺寸：从 primitives CSS 里量（量不到就进 skipped，不猜）
-const metricSources = [
-  'node_modules/@deepseek-ai/dsh-client-ui-primitives/lib/Menu.module.css',
-  'node_modules/@deepseek-ai/dsh-client-ui-primitives/lib/HoverCard.module.css',
-  'node_modules/@deepseek-ai/dsh-client-ui-primitives/lib/FileTypeIcon.module.css'
-];
+// 按钮高度 / chevron 尺寸：从 primitives CSS 里量。与 parts 共用寻址器；
+// 缺文件或量不到任何值都视为上游布局变化，必须响亮失败而不是静默产出空度量。
+const METRIC_FILES = ['Menu.module.css', 'HoverCard.module.css', 'FileTypeIcon.module.css'];
+const metricSources = METRIC_FILES.map((file) => ({ file, path: resolvePrimitiveCss(file) }));
+const missingMetrics = metricSources.filter((m) => !m.path);
+if (missingMetrics.length > 0) {
+  console.error(
+    '[extract] 必需的 primitives CSS 缺失（控件度量）：' + missingMetrics.map((m) => m.file).join(', '),
+  );
+  process.exit(4);
+}
 const metrics = [];
-for (const path of metricSources) {
-  let text;
-  try {
-    text = asar.readText(path);
-  } catch {
-    continue;
-  }
+for (const { path } of metricSources) {
+  const text = asar.readText(path);
   const heights = [...text.matchAll(/height:\s*(\d+)px/g)].map((m) => Number(m[1]));
   const rads = [...text.matchAll(/border-radius:\s*([\w.-]+)/g)].map((m) => m[1]);
   if (heights.length) metrics.push({ file: path.split('/').pop(), heights: [...new Set(heights)].sort((a, b) => a - b) });
   if (rads.length) metrics.push({ file: path.split('/').pop(), radii: [...new Set(rads)].sort() });
 }
-
-if (metrics.length === 0) skipped.push({ path: 'controls', reason: '未从 primitives CSS 量到按钮高度 / 圆角' });
+if (metrics.length === 0) {
+  console.error('[extract] 未从 primitives CSS 量到任何按钮高度 / 圆角，拒绝写出空控件度量');
+  process.exit(4);
+}
 
 // ---------------------------------------------------------------- 未定义引用（诚实记录）
 

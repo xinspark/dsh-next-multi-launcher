@@ -3,13 +3,13 @@
   "tool": "tools/extract-tokens.mjs@1",
   "sourceAsar": {
     "path": "<install>/resources/app.asar",
-    "sha256": "3bccf05a97aeb6bed3c3cc7ebe958533c0e6e4afa6c902d274776b572411aefa",
-    "entries": 28922
+    "sha256": "53d9e547ec4dbb7faa1905b4708e856760069e91e3bd2ff95cfd410fb4473a9c",
+    "entries": 43807
   },
   "counts": {
-    "cssSources": 421,
-    "jsSources": 196,
-    "tokens": 1249,
+    "cssSources": 420,
+    "jsSources": 452,
+    "tokens": 1294,
     "parts": 2
   },
   "tokens": [
@@ -26,8 +26,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -837,8 +837,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -855,8 +855,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -874,8 +874,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -947,8 +947,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -1002,8 +1002,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -1110,8 +1110,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -1128,8 +1128,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -1146,8 +1146,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -1164,8 +1164,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -1182,8 +1182,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -1200,8 +1200,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -1218,8 +1218,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -1434,8 +1434,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -1884,8 +1884,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -1902,8 +1902,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -1920,8 +1920,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -1938,8 +1938,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -1956,8 +1956,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -1974,8 +1974,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -1997,8 +1997,8 @@
         },
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -2015,8 +2015,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -2033,8 +2033,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -2088,8 +2088,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -2260,8 +2260,8 @@
         },
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -2311,8 +2311,8 @@
         },
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -2339,8 +2339,8 @@
         },
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -2367,8 +2367,8 @@
         },
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -2422,8 +2422,8 @@
       "sources": [
         {
           "pkg": "@deepseek-ai/dsh-web-frontend",
-          "file": "dist/assets/index-CSAdOBx6.css",
-          "symbol": "index-CSAdOBx6.css"
+          "file": "dist/assets/index-B-Ft6Qw2.css",
+          "symbol": "index-B-Ft6Qw2.css"
         }
       ]
     },
@@ -2440,8 +2440,8 @@
       "sources": [
         {
           "pkg": "@deepseek-ai/dsh-web-frontend",
-          "file": "dist/assets/index-CSAdOBx6.css",
-          "symbol": "index-CSAdOBx6.css"
+          "file": "dist/assets/index-B-Ft6Qw2.css",
+          "symbol": "index-B-Ft6Qw2.css"
         }
       ]
     },
@@ -2459,8 +2459,8 @@
       "sources": [
         {
           "pkg": "@deepseek-ai/dsh-web-frontend",
-          "file": "dist/assets/index-CSAdOBx6.css",
-          "symbol": "index-CSAdOBx6.css"
+          "file": "dist/assets/index-B-Ft6Qw2.css",
+          "symbol": "index-B-Ft6Qw2.css"
         }
       ]
     },
@@ -2478,8 +2478,8 @@
       "sources": [
         {
           "pkg": "@deepseek-ai/dsh-web-frontend",
-          "file": "dist/assets/index-CSAdOBx6.css",
-          "symbol": "index-CSAdOBx6.css"
+          "file": "dist/assets/index-B-Ft6Qw2.css",
+          "symbol": "index-B-Ft6Qw2.css"
         }
       ]
     },
@@ -2497,8 +2497,8 @@
       "sources": [
         {
           "pkg": "@deepseek-ai/dsh-web-frontend",
-          "file": "dist/assets/index-CSAdOBx6.css",
-          "symbol": "index-CSAdOBx6.css"
+          "file": "dist/assets/index-B-Ft6Qw2.css",
+          "symbol": "index-B-Ft6Qw2.css"
         }
       ]
     },
@@ -2509,7 +2509,7 @@
         "light"
       ],
       "value": {
-        "light": "var(--dsw-alias-state-error-primary)",
+        "light": "transparent",
         "dark": null
       },
       "sources": [
@@ -2517,6 +2517,21 @@
           "pkg": "@deepseek-ai/dsh-client-ui-approval",
           "file": "src/client/ApprovalPanel.module.css",
           "symbol": "ApprovalPanel.module.css"
+        },
+        {
+          "pkg": "@deepseek-ai/dsh-client-ui-connectors",
+          "file": "src/client/CustomServers.module.css",
+          "symbol": "CustomServers.module.css"
+        },
+        {
+          "pkg": "@deepseek-ai/dsh-client-ui-im-connector",
+          "file": "src/client/BotsPage.module.css",
+          "symbol": "BotsPage.module.css"
+        },
+        {
+          "pkg": "@deepseek-ai/dsh-client-ui-im-connector",
+          "file": "src/client/Dialog.module.css",
+          "symbol": "Dialog.module.css"
         },
         {
           "pkg": "@deepseek-ai/dsh-client-ui-plugin-manager",
@@ -2535,24 +2550,101 @@
         },
         {
           "pkg": "@deepseek-ai/dsh-client-ui-settings-models",
-          "file": "lib/client.js",
-          "symbol": "inline-css"
-        },
-        {
-          "pkg": "@deepseek-ai/dsh-client-ui-settings-models",
           "file": "src/client/ModelsSection.module.css",
           "symbol": "ModelsSection.module.css"
         }
       ]
     },
     {
-      "name": "--dsh-chat-content-width",
+      "name": "--dsh-chat-aside-gutter",
       "valueType": "other",
       "scopes": [
         "light"
       ],
       "value": {
-        "light": "min(calc(100% - 32px), 920px)",
+        "light": "calc(\n    var(--dsh-chat-end-inset, 0px)\n    + max(0px, (100% - var(--dsh-chat-end-inset, 0px) - var(--dsh-chat-content-width, 100%)) / 2)\n  )",
+        "dark": null
+      },
+      "sources": [
+        {
+          "pkg": "@deepseek-ai/dsh-client-ui-chat",
+          "file": "src/client/chat/ChatView.module.css",
+          "symbol": "ChatView.module.css"
+        }
+      ]
+    },
+    {
+      "name": "--dsh-chat-content-width",
+      "valueType": "alias",
+      "scopes": [
+        "light"
+      ],
+      "value": {
+        "light": "var(--dsh-chat-content-width-resolved)",
+        "dark": null
+      },
+      "sources": [
+        {
+          "pkg": "@deepseek-ai/dsh-client-ui-conversation",
+          "file": "src/client/skeleton/ConversationRoot.module.css",
+          "symbol": "ConversationRoot.module.css"
+        }
+      ]
+    },
+    {
+      "name": "--dsh-chat-end-inset",
+      "valueType": "other",
+      "scopes": [
+        "light"
+      ],
+      "value": {
+        "light": "initial",
+        "dark": null
+      },
+      "sources": [
+        {
+          "pkg": "@deepseek-ai/dsh-client-ui-chat",
+          "file": "src/client/chat/ChatView.module.css",
+          "symbol": "ChatView.module.css"
+        },
+        {
+          "pkg": "@deepseek-ai/dsh-client-ui-conversation",
+          "file": "src/client/skeleton/ConversationRoot.module.css",
+          "symbol": "ConversationRoot.module.css"
+        },
+        {
+          "pkg": "@deepseek-ai/dsh-client-ui-session-panel",
+          "file": "src/client/SessionPanel.module.css",
+          "symbol": "SessionPanel.module.css"
+        }
+      ]
+    },
+    {
+      "name": "--dsh-chat-end-reserve",
+      "valueType": "other",
+      "scopes": [
+        "light"
+      ],
+      "value": {
+        "light": "calc(var(--panel-clear) + var(--panel-edge) + var(--panel-min-width))",
+        "dark": null
+      },
+      "sources": [
+        {
+          "pkg": "@deepseek-ai/dsh-client-ui-session-panel",
+          "file": "src/client/SessionPanel.module.css",
+          "symbol": "SessionPanel.module.css"
+        }
+      ]
+    },
+    {
+      "name": "--dsh-chat-end-reserve-max",
+      "valueType": "length",
+      "scopes": [
+        "light"
+      ],
+      "value": {
+        "light": "0px",
         "dark": null
       },
       "sources": [
@@ -2570,15 +2662,10 @@
         "light"
       ],
       "value": {
-        "light": "4px",
+        "light": "12px",
         "dark": null
       },
       "sources": [
-        {
-          "pkg": "@deepseek-ai/dsh-client-ui-chat",
-          "file": "src/client/chat/ChatGroupSeat.module.css",
-          "symbol": "ChatGroupSeat.module.css"
-        },
         {
           "pkg": "@deepseek-ai/dsh-client-ui-chat",
           "file": "src/client/chat/ChatView.module.css",
@@ -2637,6 +2724,24 @@
           "pkg": "@deepseek-ai/dsh-client-ui-conversation",
           "file": "src/client/skeleton/ConversationRoot.module.css",
           "symbol": "ConversationRoot.module.css"
+        }
+      ]
+    },
+    {
+      "name": "--dsh-composer-height",
+      "valueType": "other",
+      "scopes": [
+        "light"
+      ],
+      "value": {
+        "light": "initial",
+        "dark": null
+      },
+      "sources": [
+        {
+          "pkg": "@deepseek-ai/dsh-client-ui-session-panel",
+          "file": "src/client/SessionPanel.module.css",
+          "symbol": "SessionPanel.module.css"
         }
       ]
     },
@@ -2774,6 +2879,39 @@
       ]
     },
     {
+      "name": "--dsh-conversation-viewport-height",
+      "valueType": "other",
+      "scopes": [
+        "light"
+      ],
+      "value": {
+        "light": "initial",
+        "dark": null
+      },
+      "sources": [
+        {
+          "pkg": "@deepseek-ai/dsh-client-ui-chat",
+          "file": "src/client/chat/ChatView.module.css",
+          "symbol": "ChatView.module.css"
+        },
+        {
+          "pkg": "@deepseek-ai/dsh-client-ui-chat",
+          "file": "src/client/chat/TurnNavigator.module.css",
+          "symbol": "TurnNavigator.module.css"
+        },
+        {
+          "pkg": "@deepseek-ai/dsh-client-ui-conversation",
+          "file": "src/client/skeleton/ConversationRoot.module.css",
+          "symbol": "ConversationRoot.module.css"
+        },
+        {
+          "pkg": "@deepseek-ai/dsh-client-ui-session-panel",
+          "file": "src/client/SessionPanel.module.css",
+          "symbol": "SessionPanel.module.css"
+        }
+      ]
+    },
+    {
       "name": "--dsh-dockkit-dock-layer",
       "valueType": "number",
       "scopes": [
@@ -2810,6 +2948,60 @@
       ]
     },
     {
+      "name": "--dsh-dockkit-float-top",
+      "valueType": "other",
+      "scopes": [
+        "light"
+      ],
+      "value": {
+        "light": "calc(var(--dsh-windows-titlebar-height) + 20px)",
+        "dark": null
+      },
+      "sources": [
+        {
+          "pkg": "@deepseek-ai/dsh-client-ui-dockkit",
+          "file": "src/client/components/dockkit.module.css",
+          "symbol": "dockkit.module.css"
+        }
+      ]
+    },
+    {
+      "name": "--dsh-dockkit-strip-fade-end",
+      "valueType": "alias",
+      "scopes": [
+        "light"
+      ],
+      "value": {
+        "light": "var(--dsh-dockkit-strip-fade)",
+        "dark": null
+      },
+      "sources": [
+        {
+          "pkg": "@deepseek-ai/dsh-client-ui-dockkit",
+          "file": "src/client/components/dockkit.module.css",
+          "symbol": "dockkit.module.css"
+        }
+      ]
+    },
+    {
+      "name": "--dsh-dockkit-strip-fade-start",
+      "valueType": "length",
+      "scopes": [
+        "light"
+      ],
+      "value": {
+        "light": "0px",
+        "dark": null
+      },
+      "sources": [
+        {
+          "pkg": "@deepseek-ai/dsh-client-ui-dockkit",
+          "file": "src/client/components/dockkit.module.css",
+          "symbol": "dockkit.module.css"
+        }
+      ]
+    },
+    {
       "name": "--dsh-dockkit-strip-inline-start",
       "valueType": "length",
       "scopes": [
@@ -2840,31 +3032,8 @@
       "sources": [
         {
           "pkg": "@deepseek-ai/dsh-client-ui-primitives",
-          "file": "lib/FileTypeIcon.module.css",
+          "file": "src/client/FileTypeIcon.module.css",
           "symbol": "FileTypeIcon.module.css"
-        },
-        {
-          "pkg": "@deepseek-ai/dsh-client-ui-primitives",
-          "file": "src/FileTypeIcon.module.css",
-          "symbol": "FileTypeIcon.module.css"
-        }
-      ]
-    },
-    {
-      "name": "--dsh-file-type-violet",
-      "valueType": "color",
-      "scopes": [
-        "light"
-      ],
-      "value": {
-        "light": "rgb(139, 118, 246)",
-        "dark": null
-      },
-      "sources": [
-        {
-          "pkg": "@deepseek-ai/dsh-web-frontend",
-          "file": "dist/assets/index-CSAdOBx6.css",
-          "symbol": "index-CSAdOBx6.css"
         }
       ]
     },
@@ -2977,6 +3146,42 @@
       ]
     },
     {
+      "name": "--dsh-menu-above-inset",
+      "valueType": "other",
+      "scopes": [
+        "light"
+      ],
+      "value": {
+        "light": "max(12px, calc(anchor(top) + 4px))",
+        "dark": null
+      },
+      "sources": [
+        {
+          "pkg": "@deepseek-ai/dsh-client-ui-primitives",
+          "file": "src/client/Menu.module.css",
+          "symbol": "Menu.module.css"
+        }
+      ]
+    },
+    {
+      "name": "--dsh-menu-row-height",
+      "valueType": "length",
+      "scopes": [
+        "light"
+      ],
+      "value": {
+        "light": "34px",
+        "dark": null
+      },
+      "sources": [
+        {
+          "pkg": "@deepseek-ai/dsh-client-ui-primitives",
+          "file": "src/client/Menu.module.css",
+          "symbol": "Menu.module.css"
+        }
+      ]
+    },
+    {
       "name": "--dsh-menu-wide-align",
       "valueType": "other",
       "scopes": [
@@ -2989,18 +3194,8 @@
       "sources": [
         {
           "pkg": "@deepseek-ai/dsh-client-ui-primitives",
-          "file": "lib/Menu.module.css",
+          "file": "src/client/Menu.module.css",
           "symbol": "Menu.module.css"
-        },
-        {
-          "pkg": "@deepseek-ai/dsh-client-ui-primitives",
-          "file": "src/Menu.module.css",
-          "symbol": "Menu.module.css"
-        },
-        {
-          "pkg": "lib",
-          "file": "native-ui/assets/permissions-DZnza3C9.css",
-          "symbol": "permissions-DZnza3C9.css"
         }
       ]
     },
@@ -3017,23 +3212,8 @@
       "sources": [
         {
           "pkg": "@deepseek-ai/dsh-client-ui-primitives",
-          "file": "lib/Menu.module.css",
+          "file": "src/client/Menu.module.css",
           "symbol": "Menu.module.css"
-        },
-        {
-          "pkg": "@deepseek-ai/dsh-client-ui-primitives",
-          "file": "src/Menu.module.css",
-          "symbol": "Menu.module.css"
-        },
-        {
-          "pkg": "@deepseek-ai/dsh-web-frontend",
-          "file": "dist/assets/index-CSAdOBx6.css",
-          "symbol": "index-CSAdOBx6.css"
-        },
-        {
-          "pkg": "lib",
-          "file": "native-ui/assets/permissions-DZnza3C9.css",
-          "symbol": "permissions-DZnza3C9.css"
         }
       ]
     },
@@ -3067,6 +3247,11 @@
       },
       "sources": [
         {
+          "pkg": "@deepseek-ai/dsh-client-ui-account-notifications",
+          "file": "src/client/AccountNotifications.module.css",
+          "symbol": "AccountNotifications.module.css"
+        },
+        {
           "pkg": "@deepseek-ai/dsh-client-ui-agent-preset",
           "file": "src/client/AgentPresetSection.module.css",
           "symbol": "AgentPresetSection.module.css"
@@ -3087,6 +3272,11 @@
           "symbol": "stat-dialog.module.css"
         },
         {
+          "pkg": "@deepseek-ai/dsh-client-ui-connectors",
+          "file": "src/client/ImportServers.module.css",
+          "symbol": "ImportServers.module.css"
+        },
+        {
           "pkg": "@deepseek-ai/dsh-client-ui-conversation",
           "file": "src/client/queue/QueueDock.module.css",
           "symbol": "QueueDock.module.css"
@@ -3097,9 +3287,19 @@
           "symbol": "ContextMeter.module.css"
         },
         {
-          "pkg": "@deepseek-ai/dsh-client-ui-jobs",
-          "file": "src/client/JobListAction.module.css",
-          "symbol": "JobListAction.module.css"
+          "pkg": "@deepseek-ai/dsh-client-ui-im-connector",
+          "file": "src/client/Dialog.module.css",
+          "symbol": "Dialog.module.css"
+        },
+        {
+          "pkg": "@deepseek-ai/dsh-client-ui-office-frame-forwarding",
+          "file": "src/client/Editor.module.css",
+          "symbol": "Editor.module.css"
+        },
+        {
+          "pkg": "@deepseek-ai/dsh-client-ui-office-frame-forwarding",
+          "file": "src/client/SheetTabs.module.css",
+          "symbol": "SheetTabs.module.css"
         },
         {
           "pkg": "@deepseek-ai/dsh-client-ui-plugin-manager",
@@ -3108,12 +3308,7 @@
         },
         {
           "pkg": "@deepseek-ai/dsh-client-ui-primitives",
-          "file": "lib/HoverCard.module.css",
-          "symbol": "HoverCard.module.css"
-        },
-        {
-          "pkg": "@deepseek-ai/dsh-client-ui-primitives",
-          "file": "src/HoverCard.module.css",
+          "file": "src/client/HoverCard.module.css",
           "symbol": "HoverCard.module.css"
         },
         {
@@ -3122,9 +3317,9 @@
           "symbol": "ScheduleCatalogAction.module.css"
         },
         {
-          "pkg": "@deepseek-ai/dsh-client-ui-settings-models",
-          "file": "lib/client.js",
-          "symbol": "inline-css"
+          "pkg": "@deepseek-ai/dsh-client-ui-session-panel",
+          "file": "src/client/SessionPanel.module.css",
+          "symbol": "SessionPanel.module.css"
         },
         {
           "pkg": "@deepseek-ai/dsh-client-ui-shortcuts",
@@ -3148,8 +3343,8 @@
         },
         {
           "pkg": "@deepseek-ai/dsh-client-ui-subagent",
-          "file": "src/client/SubagentHeaderLineage.module.css",
-          "symbol": "SubagentHeaderLineage.module.css"
+          "file": "src/client/SubagentCatalog.module.css",
+          "symbol": "SubagentCatalog.module.css"
         },
         {
           "pkg": "@deepseek-ai/dsh-client-ui-theme",
@@ -3177,14 +3372,14 @@
           "symbol": "inspector.module.css"
         },
         {
-          "pkg": "@deepseek-ai/dsh-web-frontend",
-          "file": "dist/assets/index-CSAdOBx6.css",
-          "symbol": "index-CSAdOBx6.css"
+          "pkg": "@deepseek-ai/dsh-session-auto-resume",
+          "file": "src/client/RecoveryCard.module.css",
+          "symbol": "RecoveryCard.module.css"
         },
         {
-          "pkg": "lib",
-          "file": "native-ui/assets/permissions-DZnza3C9.css",
-          "symbol": "permissions-DZnza3C9.css"
+          "pkg": "@deepseek-ai/dsh-timeline",
+          "file": "src/client/timeline.css",
+          "symbol": "timeline.css"
         }
       ]
     },
@@ -3199,6 +3394,11 @@
         "dark": null
       },
       "sources": [
+        {
+          "pkg": "@deepseek-ai/dsh-client-ui-im-connector",
+          "file": "src/client/BotsPage.module.css",
+          "symbol": "BotsPage.module.css"
+        },
         {
           "pkg": "@deepseek-ai/dsh-client-ui-input-trigger",
           "file": "src/client/MenuView.module.css",
@@ -3233,6 +3433,11 @@
       },
       "sources": [
         {
+          "pkg": "@deepseek-ai/dsh-client-ui-account-notifications",
+          "file": "src/client/AccountNotifications.module.css",
+          "symbol": "AccountNotifications.module.css"
+        },
+        {
           "pkg": "@deepseek-ai/dsh-client-ui-agent-preset",
           "file": "src/client/AgentPresetSection.module.css",
           "symbol": "AgentPresetSection.module.css"
@@ -3261,6 +3466,11 @@
           "pkg": "@deepseek-ai/dsh-client-ui-commands",
           "file": "src/client/PopupSelectView.module.css",
           "symbol": "PopupSelectView.module.css"
+        },
+        {
+          "pkg": "@deepseek-ai/dsh-client-ui-connectors",
+          "file": "src/client/ImportServers.module.css",
+          "symbol": "ImportServers.module.css"
         },
         {
           "pkg": "@deepseek-ai/dsh-client-ui-conversation",
@@ -3293,9 +3503,19 @@
           "symbol": "DirectoryBrowser.module.css"
         },
         {
+          "pkg": "@deepseek-ai/dsh-client-ui-dockkit",
+          "file": "src/client/components/dockkit.module.css",
+          "symbol": "dockkit.module.css"
+        },
+        {
           "pkg": "@deepseek-ai/dsh-client-ui-goal",
           "file": "src/client/GoalBar.module.css",
           "symbol": "GoalBar.module.css"
+        },
+        {
+          "pkg": "@deepseek-ai/dsh-client-ui-im-connector",
+          "file": "src/client/Dialog.module.css",
+          "symbol": "Dialog.module.css"
         },
         {
           "pkg": "@deepseek-ai/dsh-client-ui-input-trigger",
@@ -3303,14 +3523,19 @@
           "symbol": "MenuView.module.css"
         },
         {
-          "pkg": "@deepseek-ai/dsh-client-ui-jobs",
-          "file": "src/client/JobListAction.module.css",
-          "symbol": "JobListAction.module.css"
-        },
-        {
           "pkg": "@deepseek-ai/dsh-client-ui-model-selection",
           "file": "src/client/ModelSelect.module.css",
           "symbol": "ModelSelect.module.css"
+        },
+        {
+          "pkg": "@deepseek-ai/dsh-client-ui-office-frame-forwarding",
+          "file": "src/client/Editor.module.css",
+          "symbol": "Editor.module.css"
+        },
+        {
+          "pkg": "@deepseek-ai/dsh-client-ui-office-frame-forwarding",
+          "file": "src/client/SheetTabs.module.css",
+          "symbol": "SheetTabs.module.css"
         },
         {
           "pkg": "@deepseek-ai/dsh-client-ui-plugin-manager",
@@ -3319,22 +3544,12 @@
         },
         {
           "pkg": "@deepseek-ai/dsh-client-ui-primitives",
-          "file": "lib/HoverCard.module.css",
+          "file": "src/client/HoverCard.module.css",
           "symbol": "HoverCard.module.css"
         },
         {
           "pkg": "@deepseek-ai/dsh-client-ui-primitives",
-          "file": "lib/Menu.module.css",
-          "symbol": "Menu.module.css"
-        },
-        {
-          "pkg": "@deepseek-ai/dsh-client-ui-primitives",
-          "file": "src/HoverCard.module.css",
-          "symbol": "HoverCard.module.css"
-        },
-        {
-          "pkg": "@deepseek-ai/dsh-client-ui-primitives",
-          "file": "src/Menu.module.css",
+          "file": "src/client/Menu.module.css",
           "symbol": "Menu.module.css"
         },
         {
@@ -3358,14 +3573,14 @@
           "symbol": "TaskMenu.module.css"
         },
         {
+          "pkg": "@deepseek-ai/dsh-client-ui-session-panel",
+          "file": "src/client/SessionPanel.module.css",
+          "symbol": "SessionPanel.module.css"
+        },
+        {
           "pkg": "@deepseek-ai/dsh-client-ui-settings-general",
           "file": "src/client/SettingsRoot.module.css",
           "symbol": "SettingsRoot.module.css"
-        },
-        {
-          "pkg": "@deepseek-ai/dsh-client-ui-settings-models",
-          "file": "lib/client.js",
-          "symbol": "inline-css"
         },
         {
           "pkg": "@deepseek-ai/dsh-client-ui-settings-models",
@@ -3404,8 +3619,8 @@
         },
         {
           "pkg": "@deepseek-ai/dsh-client-ui-subagent",
-          "file": "src/client/SubagentHeaderLineage.module.css",
-          "symbol": "SubagentHeaderLineage.module.css"
+          "file": "src/client/SubagentCatalog.module.css",
+          "symbol": "SubagentCatalog.module.css"
         },
         {
           "pkg": "@deepseek-ai/dsh-client-ui-theme",
@@ -3458,14 +3673,9 @@
           "symbol": "inspector.module.css"
         },
         {
-          "pkg": "@deepseek-ai/dsh-web-frontend",
-          "file": "dist/assets/index-CSAdOBx6.css",
-          "symbol": "index-CSAdOBx6.css"
-        },
-        {
-          "pkg": "lib",
-          "file": "native-ui/assets/permissions-DZnza3C9.css",
-          "symbol": "permissions-DZnza3C9.css"
+          "pkg": "@deepseek-ai/dsh-session-auto-resume",
+          "file": "src/client/RecoveryCard.module.css",
+          "symbol": "RecoveryCard.module.css"
         }
       ]
     },
@@ -3491,9 +3701,14 @@
           "symbol": "TaskManagerPage.module.css"
         },
         {
+          "pkg": "@deepseek-ai/dsh-client-ui-session-panel",
+          "file": "src/client/SessionPanel.module.css",
+          "symbol": "SessionPanel.module.css"
+        },
+        {
           "pkg": "@deepseek-ai/dsh-client-ui-subagent",
-          "file": "src/client/SubagentHeaderLineage.module.css",
-          "symbol": "SubagentHeaderLineage.module.css"
+          "file": "src/client/SubagentCatalog.module.css",
+          "symbol": "SubagentCatalog.module.css"
         },
         {
           "pkg": "@deepseek-ai/dsh-client-ui-theme",
@@ -3522,6 +3737,60 @@
           "pkg": "@deepseek-ai/dsh-client-ui-schedule",
           "file": "src/client/TaskManagerPage.module.css",
           "symbol": "TaskManagerPage.module.css"
+        }
+      ]
+    },
+    {
+      "name": "--dsh-search-field-height",
+      "valueType": "alias",
+      "scopes": [
+        "light"
+      ],
+      "value": {
+        "light": "var(--dsh-menu-row-height)",
+        "dark": null
+      },
+      "sources": [
+        {
+          "pkg": "@deepseek-ai/dsh-client-ui-primitives",
+          "file": "src/client/Menu.module.css",
+          "symbol": "Menu.module.css"
+        }
+      ]
+    },
+    {
+      "name": "--dsh-session-panel-reserve-room",
+      "valueType": "other",
+      "scopes": [
+        "light"
+      ],
+      "value": {
+        "light": "clamp(\n    0px,\n    calc((round(nearest, 100cqw, 1px) - var(--dsh-chat-content-width, 0px) - var(--dsh-composer-side-clearance, 16px) - 16px - var(--panel-clear) - var(--panel-edge) - var(--panel-min-width)) * 10000000 + 1px),\n    1px\n  )",
+        "dark": null
+      },
+      "sources": [
+        {
+          "pkg": "@deepseek-ai/dsh-client-ui-session-panel",
+          "file": "src/client/SessionPanel.module.css",
+          "symbol": "SessionPanel.module.css"
+        }
+      ]
+    },
+    {
+      "name": "--dsh-sidebar-fullscreen-fill",
+      "valueType": "other",
+      "scopes": [
+        "light"
+      ],
+      "value": {
+        "light": "transparent",
+        "dark": null
+      },
+      "sources": [
+        {
+          "pkg": "@deepseek-ai/dsh-client-ui-layout",
+          "file": "src/client/AppFrame.module.css",
+          "symbol": "AppFrame.module.css"
         }
       ]
     },
@@ -3598,6 +3867,24 @@
       ]
     },
     {
+      "name": "--dsh-sidebar-width",
+      "valueType": "alias",
+      "scopes": [
+        "light"
+      ],
+      "value": {
+        "light": "var(--dsh-sidebar-right-panel-width)",
+        "dark": null
+      },
+      "sources": [
+        {
+          "pkg": "@deepseek-ai/dsh-client-ui-sidebar-right",
+          "file": "src/client/shell/SidebarRight.module.css",
+          "symbol": "SidebarRight.module.css"
+        }
+      ]
+    },
+    {
       "name": "--dsh-tab-hit-inline",
       "valueType": "length",
       "scopes": [
@@ -3612,42 +3899,6 @@
           "pkg": "@deepseek-ai/dsh-client-ui-conversation",
           "file": "src/client/skeleton/ConversationRoot.module.css",
           "symbol": "ConversationRoot.module.css"
-        }
-      ]
-    },
-    {
-      "name": "--dsh-table-lead",
-      "valueType": "other",
-      "scopes": [
-        "light"
-      ],
-      "value": {
-        "light": "calc(var(--dsh-table-spare) + min(var(--dsh-chat-content-width), 100cqw) - 100%)",
-        "dark": null
-      },
-      "sources": [
-        {
-          "pkg": "@deepseek-ai/dsh-client-ui-chat",
-          "file": "src/client/chat/AssistantMarkdown.module.css",
-          "symbol": "AssistantMarkdown.module.css"
-        }
-      ]
-    },
-    {
-      "name": "--dsh-table-spare",
-      "valueType": "other",
-      "scopes": [
-        "light"
-      ],
-      "value": {
-        "light": "max(0px, calc((100cqw - var(--dsh-chat-content-width)) / 2))",
-        "dark": null
-      },
-      "sources": [
-        {
-          "pkg": "@deepseek-ai/dsh-client-ui-chat",
-          "file": "src/client/chat/AssistantMarkdown.module.css",
-          "symbol": "AssistantMarkdown.module.css"
         }
       ]
     },
@@ -3736,23 +3987,8 @@
       "sources": [
         {
           "pkg": "@deepseek-ai/dsh-client-ui-primitives",
-          "file": "lib/markdown/CodeBlock.module.css",
+          "file": "src/client/markdown/CodeBlock.module.css",
           "symbol": "CodeBlock.module.css"
-        },
-        {
-          "pkg": "@deepseek-ai/dsh-client-ui-primitives",
-          "file": "src/markdown/CodeBlock.module.css",
-          "symbol": "CodeBlock.module.css"
-        },
-        {
-          "pkg": "@deepseek-ai/dsh-web-frontend",
-          "file": "dist/assets/index-CSAdOBx6.css",
-          "symbol": "index-CSAdOBx6.css"
-        },
-        {
-          "pkg": "lib",
-          "file": "native-ui/assets/permissions-DZnza3C9.css",
-          "symbol": "permissions-DZnza3C9.css"
         }
       ]
     },
@@ -3769,46 +4005,8 @@
       "sources": [
         {
           "pkg": "@deepseek-ai/dsh-client-ui-primitives",
-          "file": "lib/markdown/CodeBlock.module.css",
+          "file": "src/client/markdown/CodeBlock.module.css",
           "symbol": "CodeBlock.module.css"
-        },
-        {
-          "pkg": "@deepseek-ai/dsh-client-ui-primitives",
-          "file": "src/markdown/CodeBlock.module.css",
-          "symbol": "CodeBlock.module.css"
-        },
-        {
-          "pkg": "@deepseek-ai/dsh-web-frontend",
-          "file": "dist/assets/index-CSAdOBx6.css",
-          "symbol": "index-CSAdOBx6.css"
-        },
-        {
-          "pkg": "lib",
-          "file": "native-ui/assets/permissions-DZnza3C9.css",
-          "symbol": "permissions-DZnza3C9.css"
-        }
-      ]
-    },
-    {
-      "name": "--dsl-code-block-banner-font",
-      "valueType": "other",
-      "scopes": [
-        "light"
-      ],
-      "value": {
-        "light": "11px/18px var(--dsw-font-family)",
-        "dark": null
-      },
-      "sources": [
-        {
-          "pkg": "@deepseek-ai/dsh-web-frontend",
-          "file": "dist/assets/index-CSAdOBx6.css",
-          "symbol": "index-CSAdOBx6.css"
-        },
-        {
-          "pkg": "lib",
-          "file": "native-ui/assets/permissions-DZnza3C9.css",
-          "symbol": "permissions-DZnza3C9.css"
         }
       ]
     },
@@ -3825,28 +4023,13 @@
       "sources": [
         {
           "pkg": "@deepseek-ai/dsh-client-ui-primitives",
-          "file": "lib/markdown/CodeBlock.module.css",
-          "symbol": "CodeBlock.module.css"
-        },
-        {
-          "pkg": "@deepseek-ai/dsh-client-ui-primitives",
-          "file": "src/markdown/CodeBlock.module.css",
+          "file": "src/client/markdown/CodeBlock.module.css",
           "symbol": "CodeBlock.module.css"
         },
         {
           "pkg": "@deepseek-ai/dsh-client-ui-sidebar-documentpreview",
           "file": "src/client/code/CodeBody.module.css",
           "symbol": "CodeBody.module.css"
-        },
-        {
-          "pkg": "@deepseek-ai/dsh-web-frontend",
-          "file": "dist/assets/index-CSAdOBx6.css",
-          "symbol": "index-CSAdOBx6.css"
-        },
-        {
-          "pkg": "lib",
-          "file": "native-ui/assets/permissions-DZnza3C9.css",
-          "symbol": "permissions-DZnza3C9.css"
         }
       ]
     },
@@ -3863,23 +4046,8 @@
       "sources": [
         {
           "pkg": "@deepseek-ai/dsh-client-ui-primitives",
-          "file": "lib/markdown/CodeBlock.module.css",
+          "file": "src/client/markdown/CodeBlock.module.css",
           "symbol": "CodeBlock.module.css"
-        },
-        {
-          "pkg": "@deepseek-ai/dsh-client-ui-primitives",
-          "file": "src/markdown/CodeBlock.module.css",
-          "symbol": "CodeBlock.module.css"
-        },
-        {
-          "pkg": "@deepseek-ai/dsh-web-frontend",
-          "file": "dist/assets/index-CSAdOBx6.css",
-          "symbol": "index-CSAdOBx6.css"
-        },
-        {
-          "pkg": "lib",
-          "file": "native-ui/assets/permissions-DZnza3C9.css",
-          "symbol": "permissions-DZnza3C9.css"
         }
       ]
     },
@@ -3896,12 +4064,7 @@
       "sources": [
         {
           "pkg": "@deepseek-ai/dsh-client-ui-primitives",
-          "file": "lib/markdown/CodeBlock.module.css",
-          "symbol": "CodeBlock.module.css"
-        },
-        {
-          "pkg": "@deepseek-ai/dsh-client-ui-primitives",
-          "file": "src/markdown/CodeBlock.module.css",
+          "file": "src/client/markdown/CodeBlock.module.css",
           "symbol": "CodeBlock.module.css"
         },
         {
@@ -3929,23 +4092,13 @@
       "sources": [
         {
           "pkg": "@deepseek-ai/dsh-client-ui-primitives",
-          "file": "lib/TerminalBlock.module.css",
-          "symbol": "TerminalBlock.module.css"
-        },
-        {
-          "pkg": "@deepseek-ai/dsh-client-ui-primitives",
-          "file": "src/TerminalBlock.module.css",
+          "file": "src/client/TerminalBlock.module.css",
           "symbol": "TerminalBlock.module.css"
         },
         {
           "pkg": "@deepseek-ai/dsh-client-ui-tool",
           "file": "src/client/tool/toolviews/bash-sample.module.css",
           "symbol": "bash-sample.module.css"
-        },
-        {
-          "pkg": "@deepseek-ai/dsh-web-frontend",
-          "file": "dist/assets/index-CSAdOBx6.css",
-          "symbol": "index-CSAdOBx6.css"
         }
       ]
     },
@@ -3968,6 +4121,60 @@
       ]
     },
     {
+      "name": "--dsl-markdown-image-half-gap",
+      "valueType": "length",
+      "scopes": [
+        "light"
+      ],
+      "value": {
+        "light": "2px",
+        "dark": null
+      },
+      "sources": [
+        {
+          "pkg": "@deepseek-ai/dsh-client-ui-primitives",
+          "file": "src/client/markdown/MarkdownText.module.css",
+          "symbol": "MarkdownText.module.css"
+        }
+      ]
+    },
+    {
+      "name": "--dsl-markdown-image-margin",
+      "valueType": "alias",
+      "scopes": [
+        "light"
+      ],
+      "value": {
+        "light": "var(--dsl-markdown-image-half-gap)",
+        "dark": null
+      },
+      "sources": [
+        {
+          "pkg": "@deepseek-ai/dsh-client-ui-primitives",
+          "file": "src/client/markdown/MarkdownText.module.css",
+          "symbol": "MarkdownText.module.css"
+        }
+      ]
+    },
+    {
+      "name": "--dsl-markdown-paragraph-gap",
+      "valueType": "length",
+      "scopes": [
+        "light"
+      ],
+      "value": {
+        "light": "16px",
+        "dark": null
+      },
+      "sources": [
+        {
+          "pkg": "@deepseek-ai/dsh-client-ui-primitives",
+          "file": "src/client/markdown/MarkdownText.module.css",
+          "symbol": "MarkdownText.module.css"
+        }
+      ]
+    },
+    {
       "name": "--dsl-search-line-height",
       "valueType": "length",
       "scopes": [
@@ -3980,18 +4187,8 @@
       "sources": [
         {
           "pkg": "@deepseek-ai/dsh-client-ui-primitives",
-          "file": "lib/SearchBlock.module.css",
+          "file": "src/client/SearchBlock.module.css",
           "symbol": "SearchBlock.module.css"
-        },
-        {
-          "pkg": "@deepseek-ai/dsh-client-ui-primitives",
-          "file": "src/SearchBlock.module.css",
-          "symbol": "SearchBlock.module.css"
-        },
-        {
-          "pkg": "@deepseek-ai/dsh-web-frontend",
-          "file": "dist/assets/index-CSAdOBx6.css",
-          "symbol": "index-CSAdOBx6.css"
         }
       ]
     },
@@ -4008,18 +4205,8 @@
       "sources": [
         {
           "pkg": "@deepseek-ai/dsh-client-ui-primitives",
-          "file": "lib/SearchBlock.module.css",
+          "file": "src/client/SearchBlock.module.css",
           "symbol": "SearchBlock.module.css"
-        },
-        {
-          "pkg": "@deepseek-ai/dsh-client-ui-primitives",
-          "file": "src/SearchBlock.module.css",
-          "symbol": "SearchBlock.module.css"
-        },
-        {
-          "pkg": "@deepseek-ai/dsh-web-frontend",
-          "file": "dist/assets/index-CSAdOBx6.css",
-          "symbol": "index-CSAdOBx6.css"
         }
       ]
     },
@@ -4053,10 +4240,15 @@
         "light"
       ],
       "value": {
-        "light": "var(--dsw-font-markdown-code-block)",
+        "light": "var(--dsw-font-markdown-code-block-small)",
         "dark": null
       },
       "sources": [
+        {
+          "pkg": "@deepseek-ai/dsh-client-ui-jobs",
+          "file": "src/client/JobActivityViews.module.css",
+          "symbol": "JobActivityViews.module.css"
+        },
         {
           "pkg": "@deepseek-ai/dsh-client-ui-plugin-manager",
           "file": "src/client/PluginManagerPage.module.css",
@@ -4071,11 +4263,6 @@
           "pkg": "@deepseek-ai/dsh-client-ui-tool",
           "file": "src/client/tool/toolviews/bash-sample.module.css",
           "symbol": "bash-sample.module.css"
-        },
-        {
-          "pkg": "@deepseek-ai/dsh-web-frontend",
-          "file": "dist/assets/index-CSAdOBx6.css",
-          "symbol": "index-CSAdOBx6.css"
         }
       ]
     },
@@ -4086,19 +4273,14 @@
         "light"
       ],
       "value": {
-        "light": "30px",
+        "light": "12px",
         "dark": null
       },
       "sources": [
         {
           "pkg": "@deepseek-ai/dsh-client-ui-jobs",
-          "file": "src/client/JobListAction.module.css",
-          "symbol": "JobListAction.module.css"
-        },
-        {
-          "pkg": "@deepseek-ai/dsh-web-frontend",
-          "file": "dist/assets/index-CSAdOBx6.css",
-          "symbol": "index-CSAdOBx6.css"
+          "file": "src/client/JobActivityViews.module.css",
+          "symbol": "JobActivityViews.module.css"
         }
       ]
     },
@@ -4114,18 +4296,18 @@
       },
       "sources": [
         {
+          "pkg": "@deepseek-ai/dsh-client-ui-jobs",
+          "file": "src/client/JobActivityViews.module.css",
+          "symbol": "JobActivityViews.module.css"
+        },
+        {
           "pkg": "@deepseek-ai/dsh-client-ui-plugin-manager",
           "file": "src/client/PluginManagerPage.module.css",
           "symbol": "PluginManagerPage.module.css"
         },
         {
           "pkg": "@deepseek-ai/dsh-client-ui-primitives",
-          "file": "lib/TerminalBlock.module.css",
-          "symbol": "TerminalBlock.module.css"
-        },
-        {
-          "pkg": "@deepseek-ai/dsh-client-ui-primitives",
-          "file": "src/TerminalBlock.module.css",
+          "file": "src/client/TerminalBlock.module.css",
           "symbol": "TerminalBlock.module.css"
         },
         {
@@ -4137,11 +4319,6 @@
           "pkg": "@deepseek-ai/dsh-client-ui-tool",
           "file": "src/client/tool/toolviews/bash-sample.module.css",
           "symbol": "bash-sample.module.css"
-        },
-        {
-          "pkg": "@deepseek-ai/dsh-web-frontend",
-          "file": "dist/assets/index-CSAdOBx6.css",
-          "symbol": "index-CSAdOBx6.css"
         }
       ]
     },
@@ -4158,8 +4335,8 @@
       "sources": [
         {
           "pkg": "@deepseek-ai/dsh-client-ui-jobs",
-          "file": "src/client/JobListAction.module.css",
-          "symbol": "JobListAction.module.css"
+          "file": "src/client/JobActivityViews.module.css",
+          "symbol": "JobActivityViews.module.css"
         }
       ]
     },
@@ -4176,8 +4353,8 @@
       "sources": [
         {
           "pkg": "@deepseek-ai/dsh-client-ui-jobs",
-          "file": "src/client/JobListAction.module.css",
-          "symbol": "JobListAction.module.css"
+          "file": "src/client/JobActivityViews.module.css",
+          "symbol": "JobActivityViews.module.css"
         },
         {
           "pkg": "@deepseek-ai/dsh-client-ui-plugin-manager",
@@ -4209,18 +4386,8 @@
       "sources": [
         {
           "pkg": "@deepseek-ai/dsh-client-ui-primitives",
-          "file": "lib/TerminalBlock.module.css",
+          "file": "src/client/TerminalBlock.module.css",
           "symbol": "TerminalBlock.module.css"
-        },
-        {
-          "pkg": "@deepseek-ai/dsh-client-ui-primitives",
-          "file": "src/TerminalBlock.module.css",
-          "symbol": "TerminalBlock.module.css"
-        },
-        {
-          "pkg": "@deepseek-ai/dsh-web-frontend",
-          "file": "dist/assets/index-CSAdOBx6.css",
-          "symbol": "index-CSAdOBx6.css"
         }
       ]
     },
@@ -4237,18 +4404,56 @@
       "sources": [
         {
           "pkg": "@deepseek-ai/dsh-client-ui-primitives",
-          "file": "lib/WebBlock.module.css",
+          "file": "src/client/WebBlock.module.css",
           "symbol": "WebBlock.module.css"
+        }
+      ]
+    },
+    {
+      "name": "--dsw-alias-appearance-selected-border",
+      "valueType": "alias",
+      "scopes": [
+        "dark",
+        "light"
+      ],
+      "value": {
+        "light": "var(--dsw-static-neutral-bluish-700)",
+        "dark": "var(--dsw-static-neutral-bluish-500)"
+      },
+      "sources": [
+        {
+          "pkg": "@deepseek-ai/dsh-client-ui-theme",
+          "file": "lib/client.js",
+          "symbol": "inline-css"
         },
         {
-          "pkg": "@deepseek-ai/dsh-client-ui-primitives",
-          "file": "src/WebBlock.module.css",
-          "symbol": "WebBlock.module.css"
+          "pkg": "@deepseek-ai/dsh-client-ui-theme",
+          "file": "src/styles/design-platform.css",
+          "symbol": "design-platform.css"
+        }
+      ]
+    },
+    {
+      "name": "--dsw-alias-appearance-selected-fill",
+      "valueType": "alias",
+      "scopes": [
+        "dark",
+        "light"
+      ],
+      "value": {
+        "light": "var(--dsw-alias-button-ghost-active-fill)",
+        "dark": "var(--dsw-alias-button-ghost-active-fill)"
+      },
+      "sources": [
+        {
+          "pkg": "@deepseek-ai/dsh-client-ui-theme",
+          "file": "lib/client.js",
+          "symbol": "inline-css"
         },
         {
-          "pkg": "@deepseek-ai/dsh-web-frontend",
-          "file": "dist/assets/index-CSAdOBx6.css",
-          "symbol": "index-CSAdOBx6.css"
+          "pkg": "@deepseek-ai/dsh-client-ui-theme",
+          "file": "src/styles/design-platform.css",
+          "symbol": "design-platform.css"
         }
       ]
     },
@@ -4276,8 +4481,8 @@
         },
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -4353,8 +4558,8 @@
         },
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -4382,8 +4587,8 @@
         },
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -4435,8 +4640,8 @@
         },
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -4609,6 +4814,30 @@
       ]
     },
     {
+      "name": "--dsw-alias-bg-presentation-stage",
+      "valueType": "alias",
+      "scopes": [
+        "dark",
+        "light"
+      ],
+      "value": {
+        "light": "var(--dsw-static-neutral-1000)",
+        "dark": "var(--dsw-static-neutral-1000)"
+      },
+      "sources": [
+        {
+          "pkg": "@deepseek-ai/dsh-client-ui-theme",
+          "file": "lib/client.js",
+          "symbol": "inline-css"
+        },
+        {
+          "pkg": "@deepseek-ai/dsh-client-ui-theme",
+          "file": "src/styles/design-platform.css",
+          "symbol": "design-platform.css"
+        }
+      ]
+    },
+    {
       "name": "--dsw-alias-bg-skeleton",
       "valueType": "color",
       "scopes": [
@@ -4704,8 +4933,8 @@
         },
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -4733,8 +4962,8 @@
         },
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -4786,8 +5015,8 @@
         },
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -4815,8 +5044,8 @@
         },
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -4868,8 +5097,8 @@
         },
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -5198,6 +5427,11 @@
       },
       "sources": [
         {
+          "pkg": "@deepseek-ai/dsh-client-ui-connectors",
+          "file": "src/client/CustomServers.module.css",
+          "symbol": "CustomServers.module.css"
+        },
+        {
           "pkg": "@deepseek-ai/dsh-client-ui-plugin-manager",
           "file": "src/client/PluginManagerPage.module.css",
           "symbol": "PluginManagerPage.module.css"
@@ -5214,8 +5448,8 @@
         },
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -5231,6 +5465,11 @@
         "dark": "var(--dsw-static-neutral-bluish-100)"
       },
       "sources": [
+        {
+          "pkg": "@deepseek-ai/dsh-client-ui-connectors",
+          "file": "src/client/CustomServers.module.css",
+          "symbol": "CustomServers.module.css"
+        },
         {
           "pkg": "@deepseek-ai/dsh-client-ui-plugin-manager",
           "file": "src/client/PluginManagerPage.module.css",
@@ -5968,8 +6207,8 @@
         },
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -5985,6 +6224,11 @@
         "dark": "#ffffff14"
       },
       "sources": [
+        {
+          "pkg": "@deepseek-ai/dsh-client-ui-connectors",
+          "file": "src/client/CustomServers.module.css",
+          "symbol": "CustomServers.module.css"
+        },
         {
           "pkg": "@deepseek-ai/dsh-client-ui-plugin-manager",
           "file": "src/client/PluginManagerPage.module.css",
@@ -6002,8 +6246,8 @@
         },
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -6415,8 +6659,8 @@
         },
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -6492,8 +6736,8 @@
         },
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -6545,8 +6789,8 @@
         },
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -6603,8 +6847,8 @@
         },
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -7195,8 +7439,8 @@
         },
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -7272,8 +7516,8 @@
         },
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -7373,8 +7617,8 @@
         },
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -7731,8 +7975,8 @@
         },
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -7790,6 +8034,11 @@
       },
       "sources": [
         {
+          "pkg": "@deepseek-ai/dsh-app-cast",
+          "file": "src/client/FloatLayer.module.css",
+          "symbol": "FloatLayer.module.css"
+        },
+        {
           "pkg": "@deepseek-ai/dsh-client-ui-attachment",
           "file": "src/AttachmentRail.module.css",
           "symbol": "AttachmentRail.module.css"
@@ -7840,11 +8089,6 @@
           "symbol": "MenuView.module.css"
         },
         {
-          "pkg": "@deepseek-ai/dsh-client-ui-jobs",
-          "file": "src/client/JobListAction.module.css",
-          "symbol": "JobListAction.module.css"
-        },
-        {
           "pkg": "@deepseek-ai/dsh-client-ui-model-selection",
           "file": "src/client/ModelSelect.module.css",
           "symbol": "ModelSelect.module.css"
@@ -7856,12 +8100,7 @@
         },
         {
           "pkg": "@deepseek-ai/dsh-client-ui-primitives",
-          "file": "lib/Menu.module.css",
-          "symbol": "Menu.module.css"
-        },
-        {
-          "pkg": "@deepseek-ai/dsh-client-ui-primitives",
-          "file": "src/Menu.module.css",
+          "file": "src/client/Menu.module.css",
           "symbol": "Menu.module.css"
         },
         {
@@ -7886,8 +8125,8 @@
         },
         {
           "pkg": "@deepseek-ai/dsh-client-ui-subagent",
-          "file": "src/client/SubagentHeaderLineage.module.css",
-          "symbol": "SubagentHeaderLineage.module.css"
+          "file": "src/client/SubagentCatalog.module.css",
+          "symbol": "SubagentCatalog.module.css"
         },
         {
           "pkg": "@deepseek-ai/dsh-client-ui-theme",
@@ -7915,19 +8154,19 @@
           "symbol": "WorktreeProgress.module.css"
         },
         {
+          "pkg": "@deepseek-ai/dsh-experimental-inspector",
+          "file": "src/client/launcher/launcher.module.css",
+          "symbol": "launcher.module.css"
+        },
+        {
           "pkg": "@deepseek-ai/dsh-message-quotes",
           "file": "src/client/QuoteSelection.module.css",
           "symbol": "QuoteSelection.module.css"
         },
         {
-          "pkg": "@deepseek-ai/dsh-web-frontend",
-          "file": "dist/assets/index-CSAdOBx6.css",
-          "symbol": "index-CSAdOBx6.css"
-        },
-        {
-          "pkg": "lib",
-          "file": "native-ui/assets/permissions-DZnza3C9.css",
-          "symbol": "permissions-DZnza3C9.css"
+          "pkg": "@deepseek-ai/dsh-timeline",
+          "file": "src/client/timeline.css",
+          "symbol": "timeline.css"
         }
       ]
     },
@@ -12278,8 +12517,8 @@
         },
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -12348,8 +12587,8 @@
         },
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -12376,8 +12615,8 @@
         },
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -12399,8 +12638,8 @@
         },
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -12427,8 +12666,8 @@
         },
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -12455,8 +12694,8 @@
         },
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -12483,8 +12722,8 @@
         },
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -15055,6 +15294,60 @@
       ]
     },
     {
+      "name": "--editor-end",
+      "valueType": "length",
+      "scopes": [
+        "light"
+      ],
+      "value": {
+        "light": "14px",
+        "dark": null
+      },
+      "sources": [
+        {
+          "pkg": "@deepseek-ai/dsh-client-ui-settings-models",
+          "file": "src/client/ModelsSection.module.css",
+          "symbol": "ModelsSection.module.css"
+        }
+      ]
+    },
+    {
+      "name": "--editor-inset",
+      "valueType": "length",
+      "scopes": [
+        "light"
+      ],
+      "value": {
+        "light": "16px",
+        "dark": null
+      },
+      "sources": [
+        {
+          "pkg": "@deepseek-ai/dsh-client-ui-settings-models",
+          "file": "src/client/ModelsSection.module.css",
+          "symbol": "ModelsSection.module.css"
+        }
+      ]
+    },
+    {
+      "name": "--files-handoff-display",
+      "valueType": "other",
+      "scopes": [
+        "light"
+      ],
+      "value": {
+        "light": "none",
+        "dark": null
+      },
+      "sources": [
+        {
+          "pkg": "@deepseek-ai/dsh-client-ui-sidebar-files",
+          "file": "src/client/FilesBody.module.css",
+          "symbol": "FilesBody.module.css"
+        }
+      ]
+    },
+    {
       "name": "--files-search-bar-height",
       "valueType": "length",
       "scopes": [
@@ -15103,8 +15396,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -15121,8 +15414,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -15139,8 +15432,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -15158,8 +15451,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -15268,11 +15561,29 @@
           "pkg": "@deepseek-ai/dsh-experimental-client-ui-forge",
           "file": "src/client/ChangesTab.module.css",
           "symbol": "ChangesTab.module.css"
+        }
+      ]
+    },
+    {
+      "name": "--forge-row-end",
+      "valueType": "length",
+      "scopes": [
+        "light"
+      ],
+      "value": {
+        "light": "12px",
+        "dark": null
+      },
+      "sources": [
+        {
+          "pkg": "@deepseek-ai/dsh-experimental-client-ui-forge",
+          "file": "src/client/Forge.module.css",
+          "symbol": "Forge.module.css"
         },
         {
           "pkg": "@deepseek-ai/dsh-experimental-client-ui-forge",
-          "file": "src/client/ForgeTab.module.css",
-          "symbol": "ForgeTab.module.css"
+          "file": "src/client/review-page/ReviewPage.module.css",
+          "symbol": "ReviewPage.module.css"
         }
       ]
     },
@@ -15907,6 +16218,24 @@
       ]
     },
     {
+      "name": "--identity-indent",
+      "valueType": "length",
+      "scopes": [
+        "light"
+      ],
+      "value": {
+        "light": "26px",
+        "dark": null
+      },
+      "sources": [
+        {
+          "pkg": "@deepseek-ai/dsh-client-remote-connection",
+          "file": "src/client/DeviceSection.module.css",
+          "symbol": "DeviceSection.module.css"
+        }
+      ]
+    },
+    {
       "name": "--input",
       "valueType": "color",
       "scopes": [
@@ -15920,8 +16249,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -15974,18 +16303,8 @@
       "sources": [
         {
           "pkg": "@deepseek-ai/dsh-client-ui-primitives",
-          "file": "lib/JsonTree.module.css",
+          "file": "src/client/JsonTree.module.css",
           "symbol": "JsonTree.module.css"
-        },
-        {
-          "pkg": "@deepseek-ai/dsh-client-ui-primitives",
-          "file": "src/JsonTree.module.css",
-          "symbol": "JsonTree.module.css"
-        },
-        {
-          "pkg": "@deepseek-ai/dsh-web-frontend",
-          "file": "dist/assets/index-CSAdOBx6.css",
-          "symbol": "index-CSAdOBx6.css"
         }
       ]
     },
@@ -16002,23 +16321,13 @@
       "sources": [
         {
           "pkg": "@deepseek-ai/dsh-client-ui-primitives",
-          "file": "lib/JsonTree.module.css",
-          "symbol": "JsonTree.module.css"
-        },
-        {
-          "pkg": "@deepseek-ai/dsh-client-ui-primitives",
-          "file": "src/JsonTree.module.css",
+          "file": "src/client/JsonTree.module.css",
           "symbol": "JsonTree.module.css"
         },
         {
           "pkg": "@deepseek-ai/dsh-client-ui-trajectory",
           "file": "src/client/TrajectoryTable.module.css",
           "symbol": "TrajectoryTable.module.css"
-        },
-        {
-          "pkg": "@deepseek-ai/dsh-web-frontend",
-          "file": "dist/assets/index-CSAdOBx6.css",
-          "symbol": "index-CSAdOBx6.css"
         }
       ]
     },
@@ -16035,23 +16344,13 @@
       "sources": [
         {
           "pkg": "@deepseek-ai/dsh-client-ui-primitives",
-          "file": "lib/JsonTree.module.css",
-          "symbol": "JsonTree.module.css"
-        },
-        {
-          "pkg": "@deepseek-ai/dsh-client-ui-primitives",
-          "file": "src/JsonTree.module.css",
+          "file": "src/client/JsonTree.module.css",
           "symbol": "JsonTree.module.css"
         },
         {
           "pkg": "@deepseek-ai/dsh-client-ui-trajectory",
           "file": "src/client/TrajectoryTable.module.css",
           "symbol": "TrajectoryTable.module.css"
-        },
-        {
-          "pkg": "@deepseek-ai/dsh-web-frontend",
-          "file": "dist/assets/index-CSAdOBx6.css",
-          "symbol": "index-CSAdOBx6.css"
         }
       ]
     },
@@ -16068,23 +16367,13 @@
       "sources": [
         {
           "pkg": "@deepseek-ai/dsh-client-ui-primitives",
-          "file": "lib/JsonTree.module.css",
-          "symbol": "JsonTree.module.css"
-        },
-        {
-          "pkg": "@deepseek-ai/dsh-client-ui-primitives",
-          "file": "src/JsonTree.module.css",
+          "file": "src/client/JsonTree.module.css",
           "symbol": "JsonTree.module.css"
         },
         {
           "pkg": "@deepseek-ai/dsh-client-ui-trajectory",
           "file": "src/client/TrajectoryTable.module.css",
           "symbol": "TrajectoryTable.module.css"
-        },
-        {
-          "pkg": "@deepseek-ai/dsh-web-frontend",
-          "file": "dist/assets/index-CSAdOBx6.css",
-          "symbol": "index-CSAdOBx6.css"
         }
       ]
     },
@@ -16101,23 +16390,13 @@
       "sources": [
         {
           "pkg": "@deepseek-ai/dsh-client-ui-primitives",
-          "file": "lib/JsonTree.module.css",
-          "symbol": "JsonTree.module.css"
-        },
-        {
-          "pkg": "@deepseek-ai/dsh-client-ui-primitives",
-          "file": "src/JsonTree.module.css",
+          "file": "src/client/JsonTree.module.css",
           "symbol": "JsonTree.module.css"
         },
         {
           "pkg": "@deepseek-ai/dsh-client-ui-trajectory",
           "file": "src/client/TrajectoryTable.module.css",
           "symbol": "TrajectoryTable.module.css"
-        },
-        {
-          "pkg": "@deepseek-ai/dsh-web-frontend",
-          "file": "dist/assets/index-CSAdOBx6.css",
-          "symbol": "index-CSAdOBx6.css"
         }
       ]
     },
@@ -16134,23 +16413,13 @@
       "sources": [
         {
           "pkg": "@deepseek-ai/dsh-client-ui-primitives",
-          "file": "lib/JsonTree.module.css",
-          "symbol": "JsonTree.module.css"
-        },
-        {
-          "pkg": "@deepseek-ai/dsh-client-ui-primitives",
-          "file": "src/JsonTree.module.css",
+          "file": "src/client/JsonTree.module.css",
           "symbol": "JsonTree.module.css"
         },
         {
           "pkg": "@deepseek-ai/dsh-client-ui-trajectory",
           "file": "src/client/TrajectoryTable.module.css",
           "symbol": "TrajectoryTable.module.css"
-        },
-        {
-          "pkg": "@deepseek-ai/dsh-web-frontend",
-          "file": "dist/assets/index-CSAdOBx6.css",
-          "symbol": "index-CSAdOBx6.css"
         }
       ]
     },
@@ -16167,12 +16436,7 @@
       "sources": [
         {
           "pkg": "@deepseek-ai/dsh-client-ui-primitives",
-          "file": "lib/JsonTree.module.css",
-          "symbol": "JsonTree.module.css"
-        },
-        {
-          "pkg": "@deepseek-ai/dsh-client-ui-primitives",
-          "file": "src/JsonTree.module.css",
+          "file": "src/client/JsonTree.module.css",
           "symbol": "JsonTree.module.css"
         }
       ]
@@ -16190,23 +16454,13 @@
       "sources": [
         {
           "pkg": "@deepseek-ai/dsh-client-ui-primitives",
-          "file": "lib/JsonTree.module.css",
-          "symbol": "JsonTree.module.css"
-        },
-        {
-          "pkg": "@deepseek-ai/dsh-client-ui-primitives",
-          "file": "src/JsonTree.module.css",
+          "file": "src/client/JsonTree.module.css",
           "symbol": "JsonTree.module.css"
         },
         {
           "pkg": "@deepseek-ai/dsh-client-ui-trajectory",
           "file": "src/client/TrajectoryTable.module.css",
           "symbol": "TrajectoryTable.module.css"
-        },
-        {
-          "pkg": "@deepseek-ai/dsh-web-frontend",
-          "file": "dist/assets/index-CSAdOBx6.css",
-          "symbol": "index-CSAdOBx6.css"
         }
       ]
     },
@@ -16223,8 +16477,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -16241,8 +16495,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -16259,8 +16513,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -16391,6 +16645,24 @@
       ]
     },
     {
+      "name": "--menu-item-leading-separator",
+      "valueType": "other",
+      "scopes": [
+        "light"
+      ],
+      "value": {
+        "light": "none",
+        "dark": null
+      },
+      "sources": [
+        {
+          "pkg": "@deepseek-ai/dsh-client-ui-primitives",
+          "file": "src/client/Menu.module.css",
+          "symbol": "Menu.module.css"
+        }
+      ]
+    },
+    {
       "name": "--meter-tint",
       "valueType": "alias",
       "scopes": [
@@ -16423,6 +16695,24 @@
           "pkg": "@deepseek-ai/dsh-client-ui-sidebar-documentpreview",
           "file": "src/client/pdf/PdfBody.module.css",
           "symbol": "PdfBody.module.css"
+        }
+      ]
+    },
+    {
+      "name": "--model-row-gap",
+      "valueType": "length",
+      "scopes": [
+        "light"
+      ],
+      "value": {
+        "light": "12px",
+        "dark": null
+      },
+      "sources": [
+        {
+          "pkg": "@deepseek-ai/dsh-client-ui-settings-models",
+          "file": "src/client/ModelsSection.module.css",
+          "symbol": "ModelsSection.module.css"
         }
       ]
     },
@@ -16463,6 +16753,24 @@
       ]
     },
     {
+      "name": "--motion",
+      "valueType": "duration",
+      "scopes": [
+        "light"
+      ],
+      "value": {
+        "light": "0s",
+        "dark": null
+      },
+      "sources": [
+        {
+          "pkg": "@deepseek-ai/dsh-client-ui-session-panel",
+          "file": "src/client/SessionPanelToggle.module.css",
+          "symbol": "SessionPanelToggle.module.css"
+        }
+      ]
+    },
+    {
       "name": "--muted",
       "valueType": "color",
       "scopes": [
@@ -16476,8 +16784,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -16495,8 +16803,26 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
+        }
+      ]
+    },
+    {
+      "name": "--navigator-covered",
+      "valueType": "other",
+      "scopes": [
+        "light"
+      ],
+      "value": {
+        "light": "initial",
+        "dark": null
+      },
+      "sources": [
+        {
+          "pkg": "@deepseek-ai/dsh-client-ui-sidebar-documentpreview",
+          "file": "src/client/TextPreview.module.css",
+          "symbol": "TextPreview.module.css"
         }
       ]
     },
@@ -16513,8 +16839,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -16533,6 +16859,60 @@
           "pkg": "@deepseek-ai/dsh-client-ui-settings-account",
           "file": "src/client/DesktopOnboarding.module.css",
           "symbol": "DesktopOnboarding.module.css"
+        }
+      ]
+    },
+    {
+      "name": "--panel-clear",
+      "valueType": "length",
+      "scopes": [
+        "light"
+      ],
+      "value": {
+        "light": "40px",
+        "dark": null
+      },
+      "sources": [
+        {
+          "pkg": "@deepseek-ai/dsh-client-ui-session-panel",
+          "file": "src/client/SessionPanel.module.css",
+          "symbol": "SessionPanel.module.css"
+        }
+      ]
+    },
+    {
+      "name": "--panel-edge",
+      "valueType": "length",
+      "scopes": [
+        "light"
+      ],
+      "value": {
+        "light": "8px",
+        "dark": null
+      },
+      "sources": [
+        {
+          "pkg": "@deepseek-ai/dsh-client-ui-session-panel",
+          "file": "src/client/SessionPanel.module.css",
+          "symbol": "SessionPanel.module.css"
+        }
+      ]
+    },
+    {
+      "name": "--panel-min-width",
+      "valueType": "length",
+      "scopes": [
+        "light"
+      ],
+      "value": {
+        "light": "300px",
+        "dark": null
+      },
+      "sources": [
+        {
+          "pkg": "@deepseek-ai/dsh-client-ui-session-panel",
+          "file": "src/client/SessionPanel.module.css",
+          "symbol": "SessionPanel.module.css"
         }
       ]
     },
@@ -16622,8 +17002,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -16641,8 +17021,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -16660,8 +17040,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -16679,8 +17059,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -16697,8 +17077,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -16715,8 +17095,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -16733,8 +17113,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -16751,8 +17131,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -20225,9 +20605,14 @@
       },
       "sources": [
         {
+          "pkg": "@deepseek-ai/dsh-client-ui-session-panel",
+          "file": "src/client/SessionPanelToggle.module.css",
+          "symbol": "SessionPanelToggle.module.css"
+        },
+        {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -20280,8 +20665,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -20298,8 +20683,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -20316,8 +20701,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -20334,8 +20719,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -20352,8 +20737,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -20371,8 +20756,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -20390,8 +20775,98 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
+        }
+      ]
+    },
+    {
+      "name": "--section-fold-opacity",
+      "valueType": "number",
+      "scopes": [
+        "light"
+      ],
+      "value": {
+        "light": "0",
+        "dark": null
+      },
+      "sources": [
+        {
+          "pkg": "@deepseek-ai/dsh-client-ui-session-panel",
+          "file": "src/client/SessionPanel.module.css",
+          "symbol": "SessionPanel.module.css"
+        }
+      ]
+    },
+    {
+      "name": "--section-grip-cursor",
+      "valueType": "other",
+      "scopes": [
+        "light"
+      ],
+      "value": {
+        "light": "grab",
+        "dark": null
+      },
+      "sources": [
+        {
+          "pkg": "@deepseek-ai/dsh-client-ui-session-panel",
+          "file": "src/client/SessionPanel.module.css",
+          "symbol": "SessionPanel.module.css"
+        }
+      ]
+    },
+    {
+      "name": "--section-grip-opacity",
+      "valueType": "number",
+      "scopes": [
+        "light"
+      ],
+      "value": {
+        "light": "0",
+        "dark": null
+      },
+      "sources": [
+        {
+          "pkg": "@deepseek-ai/dsh-client-ui-session-panel",
+          "file": "src/client/SessionPanel.module.css",
+          "symbol": "SessionPanel.module.css"
+        }
+      ]
+    },
+    {
+      "name": "--section-grip-pointer-events",
+      "valueType": "other",
+      "scopes": [
+        "light"
+      ],
+      "value": {
+        "light": "none",
+        "dark": null
+      },
+      "sources": [
+        {
+          "pkg": "@deepseek-ai/dsh-client-ui-session-panel",
+          "file": "src/client/SessionPanel.module.css",
+          "symbol": "SessionPanel.module.css"
+        }
+      ]
+    },
+    {
+      "name": "--section-trailing-visibility",
+      "valueType": "other",
+      "scopes": [
+        "light"
+      ],
+      "value": {
+        "light": "visible",
+        "dark": null
+      },
+      "sources": [
+        {
+          "pkg": "@deepseek-ai/dsh-client-ui-session-panel",
+          "file": "src/client/SessionPanel.module.css",
+          "symbol": "SessionPanel.module.css"
         }
       ]
     },
@@ -20408,18 +20883,8 @@
       "sources": [
         {
           "pkg": "@deepseek-ai/dsh-client-ui-primitives",
-          "file": "lib/SegmentedTabs.module.css",
+          "file": "src/client/SegmentedTabs.module.css",
           "symbol": "SegmentedTabs.module.css"
-        },
-        {
-          "pkg": "@deepseek-ai/dsh-client-ui-primitives",
-          "file": "src/SegmentedTabs.module.css",
-          "symbol": "SegmentedTabs.module.css"
-        },
-        {
-          "pkg": "@deepseek-ai/dsh-web-frontend",
-          "file": "dist/assets/index-CSAdOBx6.css",
-          "symbol": "index-CSAdOBx6.css"
         }
       ]
     },
@@ -20434,11 +20899,6 @@
         "dark": null
       },
       "sources": [
-        {
-          "pkg": "@deepseek-ai/dsh-client-ui-theme",
-          "file": "lib/client.js",
-          "symbol": "inline-css"
-        },
         {
           "pkg": "@deepseek-ai/dsh-client-ui-theme",
           "file": "src/styles/shiki.css",
@@ -20457,11 +20917,6 @@
         "dark": null
       },
       "sources": [
-        {
-          "pkg": "@deepseek-ai/dsh-client-ui-theme",
-          "file": "lib/client.js",
-          "symbol": "inline-css"
-        },
         {
           "pkg": "@deepseek-ai/dsh-client-ui-theme",
           "file": "src/styles/shiki.css",
@@ -20483,11 +20938,6 @@
       "sources": [
         {
           "pkg": "@deepseek-ai/dsh-client-ui-theme",
-          "file": "lib/client.js",
-          "symbol": "inline-css"
-        },
-        {
-          "pkg": "@deepseek-ai/dsh-client-ui-theme",
           "file": "src/styles/shiki.css",
           "symbol": "shiki.css"
         }
@@ -20505,11 +20955,6 @@
         "dark": "#4dabf7"
       },
       "sources": [
-        {
-          "pkg": "@deepseek-ai/dsh-client-ui-theme",
-          "file": "lib/client.js",
-          "symbol": "inline-css"
-        },
         {
           "pkg": "@deepseek-ai/dsh-client-ui-theme",
           "file": "src/styles/shiki.css",
@@ -20531,11 +20976,6 @@
       "sources": [
         {
           "pkg": "@deepseek-ai/dsh-client-ui-theme",
-          "file": "lib/client.js",
-          "symbol": "inline-css"
-        },
-        {
-          "pkg": "@deepseek-ai/dsh-client-ui-theme",
           "file": "src/styles/shiki.css",
           "symbol": "shiki.css"
         }
@@ -20553,11 +20993,6 @@
         "dark": "#faa2c1"
       },
       "sources": [
-        {
-          "pkg": "@deepseek-ai/dsh-client-ui-theme",
-          "file": "lib/client.js",
-          "symbol": "inline-css"
-        },
         {
           "pkg": "@deepseek-ai/dsh-client-ui-theme",
           "file": "src/styles/shiki.css",
@@ -20598,11 +21033,6 @@
       "sources": [
         {
           "pkg": "@deepseek-ai/dsh-client-ui-theme",
-          "file": "lib/client.js",
-          "symbol": "inline-css"
-        },
-        {
-          "pkg": "@deepseek-ai/dsh-client-ui-theme",
           "file": "src/styles/shiki.css",
           "symbol": "shiki.css"
         }
@@ -20620,11 +21050,6 @@
         "dark": "#ced4da"
       },
       "sources": [
-        {
-          "pkg": "@deepseek-ai/dsh-client-ui-theme",
-          "file": "lib/client.js",
-          "symbol": "inline-css"
-        },
         {
           "pkg": "@deepseek-ai/dsh-client-ui-theme",
           "file": "src/styles/shiki.css",
@@ -20646,11 +21071,6 @@
       "sources": [
         {
           "pkg": "@deepseek-ai/dsh-client-ui-theme",
-          "file": "lib/client.js",
-          "symbol": "inline-css"
-        },
-        {
-          "pkg": "@deepseek-ai/dsh-client-ui-theme",
           "file": "src/styles/shiki.css",
           "symbol": "shiki.css"
         }
@@ -20668,11 +21088,6 @@
         "dark": "#8ce99a"
       },
       "sources": [
-        {
-          "pkg": "@deepseek-ai/dsh-client-ui-theme",
-          "file": "lib/client.js",
-          "symbol": "inline-css"
-        },
         {
           "pkg": "@deepseek-ai/dsh-client-ui-theme",
           "file": "src/styles/shiki.css",
@@ -20693,8 +21108,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -20861,6 +21276,60 @@
       ]
     },
     {
+      "name": "--slot-inspector-color",
+      "valueType": "alias",
+      "scopes": [
+        "light"
+      ],
+      "value": {
+        "light": "var(--dsw-alias-state-business-primary)",
+        "dark": null
+      },
+      "sources": [
+        {
+          "pkg": "@deepseek-ai/dsh-client-ui-slot-inspector",
+          "file": "src/client/slot-inspector.module.css",
+          "symbol": "slot-inspector.module.css"
+        }
+      ]
+    },
+    {
+      "name": "--slot-inspector-frame-style",
+      "valueType": "other",
+      "scopes": [
+        "light"
+      ],
+      "value": {
+        "light": "solid",
+        "dark": null
+      },
+      "sources": [
+        {
+          "pkg": "@deepseek-ai/dsh-client-ui-slot-inspector",
+          "file": "src/client/slot-inspector.module.css",
+          "symbol": "slot-inspector.module.css"
+        }
+      ]
+    },
+    {
+      "name": "--slot-inspector-frame-width",
+      "valueType": "length",
+      "scopes": [
+        "light"
+      ],
+      "value": {
+        "light": "1px",
+        "dark": null
+      },
+      "sources": [
+        {
+          "pkg": "@deepseek-ai/dsh-client-ui-slot-inspector",
+          "file": "src/client/slot-inspector.module.css",
+          "symbol": "slot-inspector.module.css"
+        }
+      ]
+    },
+    {
       "name": "--source-code-font-family",
       "valueType": "font",
       "scopes": [
@@ -20909,8 +21378,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -24604,8 +25073,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -24622,8 +25091,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -24640,8 +25109,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -24658,8 +25127,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -24694,8 +25163,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -24712,8 +25181,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -24802,8 +25271,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -24820,8 +25289,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -24838,8 +25307,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -24856,8 +25325,80 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
+        }
+      ]
+    },
+    {
+      "name": "--timeline-border",
+      "valueType": "color",
+      "scopes": [
+        "light"
+      ],
+      "value": {
+        "light": "color-mix(in srgb,var(--dsw-alias-label-secondary) 35%,var(--dsw-alias-border-l1))",
+        "dark": null
+      },
+      "sources": [
+        {
+          "pkg": "@deepseek-ai/dsh-timeline",
+          "file": "src/client/timeline.css",
+          "symbol": "timeline.css"
+        }
+      ]
+    },
+    {
+      "name": "--timeline-level",
+      "valueType": "alias",
+      "scopes": [
+        "light"
+      ],
+      "value": {
+        "light": "var(--dsw-alias-chart-messages)",
+        "dark": null
+      },
+      "sources": [
+        {
+          "pkg": "@deepseek-ai/dsh-timeline",
+          "file": "src/client/timeline.css",
+          "symbol": "timeline.css"
+        }
+      ]
+    },
+    {
+      "name": "--timeline-line",
+      "valueType": "color",
+      "scopes": [
+        "light"
+      ],
+      "value": {
+        "light": "color-mix(in srgb,var(--dsw-alias-label-secondary) 50%,var(--dsw-alias-border-l1))",
+        "dark": null
+      },
+      "sources": [
+        {
+          "pkg": "@deepseek-ai/dsh-timeline",
+          "file": "src/client/timeline.css",
+          "symbol": "timeline.css"
+        }
+      ]
+    },
+    {
+      "name": "--timeline-status",
+      "valueType": "alias",
+      "scopes": [
+        "light"
+      ],
+      "value": {
+        "light": "var(--dsw-alias-label-secondary)",
+        "dark": null
+      },
+      "sources": [
+        {
+          "pkg": "@deepseek-ai/dsh-timeline",
+          "file": "src/client/timeline.css",
+          "symbol": "timeline.css"
         }
       ]
     },
@@ -24892,8 +25433,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -24910,8 +25451,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -24988,6 +25529,24 @@
       ]
     },
     {
+      "name": "--turn-rail-band",
+      "valueType": "other",
+      "scopes": [
+        "light"
+      ],
+      "value": {
+        "light": "initial",
+        "dark": null
+      },
+      "sources": [
+        {
+          "pkg": "@deepseek-ai/dsh-client-ui-chat",
+          "file": "src/client/chat/TurnNavigator.module.css",
+          "symbol": "TurnNavigator.module.css"
+        }
+      ]
+    },
+    {
       "name": "--tw-animation-delay",
       "valueType": "duration",
       "scopes": [
@@ -25000,8 +25559,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -25018,8 +25577,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -25036,8 +25595,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -25054,8 +25613,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -25072,8 +25631,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -25090,8 +25649,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -25108,8 +25667,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -25126,8 +25685,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -25144,8 +25703,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -25162,8 +25721,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -25180,8 +25739,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -25198,8 +25757,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -25216,8 +25775,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -25234,8 +25793,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -25252,8 +25811,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -25270,8 +25829,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -25288,8 +25847,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -25306,8 +25865,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -25324,8 +25883,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -25342,8 +25901,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -25360,8 +25919,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -25378,8 +25937,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -25396,8 +25955,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -25414,8 +25973,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -25432,8 +25991,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -25450,8 +26009,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -25468,8 +26027,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -25486,8 +26045,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -25504,8 +26063,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -25522,8 +26081,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -25540,8 +26099,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -25558,8 +26117,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -25576,8 +26135,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -25594,8 +26153,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -25612,8 +26171,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -25630,8 +26189,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -25648,8 +26207,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -25666,8 +26225,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -25684,8 +26243,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -25702,8 +26261,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -25720,8 +26279,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -25738,8 +26297,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -25756,8 +26315,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -25774,8 +26333,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -25792,8 +26351,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -25810,8 +26369,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -25828,8 +26387,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -25846,8 +26405,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -25864,8 +26423,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -25882,8 +26441,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -25900,8 +26459,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -25918,8 +26477,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -25936,8 +26495,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -25954,8 +26513,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -25972,8 +26531,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -25990,8 +26549,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -26008,8 +26567,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -26026,8 +26585,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -26044,8 +26603,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -26062,8 +26621,8 @@
       "sources": [
         {
           "pkg": "lib",
-          "file": "native-ui/assets/index-Daq0tYC8.css",
-          "symbol": "index-Daq0tYC8.css"
+          "file": "native-ui/assets/index-B18XVScj.css",
+          "symbol": "index-B18XVScj.css"
         }
       ]
     },
@@ -26082,6 +26641,42 @@
           "pkg": "@deepseek-ai/dsh-experimental-inspector",
           "file": "lib/devtools/application_tokens.css",
           "symbol": "application_tokens.css"
+        }
+      ]
+    },
+    {
+      "name": "--workflow-indent",
+      "valueType": "other",
+      "scopes": [
+        "light"
+      ],
+      "value": {
+        "light": "calc(var(--workflow-leading) + 6px)",
+        "dark": null
+      },
+      "sources": [
+        {
+          "pkg": "@deepseek-ai/dsh-client-ui-workflow-run",
+          "file": "src/client/WorkflowRunPanel.module.css",
+          "symbol": "WorkflowRunPanel.module.css"
+        }
+      ]
+    },
+    {
+      "name": "--workflow-leading",
+      "valueType": "other",
+      "scopes": [
+        "light"
+      ],
+      "value": {
+        "light": "calc(16px + var(--dsh-content-font-delta, 0px))",
+        "dark": null
+      },
+      "sources": [
+        {
+          "pkg": "@deepseek-ai/dsh-client-ui-workflow-run",
+          "file": "src/client/WorkflowRunPanel.module.css",
+          "symbol": "WorkflowRunPanel.module.css"
         }
       ]
     },
@@ -26118,6 +26713,24 @@
           "pkg": "@deepseek-ai/dsh-client-ui-workspace",
           "file": "src/client/rows/WorkspaceBrowser.module.css",
           "symbol": "WorkspaceBrowser.module.css"
+        }
+      ]
+    },
+    {
+      "name": "--workspace-touch-action-display",
+      "valueType": "other",
+      "scopes": [
+        "light"
+      ],
+      "value": {
+        "light": "inline-flex",
+        "dark": null
+      },
+      "sources": [
+        {
+          "pkg": "@deepseek-ai/dsh-client-ui-workspace",
+          "file": "src/client/rows/Rows.module.css",
+          "symbol": "Rows.module.css"
         }
       ]
     }
@@ -26274,17 +26887,17 @@
   "parts": [
     {
       "name": "Menu.module.css",
-      "sha256": "ac03c6b4777b1b86e0e2ae09591fd2fe3c0da5718c493b458f67cbc7990b7649",
-      "bytes": 11691,
+      "sha256": "d4d8de6b3bfa1e7c99fe58285b958d9050e4670cde77a79be3a144d1f7b77f5c",
+      "bytes": 13222,
       "note": "菜单表面",
-      "source": "node_modules/@deepseek-ai/dsh-client-ui-primitives/lib/Menu.module.css"
+      "source": "node_modules/@deepseek-ai/dsh-client-ui-primitives/src/client/Menu.module.css"
     },
     {
       "name": "HoverCard.module.css",
-      "sha256": "03853003f185ef3856f27a4822f178bc7d2b032dea3da922746c03ed2f423b22",
-      "bytes": 2318,
+      "sha256": "bd232dc2041f2b02e91a468ced70f4323346d32efa80ca1e5086feaedb66f301",
+      "bytes": 4673,
       "note": "悬浮卡表面",
-      "source": "node_modules/@deepseek-ai/dsh-client-ui-primitives/lib/HoverCard.module.css"
+      "source": "node_modules/@deepseek-ai/dsh-client-ui-primitives/src/client/HoverCard.module.css"
     }
   ],
   "skipped": [
@@ -26303,8 +26916,8 @@
   ],
   "generatedCss": {
     "path": "src/styles/tokens.css",
-    "sha256": "b4a24ff10268656cdf3b1c14fa0f407838fc11254b068a25af83b34e197b957b",
-    "bytes": 101508
+    "sha256": "9d3bf422744485410b1207567dc65704ac2a596a02e4967e5dbcfff73ffcae48",
+    "bytes": 104326
   },
   "undefinedRefs": [
     {
@@ -26536,6 +27149,10 @@
       "refs": 1
     },
     {
+      "name": "--dsh-chat-content-width-resolved",
+      "refs": 1
+    },
+    {
       "name": "--dsh-code-font-size",
       "refs": 5
     },
@@ -26544,8 +27161,16 @@
       "refs": 13
     },
     {
-      "name": "--dsh-windows-titlebar-height",
+      "name": "--dsh-dockkit-strip-fade",
       "refs": 1
+    },
+    {
+      "name": "--dsh-sidebar-right-panel-width",
+      "refs": 1
+    },
+    {
+      "name": "--dsh-windows-titlebar-height",
+      "refs": 2
     },
     {
       "name": "--min-font-size",
